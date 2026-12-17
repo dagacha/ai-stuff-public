@@ -7,6 +7,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091
 . "$SCRIPT_DIR/common.sh"
 
+[ -n "$MSI_BRIDGE_UPSTREAM_HOST" ] || {
+  echo "ERROR: set MSI_BRIDGE_UPSTREAM_HOST in the user manager environment (e.g. systemctl --user set-environment MSI_BRIDGE_UPSTREAM_HOST=<host>)" >&2
+  exit 1
+}
+
 PUBLIC_PORT="$MSI_PUBLIC_PORT"
 INTERNAL_PORT="$MSI_INTERNAL_PORT"
 UPSTREAM_IP="$MSI_BRIDGE_UPSTREAM_HOST"
@@ -22,4 +27,4 @@ exec ~/vllm-venv/bin/vllm serve "$MSI_ROLLBACK_MODEL" \
   --kv-cache-dtype fp8 --max-model-len "$MSI_MAX_MODEL_LEN" \
   --gpu-memory-utilization "$MSI_GPU_MEMORY_UTILIZATION" --max-num-seqs "$MSI_MAX_NUM_SEQS" \
   --max-num-batched-tokens "$MSI_MAX_NUM_BATCHED_TOKENS" --language-model-only \
-  --enable-auto-tool-choice --tool-call-parser "$MSI_TOOL_CALL_PARSER" 2>&1 | tee ~/vllm.log
+  --enable-auto-tool-choice --tool-call-parser "$MSI_TOOL_CALL_PARSER" 2>&1 | tee "$HOME/vllm.log"

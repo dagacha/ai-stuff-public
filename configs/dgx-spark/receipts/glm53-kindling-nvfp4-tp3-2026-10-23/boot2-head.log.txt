@@ -1,0 +1,924 @@
+mentat: node 192.168.1.120, VLLM_HOST_IP=192.168.1.120, fabric 10.10.0. 10.10.1. 10.10.2. 10.10.3.
+fabric: NCCL_IB_HCA=rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1 gid=3 (subnets: 10.10.0. 10.10.1. 10.10.2. 10.10.3.)
+preflight (5 warnings):
+  WARN  enp1s0f0np0 MTU            1500 (RoCE path MTU below 4096; set 9000 end to end)
+  WARN  enP2p1s0f0np0 MTU          1500 (RoCE path MTU below 4096; set 9000 end to end)
+  WARN  enp1s0f1np1 MTU            1500 (RoCE path MTU below 4096; set 9000 end to end)
+  WARN  enP2p1s0f1np1 MTU          1500 (RoCE path MTU below 4096; set 9000 end to end)
+  WARN  desktop session            gdm is running (sudo systemctl set-default multi-user.target && sudo systemctl isolate multi-user.target)
+  ok    fabric devices             rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1
+  ok    rocep1s0f0 link            ACTIVE, LinkUp
+  ok    rocep1s0f0 rate            200 Gb/sec (2X NDR)
+  ok    rocep1s0f0 PCIe            32.0 GT/s x4
+  ok    roceP2p1s0f0 link          ACTIVE, LinkUp
+  ok    roceP2p1s0f0 rate          200 Gb/sec (2X NDR)
+  ok    roceP2p1s0f0 PCIe          32.0 GT/s x4
+  ok    rocep1s0f1 link            ACTIVE, LinkUp
+  ok    rocep1s0f1 rate            200 Gb/sec (2X NDR)
+  ok    rocep1s0f1 PCIe            32.0 GT/s x4
+  ok    roceP2p1s0f1 link          ACTIVE, LinkUp
+  ok    roceP2p1s0f1 rate          200 Gb/sec (2X NDR)
+  ok    roceP2p1s0f1 PCIe          32.0 GT/s x4
+  ok    memlock limit              unlimited
+  ok    GPU slowdown               none, 38 C
+  ok    other GPU processes        none
+  ok    host memory                116 GiB free, ~106 GiB needed
+  ok    page cache                 7 GiB cached, 109 GiB free
+  ok    model filesystem           ext4
+  ok    weight snapshot            none yet for TP=3, 1862 GiB free
+  ok    overlays                   arx snapshot adaptive-k fp8 megamoe fixes sp recoverssm 
+scheduler: budget=16384 prefill<=2304 reserve=14080/step
+autotune cache: /tmp/flashinfer_autotune
+cache shared: /root/.cache/glm53-121-fp8_e4m3 (arch=121 kv=fp8_e4m3)
+cache keyed : /root/.cache/glm53-121-fp8_e4m3-269f5bca (tp=3 mtp=1 spec=dflash len=262144 cg=8 16 32 64 96 128 192 256)
+cache tilelang: /root/.cache/glm53-121-fp8_e4m3/tilelang
+== stage: starting ==
+logging to /logs/vllm-head.log
+== stage: fabric-check ==
+fabric check (3 ranks):
+  rank  host          ip               gid  devices
+  0     spark-head    192.168.1.120    3    rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1
+  1     gx10-90f5     192.168.1.164    3    rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1
+  2     gn100-worker  192.168.1.175    3    rocep1s0f1,roceP2p1s0f1,rocep1s0f0,roceP2p1s0f0
+  WARN all-reduce 256 MiB: 16.1 ms, bus bandwidth 178 Gb/s (expected ~380 with 4 devices per node)
+  WARN differs: driver: spark-head=580.159.03, gx10-90f5=580.173.02, gn100-worker=580.159.03
+NCCL version 2.30.7+cuda13.3
+mentat ts=1792774721.632 event=object_store_flag_ignored why="mentat has no object store, so unified memory stays with the model"
+mentatd agent started (group=glm53, daemon=192.168.1.120:6379). Registration retries until the daemon answers
+== stage: waiting-workers ==
+mentat ts=1792774721.652 event=machine_probed probe=/usr/local/bin/mentatd-probe-machine gpus=1 memory=130662940672
+mentat ts=1792774721.652 event=agent_start agent=glm53@glm53@ group=glm53 daemon=192.168.1.120:6379 node_ip= gpus="[Gpu { index: 0, vendor: \"nvidia\", name: \"NVIDIA GB10\", memory: 130662940672, uma: true }]" memory=130662940672 services="{\"mcp\": Service { host: \"\", port: 8082, path: \"/mcp\", provider: \"\", note: \"\" }, \"openai\": Service { host: \"\", port: 8888, path: \"/v1\", provider: \"vllm\", note: \"\" }}"
+mentat ts=1792774721.660 event=agent_meta_dropped keys=rdma.roceP2p1s0f0.1.gid,rdma.roceP2p1s0f0.1.state,rdma.roceP2p1s0f1.1.gid,rdma.roceP2p1s0f1.1.state
+mentat ts=1792774721.661 event=agent_registered agent=glm53@glm53@ node_id=6d656e7461743a3139322e3136382e312e3132300000000000000000
+waiting for 3 GPUs, have 0 (0s)
+speculative: --speculative-config {"method":"dflash","model":"/models/glm-5.3-flash-dflash2","num_speculative_tokens":7}
+== stage: loading ==
+tool parser: glm47
+MoE backend: flashinfer_cutlass, vLLM's own CUDA graph sizes (draft width varies with batch size)
+chat template: /usr/local/share/glm53-chat-template.jinja
+kv-cache-memory pinned to 17179869184 bytes (16 GiB)
+Found duplicate keys --tool-call-parser, --speculative-config
+(APIServer pid=1) INFO 10-23 16:58:52 [api_utils.py:347] 
+(APIServer pid=1) INFO 10-23 16:58:52 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=1) INFO 10-23 16:58:52 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.1rc1.dev193+gddd6fbca1
+(APIServer pid=1) INFO 10-23 16:58:52 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /models/glm-5.3-flash-nvfp4
+(APIServer pid=1) INFO 10-23 16:58:52 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1) INFO 10-23 16:58:52 [api_utils.py:347] 
+(APIServer pid=1) INFO 10-23 16:58:52 [api_utils.py:286] non-default args: {'model_tag': '/models/glm-5.3-flash-nvfp4', 'chat_template': '/usr/local/share/glm53-chat-template.jinja', 'default_chat_template_kwargs': {'reasoning_effort': 'low'}, 'enable_auto_tool_choice': True, 'tool_call_parser': 'glm47_repair', 'tool_parser_plugin': '/usr/local/share/glm47_repair.py', 'host': '0.0.0.0', 'port': 8888, 'model': '/models/glm-5.3-flash-nvfp4', 'trust_remote_code': True, 'max_model_len': 262144, 'served_model_name': ['GLM-5.3-Flash-EXL3'], 'safetensors_load_strategy': 'eager', 'reasoning_parser': 'glm45', 'distributed_executor_backend': 'ray', 'tensor_parallel_size': 3, 'block_size': 3456, 'gpu_memory_utilization': 0.88, 'kv_cache_memory_bytes': 17179869184, 'kv_cache_dtype': 'fp8_e4m3', 'enable_prefix_caching': True, 'prefix_match_unit': 64, 'limit_mm_per_prompt': {'image': 16, 'video': 0}, 'mm_encoder_tp_mode': 'data', 'max_num_batched_tokens': 16384, 'max_num_seqs': 64, 'long_prefill_token_threshold': 2304, 'scheduler_cls': 'vllm.v1.core.sched.adaptive_k.AdaptiveKScheduler', 'cudagraph_capture_sizes': [1, 8, 12, 15, 16, 24, 32, 48, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512], 'moe_backend': 'flashinfer_cutlass', 'sparse_indexer_topk_backend': 'per_row', 'speculative_config': {'method': 'dflash', 'disable_eagle_block_drop': True, 'model': '/models/glm-5.3-flash-dflash2', 'num_speculative_tokens': 7, 'attention_backend': 'TRITON_ATTN', 'num_speculative_tokens_per_batch_size': [[1, 1, 7], [2, 2, 5], [3, 3, 4], [4, 4, 3], [5, 5, 2], [6, 32, 7]]}}
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_TRITON_SPARSE_MLA
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_MOE_PREFILL
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_MOE_PREFILL_Y8
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_WEIGHT_SNAPSHOT_DIR
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_DENSE_W4
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ARX_RING
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ADAPTIVE_K_ONLINE
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_GLM5NEXT_RECOVERSSM
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ARXBIG
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_GLM_SP_TP
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_DRAFT_TRUNC_CONTROL
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_DRAFT_TRUNC_TAU
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_MHC_FUSED_MAX_TOKENS
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_WEIGHT_SNAPSHOT_TAG
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ARXBIG_AG
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_MEGAMOE
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_MEGAMOE_VARIANT
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_GLM_SP_MOE_FUSED
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_MOE_PREFILL_CHECK
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ADAPTIVE_K_CODE_MODE
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ARXBIG_RS
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ARX_TWO_SHOT_MAX_KB
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_GLM_ARX_PREFETCH
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_GLM_SP_MIN_TOKENS
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ADAPTIVE_K_CONTROL
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_GLM_SP_MOE_CHECK
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_GLM_SP_FP8_GATHER
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_MEGAMOE_MAX_TOKENS
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ARX_ALLREDUCE
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_GLM5NEXT_DRAFT_BLOCK_SIZE
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ADAPTIVE_K_MODEL
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_GLM_SP_MOE_QUANT_GATHER
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_DRAFT_TRUNC_LOG
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_DENSE_FP8
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ADAPTIVE_K_PER_REQUEST
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ADAPTIVE_K_COST_MS
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_ARX_MAX_BYTES
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_DENSE_FP8_LM_HEAD
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_MOE_PREFILL_MIN_TOKENS
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_GLM5NEXT_DRAFT_POOL
+(APIServer pid=1) WARNING 10-23 16:58:52 [interface.py:1345] Unknown vLLM environment variable detected: VLLM_DRAFT_TRUNC_EXPLORE
+(APIServer pid=1) INFO 10-23 16:58:52 [model.py:699] Resolved architecture: Glm5NextForConditionalGeneration
+(APIServer pid=1) INFO 10-23 16:58:52 [model.py:2109] Using max model len 262144
+(APIServer pid=1) INFO 10-23 16:58:55 [cache.py:363] Using fp8_e4m3 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(APIServer pid=1) INFO 10-23 16:58:55 [model.py:699] Resolved architecture: DFlash2DraftModel
+(APIServer pid=1) INFO 10-23 16:58:55 [model.py:2109] Using max model len 1048576
+(APIServer pid=1) INFO 10-23 16:58:55 [speculative.py:1661] Overriding draft model max model len from 1048576 to 262144
+(APIServer pid=1) INFO 10-23 16:58:55 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(APIServer pid=1) INFO 10-23 16:58:55 [config.py:643] Mamba cache mode is set to 'align' for Glm5NextForConditionalGeneration by default when prefix caching is enabled
+(APIServer pid=1) INFO 10-23 16:58:55 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=1) INFO 10-23 16:58:55 [compilation.py:331] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=1) INFO 10-23 16:58:59 [base.py:255] Multi-modal warmup completed in 1.172s
+(EngineCore pid=3533) INFO 10-23 16:59:02 [core.py:129] Initializing a V1 LLM engine (v0.30.1rc1.dev193+gddd6fbca1) with config: model='/models/glm-5.3-flash-nvfp4', speculative_config=SpeculativeConfig(method='dflash', model='/models/glm-5.3-flash-dflash2', num_spec_tokens=7), tokenizer='/models/glm-5.3-flash-nvfp4', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=262144, download_dir=None, load_format=auto, tensor_parallel_size=3, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=modelopt_fp4, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=fp8_e4m3, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='glm45', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=GLM-5.3-Flash-EXL3, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 8, 12, 15, 16, 24, 32, 48, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='flashinfer_cutlass', sparse_indexer_topk_backend='per_row', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=3533) WARNING 10-23 16:59:02 [ray_utils.py:542] Tensor parallel size (3) exceeds available GPUs (1). This may result in Ray placement group allocation failures. Consider reducing tensor_parallel_size to 1 or less, or ensure your Ray cluster has 3 GPUs available.
+mentat: ray-compatible runtime (group=glm53, daemon=192.168.1.120:6379) -- this is NOT real Ray
+(EngineCore pid=3533) INFO 10-23 16:59:02 [ray_utils.py:607] No current placement group found. Creating a new placement group.
+(EngineCore pid=3533) WARNING 10-23 16:59:02 [ray_utils.py:321] tensor_parallel_size=3 is bigger than a reserved number of GPUs (1 GPUs) in a node 6d656e7461743a3139322e3136382e312e3132300000000000000000. Tensor parallel workers can be spread out to 2+ nodes which can degrade the performance unless you have fast interconnect across nodes, like Infiniband. To resolve this issue, make sure you have more than 3 GPUs available at each node.
+(EngineCore pid=3533) WARNING 10-23 16:59:02 [ray_utils.py:321] tensor_parallel_size=3 is bigger than a reserved number of GPUs (1 GPUs) in a node 6d656e7461743a3139322e3136382e312e3136340000000000000000. Tensor parallel workers can be spread out to 2+ nodes which can degrade the performance unless you have fast interconnect across nodes, like Infiniband. To resolve this issue, make sure you have more than 3 GPUs available at each node.
+(EngineCore pid=3533) WARNING 10-23 16:59:02 [ray_utils.py:321] tensor_parallel_size=3 is bigger than a reserved number of GPUs (1 GPUs) in a node 6d656e7461743a3139322e3136382e312e3137350000000000000000. Tensor parallel workers can be spread out to 2+ nodes which can degrade the performance unless you have fast interconnect across nodes, like Infiniband. To resolve this issue, make sure you have more than 3 GPUs available at each node.
+mentat ts=1792774742.975 event=actor_spawned actor=a:999f041f712bc84ed9af9b223de57eed name=vllm_Worker_1792774735230130923_TP0 pid=3627
+mentat ts=1792774747.830 event=actor_ready actor=a:999f041f712bc84ed9af9b223de57eed
+(Worker pid=3627) INFO 10-23 16:59:09 [spark_mem_trace.py:77] spark: worker capped at 0.92 of device memory
+(Worker pid=3627) INFO 10-23 16:59:09 [spark_mem_trace.py:136] spark: publishing allocator counters to /logs/mem-stats-pid3627.json every 15s
+(Worker pid=3627) INFO 10-23 16:59:09 [parallel_state.py:1817] world_size=3 rank=0 local_rank=0 distributed_init_method=tcp://192.168.1.120:45687 backend=nccl
+(Worker pid=3627) INFO 10-23 16:59:11 [pynccl.py:148] vLLM is using nccl==2.30.7
+spark-head:3627:3627 [0] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+spark-head:3627:3627 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+spark-head:3627:3627 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to wlP9s9
+spark-head:3627:3627 [0] NCCL INFO Bootstrap: Using wlP9s9:192.168.1.120<0>
+spark-head:3627:3743 [0] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+spark-head:3627:3627 [0] NCCL INFO cudaDriverVersion 13000
+spark-head:3627:3627 [0] NCCL INFO NCCL version 2.30.7+cuda13.3
+spark-head:3627:3627 [0] NCCL INFO NCCL git version HEAD a5187fa2e
+spark-head:3627:3627 [0] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+spark-head:3627:3627 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+spark-head:3627:3627 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to wlP9s9
+spark-head:3627:3627 [0] NCCL INFO NCCL_IB_HCA set to rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1
+spark-head:3627:3627 [0] NCCL INFO NET/IB : Using [0]rocep1s0f0:1/RoCE [1]rocep1s0f1:1/RoCE [2]roceP2p1s0f0:1/RoCE [3]roceP2p1s0f1:1/RoCE [RO]; OOB wlP9s9:192.168.1.120<0>
+spark-head:3627:3627 [0] NCCL INFO Initialized NET plugin IB
+spark-head:3627:3627 [0] NCCL INFO Assigned NET plugin IB to comm
+spark-head:3627:3627 [0] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+spark-head:3627:3627 [0] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+spark-head:3627:3627 [0] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+spark-head:3627:3627 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+spark-head:3627:3627 [0] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+spark-head:3627:3627 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+spark-head:3627:3627 [0] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
+spark-head:3627:3627 [0] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+spark-head:3627:3627 [0] NCCL INFO Using network IB
+spark-head:3627:3627 [0] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+spark-head:3627:3627 [0] NCCL INFO [Rank 0] ncclCommInitRank comm 0x4765bec0 rank 0 nranks 3 cudaDev 0 nvmlDev 0 busId f01000 commId 0x59447005f60c4 - Init START
+spark-head:3627:3627 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+spark-head:3627:3627 [0] NCCL INFO Bootstrap timings total 0.054455 (create 0.000028, send 0.000104, recv 0.000154, ring 0.007277, delay 0.000001)
+spark-head:3627:3627 [0] NCCL INFO NCCL_CROSS_NIC set by environment to 1.
+spark-head:3627:3627 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-19).
+spark-head:3627:3627 [0] NCCL INFO Rank 0: 6 Net devices
+spark-head:3627:3627 [0] NCCL INFO Rank 0: 0 CollNet devices
+spark-head:3627:3627 [0] NCCL INFO Local Net device counts across ranks: min 6 max 6
+spark-head:3627:3627 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
+spark-head:3627:3627 [0] NCCL INFO comm 0x4765bec0 rank 0 nRanks 3 nNodes 3 localRanks 1 localRank 0 MNNVL 0
+spark-head:3627:3627 [0] NCCL INFO NCCL_MAX_NCHANNELS set by environment to 8.
+spark-head:3627:3627 [0] NCCL INFO Channel 00/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 01/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 02/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 03/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 04/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 05/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 06/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 07/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Trees [0] 2/-1/-1->0->-1 [1] 2/-1/-1->0->-1 [2] 2/-1/-1->0->-1 [3] 2/-1/-1->0->-1 [4] 2/-1/-1->0->-1 [5] 2/-1/-1->0->-1 [6] 2/-1/-1->0->-1 [7] 2/arx rank 0 prev root 0: path MTU 1024 bytes (ours 1024, peer 1024)
+arx rank 0 prev root 1: path MTU 1024 bytes (ours 1024, peer 1024)
+arx rank 0 next root 0: path MTU 1024 bytes (ours 1024, peer 1024)
+arx rank 0 next root 1: path MTU 1024 bytes (ours 1024, peer 1024)
+arx idle nap: spin 200 ms, nap 200 us
+(Worker pid=3627) INFO 10-23 16:59:12 [arx.py:163] arx all-reduce: rank 0/3 ring (prev, next) on ['rocep1s0f0', 'roceP2p1s0f0', 'rocep1s0f1', 'roceP2p1s0f1'], gids [3, 3, 3, 3], up to 524288 bytes
+(Worker pid=3627) WARNING 10-23 16:59:12 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.1 not supported, communicator is not available.
+(Worker pid=3627) WARNING 10-23 16:59:12 [flashinfer_all_reduce.py:382] FlashInfer All Reduce is disabled because it is not supported for world_size=3.
+(Worker pid=3627) WARNING 10-23 16:59:12 [custom_all_reduce.py:209] Custom allreduce is disabled due to an unsupported world size: 3. Supported world sizes: [2, 4, 6, 8, 16]. To silence this warning, specify disable_custom_all_reduce=True explicitly.
+(Worker pid=3627) INFO 10-23 16:59:12 [cuda_communicator.py:344] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+-1/-1->0->-1
+spark-head:3627:3627 [0] NCCL INFO P2P Chunksize set to 262144
+spark-head:3627:3627 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 3
+spark-head:3627:3627 [0] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+spark-head:3627:3627 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+spark-head:3627:3627 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+spark-head:3627:3749 [0] NCCL INFO [Proxy Service] Device 0 CPU core 11
+spark-head:3627:3749 [0] NCCL INFO proxy listening socket at 192.168.1.120<56577>
+spark-head:3627:3750 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 9
+spark-head:3627:3627 [0] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+spark-head:3627:3627 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+spark-head:3627:3627 [0] NCCL INFO threadThresholds 8/8/64 | 24/8/64 | 512 | 512
+spark-head:3627:3627 [0] NCCL INFO 8 coll channels, 8 collnet channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+spark-head:3627:3627 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 0
+spark-head:3627:3627 [0] NCCL INFO CC Off, workFifoBytes 1048576
+spark-head:3627:3627 [0] NCCL INFO ncclCommInitRank comm 0x4765bec0 rank 0 nranks 3 cudaDev 0 nvmlDev 0 busId f01000 commId 0x59447005f60c4 - Init COMPLETE
+spark-head:3627:3627 [0] NCCL INFO Init timings - ncclCommInitRank: rank 0 nranks 3 total 0.26 (kernels 0.15, alloc 0.02, bootstrap 0.05, allgathers 0.02, topo 0.01, graphs 0.00, connections 0.00, rest 0.00)
+spark-head:3627:3751 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 11
+spark-head:3627:3749 [0] NCCL INFO NCCL_IB_SUBNET_AWARE_ROUTING set by environment to 1.
+spark-head:3627:3749 [0] NCCL INFO NCCL_IB_GID_INDEX set by environment to 3.
+spark-head:3627:3627 [0] NCCL INFO Channel 00/0 : 2[0] -> 0[0] [receive] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 01/0 : 2[0] -> 0[0] [receive] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 02/0 : 2[0] -> 0[0] [receive] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 03/0 : 2[0] -> 0[0] [receive] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 04/0 : 2[0] -> 0[0] [receive] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 05/0 : 2[0] -> 0[0] [receive] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 06/0 : 2[0] -> 0[0] [receive] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 07/0 : 2[0] -> 0[0] [receive] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 00/0 : 0[0] -> 2[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 01/0 : 0[0] -> 2[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 02/0 : 0[0] -> 2[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 03/0 : 0[0] -> 2[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 04/0 : 0[0] -> 2[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 05/0 : 0[0] -> 2[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 06/0 : 0[0] -> 2[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 07/0 : 0[0] -> 2[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Connected all trees
+spark-head:3627:3627 [0] NCCL INFO Initialized NET plugin IB
+spark-head:3627:3627 [0] NCCL INFO Assigned NET plugin IB to comm
+spark-head:3627:3627 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+spark-head:3627:3627 [0] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+spark-head:3627:3627 [0] NCCL INFO Using network IB
+spark-head:3627:3627 [0] NCCL INFO [Rank 0] ncclCommInitRank comm 0x4baf7640 rank 0 nranks 3 cudaDev 0 nvmlDev 0 busId f01000 commId 0xae5f6d71148c310d - Init START
+spark-head:3627:3627 [0] NCCL INFO Bootstrap timings total 0.041508 (create 0.000013, send 0.000084, recv 0.011056, ring 0.006699, delay 0.000000)
+spark-head:3627:3627 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity(Worker pid=3627) INFO 10-23 16:59:13 [cuda_communicator.py:344] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=3627) INFO 10-23 16:59:13 [parallel_state.py:2261] rank 0 in world size 3 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(Worker pid=3627) INFO 10-23 16:59:13 [gpu_worker.py:483] Using V2 Model Runner
+(Worker_TP0 pid=3627) INFO 10-23 16:59:14 [model_runner.py:376] Loading model from scratch...
+(Worker_TP0 pid=3627) INFO 10-23 16:59:14 [cuda.py:592] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(Worker_TP0 pid=3627) INFO 10-23 16:59:14 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(Worker_TP0 pid=3627) INFO 10-23 16:59:14 [__init__.py:1186] Using FlashInferCutlassNvFp4LinearKernel for NVFP4 GEMM
+(Worker_TP0 pid=3627) INFO 10-23 16:59:16 [cuda.py:533] Using FLASHINFER_MLA_SPARSE_SM90 attention backend out of potential backends: ['FLASHINFER_MLA_SPARSE_SM90', 'FLASHINFER_MLA_SPARSE_SM120'].
+(Worker_TP0 pid=3627) INFO 10-23 16:59:16 [selector.py:197] Using FLASH_ATTN MLA prefill backend.
+(Worker_TP0 pid=3627) INFO 10-23 16:59:16 [deep_gemm.py:197] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(Worker_TP0 pid=3627) INFO 10-23 16:59:16 [deep_gemm.py:136] DeepGEMM E8M0 enabled on current platform.
+(Worker_TP0 pid=3627) INFO 10-23 16:59:16 [nvfp4.py:259] Using 'FLASHINFER_CUTLASS' NvFp4 MoE backend out of potential backends: ['FLASHINFER_TRTLLM', 'FLASHINFER_CUTEDSL', 'FLASHINFER_CUTLASS', 'VLLM_CUTLASS', 'MARLIN', 'HUMMING', 'EMULATION'].
+(Worker_TP0 pid=3627) INFO 10-23 16:59:18 [weight_utils.py:1063] Filesystem type for checkpoints: EXT4. Checkpoint size: 190.40 GiB. Available RAM: 41.19 GiB.
+Loading safetensors checkpoint shards (eager):   0% Completed | 0/33 [00:00<?, ?it/s]
+(Worker_TP0 pid=3627) INFO 10-23 16:59:24 [tp3pad.py:89] tp3pad: zero-padded 959 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):   3% Completed | 1/33 [00:06<03:17,  6.17s/it]
+Loading safetensors checkpoint shards (eager):   6% Completed | 2/33 [00:13<03:23,  6.57s/it]
+Loading safetensors checkpoint shards (eager):   9% Completed | 3/33 [00:18<03:08,  6.29s/it]
+Loading safetensors checkpoint shards (eager):  12% Completed | 4/33 [00:22<02:31,  5.22s/it]
+Loading safetensors checkpoint shards (eager):  15% Completed | 5/33 [00:26<02:10,  4.68s/it]
+(Worker_TP0 pid=3627) INFO 10-23 16:59:47 [tp3pad.py:89] tp3pad: zero-padded 8997 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:47 [tp3pad.py:89] tp3pad: zero-padded 65 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:47 [tp3pad.py:89] tp3pad: zero-padded 262 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:47 [tp3pad.py:89] tp3pad: zero-padded 44 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:47 [tp3pad.py:89] tp3pad: zero-padded 669 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:47 [tp3pad.py:89] tp3pad: zero-padded 85 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:47 [tp3pad.py:89] tp3pad: zero-padded 475 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:47 [tp3pad.py:89] tp3pad: zero-padded 221 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:47 [tp3pad.py:89] tp3pad: zero-padded 4 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:48 [tp3pad.py:89] tp3pad: zero-padded 142 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:48 [tp3pad.py:89] tp3pad: zero-padded 113 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:48 [tp3pad.py:89] tp3pad: zero-padded 144 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  18% Completed | 6/33 [00:29<01:53,  4.19s/it]
+(Worker_TP0 pid=3627) INFO 10-23 16:59:50 [tp3pad.py:89] tp3pad: zero-padded 179 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:50 [tp3pad.py:89] tp3pad: zero-padded 321 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:51 [tp3pad.py:89] tp3pad: zero-padded 432 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:51 [tp3pad.py:89] tp3pad: zero-padded 163 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:51 [tp3pad.py:89] tp3pad: zero-padded 57 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:51 [tp3pad.py:89] tp3pad: zero-padded 82 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:51 [tp3pad.py:89] tp3pad: zero-padded 405 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:51 [tp3pad.py:89] tp3pad: zero-padded 317 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:51 [tp3pad.py:89] tp3pad: zero-padded 83 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:51 [tp3pad.py:89] tp3pad: zero-padded 1 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:51 [tp3pad.py:89] tp3pad: zero-padded 15 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:51 [tp3pad.py:89] tp3pad: zero-padded 63 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  21% Completed | 7/33 [00:32<01:42,  3.96s/it]
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 548 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 282 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 215 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 32 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 116 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 205 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 9 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 141 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 302 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 30 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 26 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 322 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:54 [tp3pad.py:89] tp3pad: zero-padded 222 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  24% Completed | 8/33 [00:36<01:32,  3.69s/it]
+(Worker_TP0 pid=3627) INFO 10-23 16:59:57 [tp3pad.py:89] tp3pad: zero-padded 167 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:57 [tp3pad.py:89] tp3pad: zero-padded 50 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:57 [tp3pad.py:89] tp3pad: zero-padded 996 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:57 [tp3pad.py:89] tp3pad: zero-padded 186 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:57 [tp3pad.py:89] tp3pad: zero-padded 146 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:57 [tp3pad.py:89] tp3pad: zero-padded 76 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:58 [tp3pad.py:89] tp3pad: zero-padded 126 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:58 [tp3pad.py:89] tp3pad: zero-padded 66 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:58 [tp3pad.py:89] tp3pad: zero-padded 90 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:58 [tp3pad.py:89] tp3pad: zero-padded 206 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:58 [tp3pad.py:89] tp3pad: zero-padded 12 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 16:59:58 [tp3pad.py:89] tp3pad: zero-padded 216 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  27% Completed | 9/33 [00:39<01:27,  3.64s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:00 [tp3pad.py:89] tp3pad: zero-padded 177 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:00 [tp3pad.py:89] tp3pad: zero-padded 105 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:01 [tp3pad.py:89] tp3pad: zero-padded 111 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:01 [tp3pad.py:89] tp3pad: zero-padded 617 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:01 [tp3pad.py:89] tp3pad: zero-padded 9 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:01 [tp3pad.py:89] tp3pad: zero-padded 584 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:01 [tp3pad.py:89] tp3pad: zero-padded 83 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:01 [tp3pad.py:89] tp3pad: zero-padded 190 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:01 [tp3pad.py:89] tp3pad: zero-padded 193 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:01 [tp3pad.py:89] tp3pad: zero-padded 26 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:01 [tp3pad.py:89] tp3pad: zero-padded 58 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:01 [tp3pad.py:89] tp3pad: zero-padded 92 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  30% Completed | 10/33 [00:43<01:23,  3.62s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:04 [tp3pad.py:89] tp3pad: zero-padded 51 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:04 [tp3pad.py:89] tp3pad: zero-padded 201 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:04 [tp3pad.py:89] tp3pad: zero-padded 315 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:04 [tp3pad.py:89] tp3pad: zero-padded 234 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:04 [tp3pad.py:89] tp3pad: zero-padded 182 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:04 [tp3pad.py:89] tp3pad: zero-padded 17 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:04 [tp3pad.py:89] tp3pad: zero-padded 246 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:04 [tp3pad.py:89] tp3pad: zero-padded 75 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:04 [tp3pad.py:89] tp3pad: zero-padded 297 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:05 [tp3pad.py:89] tp3pad: zero-padded 215 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:05 [tp3pad.py:89] tp3pad: zero-padded 113 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:05 [tp3pad.py:89] tp3pad: zero-padded 91 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:05 [tp3pad.py:89] tp3pad: zero-padded 200 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  33% Completed | 11/33 [00:46<01:18,  3.56s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:07 [tp3pad.py:89] tp3pad: zero-padded 156 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:08 [tp3pad.py:89] tp3pad: zero-padded 1784 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:08 [tp3pad.py:89] tp3pad: zero-padded 22 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:08 [tp3pad.py:89] tp3pad: zero-padded 180 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  36% Completed | 12/33 [00:49<01:11,  3.41s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 390 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 67 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 63 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 0 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 12 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 13 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 6 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 19 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 9 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 124 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 6 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 140 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 181 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:11 [tp3pad.py:89] tp3pad: zero-padded 373 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 453 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 206 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 174 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 64 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 67 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  39% Completed | 13/33 [00:53<01:12,  3.64s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:14 [tp3pad.py:89] tp3pad: zero-padded 691 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:15 [tp3pad.py:89] tp3pad: zero-padded 528 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:15 [tp3pad.py:89] tp3pad: zero-padded 967 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:15 [tp3pad.py:89] tp3pad: zero-padded 216 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  42% Completed | 14/33 [00:56<01:06,  3.48s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 289 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 363 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 67 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 2 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 194 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 55 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 3 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 31 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 136 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 2 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 142 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 347 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 336 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 21 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 58 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 53 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 15 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 134 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  45% Completed | 15/33 [01:01<01:06,  3.68s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:22 [tp3pad.py:89] tp3pad: zero-padded 854 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:22 [tp3pad.py:89] tp3pad: zero-padded 169 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:22 [tp3pad.py:89] tp3pad: zero-padded 1194 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:22 [tp3pad.py:89] tp3pad: zero-padded 113 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  48% Completed | 16/33 [01:04<00:58,  3.44s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 100 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 153 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 72 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 26 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 177 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 75 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 29 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 49 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 20 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 113 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 52 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 4 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 40 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 432 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:26 [tp3pad.py:89] tp3pad: zero-padded 58 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:26 [tp3pad.py:89] tp3pad: zero-padded 158 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:26 [tp3pad.py:89] tp3pad: zero-padded 316 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:26 [tp3pad.py:89] tp3pad: zero-padded 77 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:26 [tp3pad.py:89] tp3pad: zero-padded 164 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  52% Completed | 17/33 [01:08<00:58,  3.63s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:29 [tp3pad.py:89] tp3pad: zero-padded 484 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:29 [tp3pad.py:89] tp3pad: zero-padded 243 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:29 [tp3pad.py:89] tp3pad: zero-padded 444 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:29 [tp3pad.py:89] tp3pad: zero-padded 24 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  55% Completed | 18/33 [01:11<00:53,  3.55s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 1339 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 205 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 72 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 208 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 105 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 5 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 216 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 35 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 69 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 280 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 301 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 52 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 75 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 82 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 12 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 164 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:33 [tp3pad.py:89] tp3pad: zero-padded 233 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:34 [tp3pad.py:89] tp3pad: zero-padded 67 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:34 [tp3pad.py:89] tp3pad: zero-padded 28 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  58% Completed | 19/33 [01:15<00:51,  3.70s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:36 [tp3pad.py:89] tp3pad: zero-padded 98 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:36 [tp3pad.py:89] tp3pad: zero-padded 175 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:36 [tp3pad.py:89] tp3pad: zero-padded 254 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:37 [tp3pad.py:89] tp3pad: zero-padded 154 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:37 [tp3pad.py:89] tp3pad: zero-padded 65 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:37 [tp3pad.py:89] tp3pad: zero-padded 247 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:37 [tp3pad.py:89] tp3pad: zero-padded 317 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:37 [tp3pad.py:89] tp3pad: zero-padded 16 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:37 [tp3pad.py:89] tp3pad: zero-padded 324 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:37 [tp3pad.py:89] tp3pad: zero-padded 321 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:37 [tp3pad.py:89] tp3pad: zero-padded 11 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:37 [tp3pad.py:89] tp3pad: zero-padded 36 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  61% Completed | 20/33 [01:19<00:48,  3.71s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:40 [tp3pad.py:89] tp3pad: zero-padded 408 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:40 [tp3pad.py:89] tp3pad: zero-padded 340 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:40 [tp3pad.py:89] tp3pad: zero-padded 144 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:40 [tp3pad.py:89] tp3pad: zero-padded 390 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:40 [tp3pad.py:89] tp3pad: zero-padded 42 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:40 [tp3pad.py:89] tp3pad: zero-padded 137 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:40 [tp3pad.py:89] tp3pad: zero-padded 71 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:41 [tp3pad.py:89] tp3pad: zero-padded 118 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:41 [tp3pad.py:89] tp3pad: zero-padded 65 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:41 [tp3pad.py:89] tp3pad: zero-padded 113 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:41 [tp3pad.py:89] tp3pad: zero-padded 188 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:41 [tp3pad.py:89] tp3pad: zero-padded 407 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:41 [tp3pad.py:89] tp3pad: zero-padded 68 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:41 [tp3pad.py:89] tp3pad: zero-padded 48 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:41 [tp3pad.py:89] tp3pad: zero-padded 14 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  64% Completed | 21/33 [01:22<00:44,  3.71s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:43 [tp3pad.py:89] tp3pad: zero-padded 441 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:43 [tp3pad.py:89] tp3pad: zero-padded 0 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:43 [tp3pad.py:89] tp3pad: zero-padded 1 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:43 [tp3pad.py:89] tp3pad: zero-padded 62 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:43 [tp3pad.py:89] tp3pad: zero-padded 107 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 159 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 147 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 106 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 383 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 15 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 473 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 392 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 50 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  67% Completed | 22/33 [01:26<00:39,  3.62s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:47 [tp3pad.py:89] tp3pad: zero-padded 14 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:47 [tp3pad.py:89] tp3pad: zero-padded 197 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:47 [tp3pad.py:89] tp3pad: zero-padded 29 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:47 [tp3pad.py:89] tp3pad: zero-padded 164 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:47 [tp3pad.py:89] tp3pad: zero-padded 243 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:47 [tp3pad.py:89] tp3pad: zero-padded 27 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:47 [tp3pad.py:89] tp3pad: zero-padded 141 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:48 [tp3pad.py:89] tp3pad: zero-padded 383 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:48 [tp3pad.py:89] tp3pad: zero-padded 183 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:48 [tp3pad.py:89] tp3pad: zero-padded 266 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:48 [tp3pad.py:89] tp3pad: zero-padded 228 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:48 [tp3pad.py:89] tp3pad: zero-padded 218 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:48 [tp3pad.py:89] tp3pad: zero-padded 4 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:48 [tp3pad.py:89] tp3pad: zero-padded 11 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  70% Completed | 23/33 [01:29<00:36,  3.60s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:50 [tp3pad.py:89] tp3pad: zero-padded 397 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 790 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 3 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 252 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 689 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  73% Completed | 24/33 [01:32<00:30,  3.40s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:54 [tp3pad.py:89] tp3pad: zero-padded 438 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:54 [tp3pad.py:89] tp3pad: zero-padded 222 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:54 [tp3pad.py:89] tp3pad: zero-padded 22 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:54 [tp3pad.py:89] tp3pad: zero-padded 95 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:54 [tp3pad.py:89] tp3pad: zero-padded 149 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:54 [tp3pad.py:89] tp3pad: zero-padded 32 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:54 [tp3pad.py:89] tp3pad: zero-padded 157 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:54 [tp3pad.py:89] tp3pad: zero-padded 118 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 235 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 51 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 36 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 54 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 2 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 156 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 153 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 71 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 72 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 349 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 14 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 68 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:55 [tp3pad.py:89] tp3pad: zero-padded 77 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  76% Completed | 25/33 [01:37<00:29,  3.74s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:00:58 [tp3pad.py:89] tp3pad: zero-padded 275 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:58 [tp3pad.py:89] tp3pad: zero-padded 44 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:58 [tp3pad.py:89] tp3pad: zero-padded 216 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:58 [tp3pad.py:89] tp3pad: zero-padded 40 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:00:58 [tp3pad.py:89] tp3pad: zero-padded 587 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  79% Completed | 26/33 [01:40<00:23,  3.41s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:01:01 [tp3pad.py:89] tp3pad: zero-padded 1182 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:01 [tp3pad.py:89] tp3pad: zero-padded 4 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:01 [tp3pad.py:89] tp3pad: zero-padded 165 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:01 [tp3pad.py:89] tp3pad: zero-padded 69 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:01 [tp3pad.py:89] tp3pad: zero-padded 66 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:01 [tp3pad.py:89] tp3pad: zero-padded 21 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:01 [tp3pad.py:89] tp3pad: zero-padded 302 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 96 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 18 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 82 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 4 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 211 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 235 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 265 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 101 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 6 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 16 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 136 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 45 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 65 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 368 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  82% Completed | 27/33 [01:44<00:22,  3.76s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:01:05 [tp3pad.py:89] tp3pad: zero-padded 304 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:05 [tp3pad.py:89] tp3pad: zero-padded 24 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:05 [tp3pad.py:89] tp3pad: zero-padded 159 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:06 [tp3pad.py:89] tp3pad: zero-padded 155 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:06 [tp3pad.py:89] tp3pad: zero-padded 624 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:06 [tp3pad.py:89] tp3pad: zero-padded 138 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:06 [tp3pad.py:89] tp3pad: zero-padded 110 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:06 [tp3pad.py:89] tp3pad: zero-padded 198 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:06 [tp3pad.py:89] tp3pad: zero-padded 67 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:06 [tp3pad.py:89] tp3pad: zero-padded 151 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:06 [tp3pad.py:89] tp3pad: zero-padded 65 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:06 [tp3pad.py:89] tp3pad: zero-padded 243 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  85% Completed | 28/33 [01:48<00:18,  3.76s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:01:09 [tp3pad.py:89] tp3pad: zero-padded 117 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:09 [tp3pad.py:89] tp3pad: zero-padded 222 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:09 [tp3pad.py:89] tp3pad: zero-padded 38 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:09 [tp3pad.py:89] tp3pad: zero-padded 100 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:09 [tp3pad.py:89] tp3pad: zero-padded 146 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:09 [tp3pad.py:89] tp3pad: zero-padded 106 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:09 [tp3pad.py:89] tp3pad: zero-padded 41 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:10 [tp3pad.py:89] tp3pad: zero-padded 344 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:10 [tp3pad.py:89] tp3pad: zero-padded 55 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:10 [tp3pad.py:89] tp3pad: zero-padded 195 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:10 [tp3pad.py:89] tp3pad: zero-padded 154 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:10 [tp3pad.py:89] tp3pad: zero-padded 555 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:10 [tp3pad.py:89] tp3pad: zero-padded 141 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  88% Completed | 29/33 [01:52<00:15,  3.76s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:01:13 [tp3pad.py:89] tp3pad: zero-padded 147 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:13 [tp3pad.py:89] tp3pad: zero-padded 61 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:13 [tp3pad.py:89] tp3pad: zero-padded 283 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:13 [tp3pad.py:89] tp3pad: zero-padded 518 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:13 [tp3pad.py:89] tp3pad: zero-padded 723 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:14 [tp3pad.py:89] tp3pad: zero-padded 123 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:14 [tp3pad.py:89] tp3pad: zero-padded 168 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:14 [tp3pad.py:89] tp3pad: zero-padded 89 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:14 [tp3pad.py:89] tp3pad: zero-padded 22 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:14 [tp3pad.py:89] tp3pad: zero-padded 257 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  91% Completed | 30/33 [01:55<00:11,  3.72s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 172 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 12 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 169 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 169 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 27 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 119 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 275 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 24 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 455 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 273 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:18 [tp3pad.py:89] tp3pad: zero-padded 153 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:18 [tp3pad.py:89] tp3pad: zero-padded 229 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:18 [tp3pad.py:89] tp3pad: zero-padded 20 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  94% Completed | 31/33 [01:59<00:07,  3.79s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:01:20 [tp3pad.py:89] tp3pad: zero-padded 397 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:20 [tp3pad.py:89] tp3pad: zero-padded 362 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:21 [tp3pad.py:89] tp3pad: zero-padded 142 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:21 [tp3pad.py:89] tp3pad: zero-padded 100 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:21 [tp3pad.py:89] tp3pad: zero-padded 387 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:21 [tp3pad.py:89] tp3pad: zero-padded 77 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:21 [tp3pad.py:89] tp3pad: zero-padded 150 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:21 [tp3pad.py:89] tp3pad: zero-padded 30 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:21 [tp3pad.py:89] tp3pad: zero-padded 1 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:21 [tp3pad.py:89] tp3pad: zero-padded 220 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:21 [tp3pad.py:89] tp3pad: zero-padded 546 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:22 [tp3pad.py:89] tp3pad: zero-padded 116 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager):  97% Completed | 32/33 [02:03<00:03,  3.77s/it]
+(Worker_TP0 pid=3627) INFO 10-23 17:01:24 [tp3pad.py:89] tp3pad: zero-padded 258 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:24 [tp3pad.py:89] tp3pad: zero-padded 65 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:24 [tp3pad.py:89] tp3pad: zero-padded 118 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:24 [tp3pad.py:89] tp3pad: zero-padded 138 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 384 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 67 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 445 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 11 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 194 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 188 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 121 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 38 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 93 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 1 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+Loading safetensors checkpoint shards (eager): 100% Completed | 33/33 [02:07<00:00,  3.82s/it]
+Loading safetensors checkpoint shards (eager): 100% Completed | 33/33 [02:07<00:00,  3.86s/it]
+
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [tp3pad.py:89] tp3pad: zero-padded 174 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP0 pid=3627) INFO 10-23 17:01:25 [default_loader.py:484] Loading weights took 127.35 seconds
+(Worker_TP0 pid=3627) INFO 10-23 17:01:26 [nvfp4.py:612] Using MoEPrepareAndFinalizeNoDPEPModular
+(Worker_TP0 pid=3627) INFO 10-23 17:01:58 [dense_fp8.py:293] Dense FP8: converted 102 linears to FP8 and 163 to NVFP4, 3.48 GiB less to read per step
+(Worker_TP0 pid=3627) INFO 10-23 17:04:07 [weight_snapshot.py:140] Weight snapshot: wrote 2677 tensors (+4667 views), 67.2 GiB to /root/.cache/weight-snapshots/v2-target-tp0of3-dp0-86cec78238bc5481 in 128.7 s
+(Worker_TP0 pid=3627) INFO 10-23 17:04:56 [megamoe_vllm.py:233] megamoe: 42 MoE layers take batches of <= 8 tokens (variant 20)
+(Worker_TP0 pid=3627) INFO 10-23 17:04:56 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (6, 15, 25, 34, 43)
+(Worker_TP0 pid=3627) INFO 10-23 17:04:56 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP0 pid=3627) INFO 10-23 17:04:56 [compilation.py:331] Enabled custom fusions: norm_quant, act_quant
+(Worker_TP0 pid=3627) INFO 10-23 17:04:56 [cuda.py:473] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=3627) INFO 10-23 17:04:56 [weight_utils.py:1063] Filesystem type for checkpoints: EXT4. Checkpoint size: 2.23 GiB. Available RAM: 24.08 GiB.
+Loading safetensors checkpoint shards (eager):   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards (eager): 100% Completed | 1/1 [00:00<00:00,  2.29it/s]
+Loading safetensors checkpoint shards (eager): 100% Completed | 1/1 [00:00<00:00,  2.29it/s]
+
+(Worker_TP0 pid=3627) INFO 10-23 17:04:57 [default_loader.py:484] Loading weights took 0.49 seconds
+(Worker_TP0 pid=3627) INFO 10-23 17:04:58 [dense_fp8.py:293] Dense FP8: converted 1 linears to FP8 and 32 to NVFP4, 0.81 GiB less to read per step
+(Worker_TP0 pid=3627) INFO 10-23 17:05:02 [weight_snapshot.py:140] Weight snapshot: wrote 230 tensors (+6 views), 1.7 GiB to /root/.cache/weight-snapshots/v2-draft-tp0of3-dp0-a434662923e34f24 in 4.3 s
+(Worker_TP0 pid=3627) INFO 10-23 17:05:02 [megamoe_vllm.py:233] megamoe: 0 MoE layers take batches of <= 8 tokens (variant 20)
+(Worker_TP0 pid=3627) WARNING 10-23 17:05:02 [speculator.py:238] Draft model DFlash2Qwen3ForCausalLM does not support external multimodal embeddings. Embeddings from the target model will not be passed to the drafter; using text-only draft inputs instead.
+(Worker_TP0 pid=3627) INFO 10-23 17:05:03 [model_runner.py:408] Model loading took 68.11 GiB memory and 348.930874 seconds
+(Worker_TP0 pid=3627) INFO 10-23 17:05:03 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(Worker_TP0 pid=3627) INFO 10-23 17:05:03 [torch_utils.py:286] Reducing Torch threads from 20 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(Worker_TP0 pid=3627) INFO 10-23 17:05:03 [interface.py:989] Setting attention block size to 3584 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP0 pid=3627) INFO 10-23 17:05:03 [interface.py:1013] Padding mamba page size by 13.92% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=3533) INFO 10-23 17:06:57 [utils.py:320] Using LBHNC KV cache layout.
+(Worker_TP0 pid=3627) INFO 10-23 17:07:00 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 2 image items of the maximum feature size.
+ for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-19).
+spark-head:3627:3627 [0] NCCL INFO Rank 0: 6 Net devices
+spark-head:3627:3627 [0] NCCL INFO Rank 0: 0 CollNet devices
+spark-head:3627:3627 [0] NCCL INFO Local Net device counts across ranks: min 6 max 6
+spark-head:3627:3627 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
+spark-head:3627:3627 [0] NCCL INFO comm 0x4baf7640 rank 0 nRanks 3 nNodes 3 localRanks 1 localRank 0 MNNVL 0
+spark-head:3627:3627 [0] NCCL INFO Channel 00/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 01/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 02/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 03/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 04/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 05/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 06/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Channel 07/08 : 0 1 2
+spark-head:3627:3627 [0] NCCL INFO Trees [0] 2/-1/-1->0->-1 [1] 2/-1/-1->0->-1 [2] 2/-1/-1->0->-1 [3] 2/-1/-1->0->-1 [4] 2/-1/-1->0->-1 [5] 2/-1/-1->0->-1 [6] 2/-1/-1->0->-1 [7] 2/-1/-1->0->-1
+spark-head:3627:3627 [0] NCCL INFO P2P Chunksize set to 262144
+spark-head:3627:3627 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 3
+spark-head:3627:3627 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+spark-head:3627:3784 [0] NCCL INFO [Proxy Service] Device 0 CPU core 5
+spark-head:3627:3784 [0] NCCL INFO proxy listening socket at 192.168.1.120<52923>
+spark-head:3627:3785 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 13
+spark-head:3627:3627 [0] NCCL INFO threadThresholds 8/8/64 | 24/8/64 | 512 | 512
+spark-head:3627:3627 [0] NCCL INFO 8 coll channels, 8 collnet channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+spark-head:3627:3627 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 0
+spark-head:3627:3627 [0] NCCL INFO CC Off, workFifoBytes 1048576
+spark-head:3627:3627 [0] NCCL INFO ncclCommInitRank comm 0x4baf7640 rank 0 nranks 3 cudaDev 0 nvmlDev 0 busId f01000 commId 0xae5f6d71148c310d - Init COMPLETE
+spark-head:3627:3627 [0] NCCL INFO Init timings - ncclCommInitRank: rank 0 nranks 3 total 0.07 (kernels 0.00, alloc 0.00, bootstrap 0.04, allgathers 0.02, topo 0.01, graphs 0.00, connections 0.00, rest 0.00)
+spark-head:3627:3786 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 5
+spark-head:3627:3627 [0] NCCL INFO Channel 00/0 : 2[0] -> 0[0] [receive] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 01/0 : 2[0] -> 0[0] [receive] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 02/0 : 2[0] -> 0[0] [receive] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 03/0 : 2[0] -> 0[0] [receive] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 04/0 : 2[0] -> 0[0] [receive] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 05/0 : 2[0] -> 0[0] [receive] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 06/0 : 2[0] -> 0[0] [receive] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 07/0 : 2[0] -> 0[0] [receive] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 00/0 : 0[0] -> 2[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 01/0 : 0[0] -> 2[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 02/0 : 0[0] -> 2[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 03/0 : 0[0] -> 2[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 04/0 : 0[0] -> 2[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 05/0 : 0[0] -> 2[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 06/0 : 0[0] -> 2[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 07/0 : 0[0] -> 2[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Connected all trees
+spark-head:3627:3627 [0] NCCL INFO Symmetric VA size=124GB
+spark-head:3627:3627 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Chann/usr/local/lib/python3.12/dist-packages/triton/language/core.py:2284: UserWarning: tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.
+  warn("tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.")
+el 02/0 : 0[0] -> 1[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[0] [send] via NET/IB/4
+spark-head:3627:3627 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[0] [send] via NET/IB/5
+spark-head:3627:3627 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+[17:07:17] : Warning: T.vectorized loop over `i_hci` with extent 4 is lowered as a serial loop because TileLang could not find a valid vectorization plan. Scalar accumulator updates inside the loop are a common cause; move reductions to T.unroll or T.serial if this is intended.
+2026-10-23 17:07:11  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_pre_big_fuse_with_norm_tilelang` with `out_idx=None`
+2026-10-23 17:07:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_pre_big_fuse_with_norm_tilelang`
+2026-10-23 17:07:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_post_tilelang` with `out_idx=None`
+2026-10-23 17:07:17  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_post_tilelang`
+(Worker_TP0 pid=3627) INFO 10-23 17:07:26 [gpu_worker.py:607] Initial free memory 111.5 GiB, reserved 16.0 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=3533) INFO 10-23 17:07:26 [kv_cache_utils.py:1891] GLM-5-Next drafter KV: own pool of 705 blocks (0.65 GiB) instead of 0.70 GiB riding 767 target blocks
+(EngineCore pid=3533) INFO 10-23 17:07:26 [kv_cache_utils.py:1891] GLM-5-Next drafter KV: own pool of 705 blocks (0.65 GiB) instead of 0.70 GiB riding 767 target blocks
+(EngineCore pid=3533) INFO 10-23 17:07:26 [kv_cache_utils.py:1891] GLM-5-Next drafter KV: own pool of 705 blocks (0.65 GiB) instead of 0.70 GiB riding 767 target blocks
+(EngineCore pid=3533) INFO 10-23 17:07:26 [kv_cache_utils.py:2627] GPU KV cache size: 2,422,463 tokens, Maximum concurrency for 262,144 tokens per request: 9.24x
+(Worker_TP0 pid=3627) INFO 10-23 17:07:26 [indexer.py:896] DSA indexer decode path: use_flattening=True supports_varlen=False (next_n=8, use_fp4_cache=False)
+(Worker_TP0 pid=3627) INFO 10-23 17:07:27 [kernel_warmup.py:172] JIT kernel warmup starting.
+JIT kernel warmup (16 compile keys):   0%|          | 0/4 [00:00<?, ?kernel/s]JIT kernel warmup (16 compile keys):  50%|█████     | 2/4 [00:48<00:48, 24.19s/kernel, MhcPreBigFuseTileLangKernel (12 keys)]JIT kernel warmup (16 compile keys): 100%|██████████| 4/4 [00:50<00:00, 10.49s/kernel, MhcFusedTileLangKernel (2 keys)]      JIT kernel warmup (16 compile keys): 100%|██████████| 4/4 [00:50<00:00, 12.54s/kernel, MhcFusedTileLangKernel (2 keys)]
+(Worker_TP0 pid=3627) INFO 10-23 17:08:17 [kernel_warmup.py:185] JIT kernel warmup finished in 50.29s.
+(Worker_TP0 pid=3627) INFO 10-23 17:08:17 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(Worker_TP0 pid=3627) INFO 10-23 17:08:18 [kernel_warmup.py:94] Warming up ll_bf16 router GEMM kernels for shapes: ((4096, 288),).
+(Worker_TP0 pid=3627) INFO 10-23 17:08:19 [kernel_warmup.py:437] Using FlashInfer autotune cache file: /tmp/flashinfer_autotune/6f7236eca26894cf474ab8ef948a6a654f01788bc53684c4811a898ede70a820/autotune_configs.json
+2026-10-23 17:08:23,355 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP0 pid=3627) INFO 10-23 17:08:23 [kernel_warmup.py:359] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+[AutoTuner]: Tuning fp4_gemm:   0%|          | 0/22 [00:00<?, ?profile/s]2026-10-23 17:08:23,730 - INFO - core.py:564 - flashinfer.jit: Building JIT module trtllm_utils; this can take several minutes on first use.
+(EngineCore pid=3533) INFO 10-23 17:08:27 [shm_broadcast.py:812] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+[AutoTuner]: Tuning fp4_gemm:   5%|▍         | 1/22 [00:03<01:18,  3.72s/profile][AutoTuner]: Tuning fp4_gemm:   9%|▉         | 2/22 [00:04<00:39,  1.99s/profile][AutoTuner]: Tuning fp4_gemm:  14%|█▎        | 3/22 [00:05<00:27,  1.43s/profile][AutoTuner]: Tuning fp4_gemm:  18%|█▊        | 4/22 [00:05<00:20,  1.15s/profile][AutoTuner]: Tuning fp4_gemm:  23%|██▎       | 5/22 [00:06<00:16,  1.01profile/s][AutoTuner]: Tuning fp4_gemm:  27%|██▋       | 6/22 [00:07<00:14,  1.09profile/s][AutoTuner]: Tuning fp4_gemm:  32%|███▏      | 7/22 [00:08<00:15,  1.05s/profile][AutoTuner]: Tuning fp4_gemm:  36%|███▋      | 8/22 [00:09<00:13,  1.05profile/s][AutoTuner]: Tuning fp4_gemm:  41%|████      | 9/22 [00:10<00:11,  1.11profile/s][AutoTuner]: Tuning fp4_gemm:  45%|████▌     | 10/22 [00:11<00:10,  1.17profile/s][AutoTuner]: Tuning fp4_gemm:  50%|█████     | 11/22 [00:11<00:09,  1.19profile/s][AutoTuner]: Tuning fp4_gemm:  55%|█████▍    | 12/22 [00:12<00:08,  1.17profile/s][AutoTuner]: Tuning fp4_gemm:  59%|█████▉    | 13/22 [00:13<00:07,  1.16profile/s][AutoTuner]: Tuning fp4_gemm:  64%|██████▎   | 14/22 [00:14<00:07,  1.12profile/s][AutoTuner]: Tuning fp4_gemm:  68%|██████▊   | 15/22 [00:15<00:06,  1.09profile/s][AutoTuner]: Tuning fp4_gemm:  73%|███████▎  | 16/22 [00:16<00:05,  1.06profile/s][AutoTuner]: Tuning fp4_gemm:  77%|███████▋  | 17/22 [00:17<00:04,  1.01profile/s][AutoTuner]: Tuning fp4_gemm:  82%|████████▏ | 18/22 [00:18<00:04,  1.05s/profile]mentat ts=1792775322.940 event=service_never_listened service=openai port=8888
+[AutoTuner]: Tuning fp4_gemm:  86%|████████▋ | 19/22 [00:20<00:03,  1.09s/profile][AutoTuner]: Tuning fp4_gemm:  91%|█████████ | 20/22 [00:21<00:02,  1.16s/profile][AutoTuner]: Tuning fp4_gemm:  95%|█████████▌| 21/22 [00:24<00:01,  1.66s/profile][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 22/22 [00:29<00:00,  2.71s/profile][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 22/22 [00:29<00:00,  1.34s/profile]
+[AutoTuner]: Tuning fp4_gemm:   0%|          | 0/22 [00:00<?, ?profile/s][AutoTuner]: Tuning fp4_gemm:   5%|▍         | 1/22 [00:00<00:15,  1.38profile/s][AutoTuner]: Tuning fp4_gemm:   9%|▉         | 2/22 [00:01<00:14,  1.37profile/s][AutoTuner]: Tuning fp4_gemm:  14%|█▎        | 3/22 [00:02<00:13,  1.39profile/s][AutoTuner]: Tuning fp4_gemm:  18%|█▊        | 4/22 [00:02<00:12,  1.39profile/s][AutoTuner]: Tuning fp4_gemm:  23%|██▎       | 5/22 [00:03<00:11,  1.42profile/s][AutoTuner]: Tuning fp4_gemm:  27%|██▋       | 6/22 [00:04<00:11,  1.43profile/s][AutoTuner]: Tuning fp4_gemm:  32%|███▏      | 7/22 [00:04<00:10,  1.45profile/s][AutoTuner]: Tuning fp4_gemm:  36%|███▋      | 8/22 [00:05<00:09,  1.45profile/s][AutoTuner]: Tuning fp4_gemm:  41%|████      | 9/22 [00:06<00:08,  1.49profile/s][AutoTuner]: Tuning fp4_gemm:  45%|████▌     | 10/22 [00:06<00:08,  1.48profile/s][AutoTuner]: Tuning fp4_gemm:  50%|█████     | 11/22 [00:07<00:07,  1.45profile/s][AutoTuner]: Tuning fp4_gemm:  55%|█████▍    | 12/22 [00:08<00:06,  1.43profile/s][AutoTuner]: Tuning fp4_gemm:  59%|█████▉    | 13/22 [00:09<00:06,  1.40profile/s][AutoTuner]: Tuning fp4_gemm:  64%|██████▎   | 14/22 [00:09<00:05,  1.38profile/s][AutoTuner]: Tuning fp4_gemm:  68%|██████▊   | 15/22 [00:10<00:05,  1.34profile/s][AutoTuner]: Tuning fp4_gemm:  73%|███████▎  | 16/22 [00:11<00:04,  1.32profile/s][AutoTuner]: Tuning fp4_gemm:  77%|███████▋  | 17/22 [00:12<00:03,  1.28profile/s][AutoTuner]: Tuning fp4_gemm:  82%|████████▏ | 18/22 [00:13<00:03,  1.22profile/s][AutoTuner]: Tuning fp4_gemm:  86%|████████▋ | 19/22 [00:14<00:02,  1.17profile/s][AutoTuner]: Tuning fp4_gemm:  91%|█████████ | 20/22 [00:15<00:01,  1.14profile/s][AutoTuner]: Tuning fp4_gemm:  95%|█████████▌| 21/22 [00:16<00:00,  1.02profile/s][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 22/22 [00:18<00:00,  1.34s/profile][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 22/22 [00:18<00:00,  1.19profile/s]
+2026-10-23 17:09:23,142 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-10-23 17:09:23,328 - INFO - autotuner.py:3554 - flashinfer.jit: [Autotuner]: Saved 44 configs to /tmp/flashinfer_autotune/6f7236eca26894cf474ab8ef948a6a654f01788bc53684c4811a898ede70a820/autotune_configs.json (44 new, 0 from previous config)
+(EngineCore pid=3533) INFO 10-23 17:09:27 [shm_broadcast.py:812] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+/usr/local/lib/python3.12/dist-packages/triton/language/core.py:2284: UserWarning: tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.
+  warn("tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.")
+(Worker_TP0 pid=3627) INFO 10-23 17:09:40 [breakable_cudagraph.py:294] Breakable CUDA graph enabled
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/21 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   5%|▍         | 1/21 [00:00<00:04,  4.77it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 2/21 [00:01<00:11,  1.63it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▍        | 3/21 [00:02<00:20,  1.14s/it]Capturing CUDA graphs (PIECEWISE):  19%|█▉        | 4/21 [00:04<00:24,  1.46s/it]Capturing CUDA graphs (PIECEWISE):  24%|██▍       | 5/21 [00:06<00:26,  1.66s/it]Capturing CUDA graphs (PIECEWISE):  29%|██▊       | 6/21 [00:07<00:21,  1.40s/it]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 7/21 [00:09<00:22,  1.59s/it]Capturing CUDA graphs (PIECEWISE):  38%|███▊      | 8/21 [00:10<00:17,  1.35s/it]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 9/21 [00:12<00:18,  1.58s/it]Capturing CUDA graphs (PIECEWISE):  48%|████▊     | 10/21 [00:12<00:12,  1.14s/it]Capturing CUDA graphs (PIECEWISE):  52%|█████▏    | 11/21 [00:13<00:10,  1.06s/it]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 12/21 [00:14<00:08,  1.07it/s]Capturing CUDA graphs (PIECEWISE):  62%|██████▏   | 13/21 [00:15<00:07,  1.10it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 14/21 [00:15<00:04,  1.49it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████▏  | 15/21 [00:15<00:03,  1.81it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▌  | 16/21 [00:15<00:02,  2.37it/s]Capturing CUDA graphs (PIECEWISE):  81%|████████  | 17/21 [00:15<00:01,  3.05it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▌ | 18/21 [00:15<00:00,  3.79it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 19/21 [00:16<00:00,  4.59it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 21/21 [00:16<00:00,  6.23it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 21/21 [00:16<00:00,  1.30it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/83 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   1%|          | 1/83 [00:02<03:14,  2.38s/it]Capturing CUDA graphs (FULL):   2%|▏         | 2/83 [00:02<01:27,  1.09s/it]Capturing CUDA graphs (FULL):   4%|▎         | 3/83 [00:02<00:53,  1.50it/s]Capturing CUDA graphs (FULL):   5%|▍         | 4/83 [00:02<00:37,  2.13it/s]Capturing CUDA graphs (FULL):   6%|▌         | 5/83 [00:03<00:48,  1.60it/s]Capturing CUDA graphs (FULL):   7%|▋         | 6/83 [00:03<00:36,  2.12it/s]Capturing CUDA graphs (FULL):   8%|▊         | 7/83 [00:04<00:28,  2.68it/s]Capturing CUDA graphs (FULL):  10%|▉         | 8/83 [00:05<00:39,  1.88it/s]Capturing CUDA graphs (FULL):  11%|█         | 9/83 [00:05<00:30,  2.40it/s]Capturing CUDA graphs (FULL):  12%|█▏        | 10/83 [00:05<00:26,  2.77it/s]Capturing CUDA graphs (FULL):  13%|█▎        | 11/83 [00:05<00:23,  3.04it/s]Capturing CUDA graphs (FULL):  14%|█▍        | 12/83 [00:05<00:19,  3.58it/s]Capturing CUDA graphs (FULL):  16%|█▌        | 13/83 [00:05<00:16,  4.13it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 14/83 [00:06<00:14,  4.62it/s]Capturing CUDA graphs (FULL):  18%|█▊        | 15/83 [00:06<00:13,  5.04it/s]Capturing CUDA graphs (FULL):  19%|█▉        | 16/83 [00:06<00:14,  4.56it/s]Capturing CUDA graphs (FULL):  20%|██        | 17/83 [00:06<00:14,  4.44it/s]Capturing CUDA graphs (FULL):  22%|██▏       | 18/83 [00:07<00:14,  4.39it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 19/83 [00:07<00:14,  4.30it/s]Capturing CUDA graphs (FULL):  24%|██▍       | 20/83 [00:07<00:14,  4.30it/s]Capturing CUDA graphs (FULL):  25%|██▌       | 21/83 [00:07<00:14,  4.32it/s]Capturing CUDA graphs (FULL):  27%|██▋       | 22/83 [00:07<00:14,  4.29it/s]Capturing CUDA graphs (FULL):  28%|██▊       | 23/83 [00:08<00:12,  4.74it/s]Capturing CUDA graphs (FULL):  29%|██▉       | 24/83 [00:08<00:11,  5.14it/s]Capturing CUDA graphs (FULL):  30%|███       | 25/83 [00:08<00:11,  5.19it/s]Capturing CUDA graphs (FULL):  31%|███▏      | 26/83 [00:08<00:10,  5.61it/s]Capturing CUDA graphs (FULL):  33%|███▎      | 27/83 [00:08<00:09,  5.94it/s]Capturing CUDA graphs (FULL):  34%|███▎      | 28/83 [00:08<00:09,  6.00it/s]Capturing CUDA graphs (FULL):  35%|███▍      | 29/83 [00:09<00:08,  6.21it/s]Capturing CUDA graphs (FULL):  36%|███▌      | 30/83 [00:09<00:08,  6.36it/s]Capturing CUDA graphs (FULL):  37%|███▋      | 31/83 [00:09<00:07,  6.51it/s]Capturing CUDA graphs (FULL):  39%|███▊      | 32/83 [00:09<00:07,  6.57it/s]Capturing CUDA graphs (FULL):  40%|███▉      | 33/83 [00:09<00:07,  6.65it/s]Capturing CUDA graphs (FULL):  41%|████      | 34/83 [00:09<00:07,  6.76it/s]Capturing CUDA graphs (FULL):  42%|████▏     | 35/83 [00:09<00:07,  6.83it/s]Capturing CUDA graphs (FULL):  43%|████▎     | 36/83 [00:10<00:06,  6.90it/s]Capturing CUDA graphs (FULL):  45%|████▍     | 37/83 [00:10<00:06,  6.96it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 38/83 [00:10<00:06,  6.99it/s]Capturing CUDA graphs (FULL):  47%|████▋     | 39/83 [00:10<00:06,  6.99it/s]Capturing CUDA graphs (FULL):  48%|████▊     | 40/83 [00:10<00:06,  6.97it/s]Capturing CUDA graphs (FULL):  49%|████▉     | 41/83 [00:10<00:06,  6.41it/s]Capturing CUDA graphs (FULL):  51%|█████     | 42/83 [00:11<00:06,  6.14it/s]Capturing CUDA graphs (FULL):  52%|█████▏    | 43/83 [00:11<00:06,  6.43it/s]Capturing CUDA graphs (FULL):  53%|█████▎    | 44/83 [00:11<00:05,  6.64it/s]Capturing CUDA graphs (FULL):  54%|█████▍    | 45/83 [00:11<00:05,  6.80it/s]Capturing CUDA graphs (FULL):  55%|█████▌    | 46/83 [00:11<00:05,  6.86it/s]Capturing CUDA graphs (FULL):  57%|█████▋    | 47/83 [00:11<00:05,  6.23it/s]Capturing CUDA graphs (FULL):  58%|█████▊    | 48/83 [00:11<00:05,  5.92it/s]Capturing CUDA graphs (FULL):  59%|█████▉    | 49/83 [00:12<00:05,  5.96it/s]Capturing CUDA graphs (FULL):  60%|██████    | 50/83 [00:12<00:05,  5.95it/s]Capturing CUDA graphs (FULL):  61%|██████▏   | 51/83 [00:12<00:04,  6.46it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 52/83 [00:12<00:04,  6.76it/s]Capturing CUDA graphs (FULL):  64%|██████▍   | 53/83 [00:12<00:04,  7.08it/s]Capturing CUDA graphs (FULL):  65%|██████▌   | 54/83 [00:12<00:03,  7.36it/s]Capturing CUDA graphs (FULL):  66%|██████▋   | 55/83 [00:12<00:03,  7.37it/s]Capturing CUDA graphs (FULL):  67%|██████▋   | 56/83 [00:13<00:03,  7.58it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 57/83 [00:13<00:03,  7.73it/s]Capturing CUDA graphs (FULL):  70%|██████▉   | 58/83 [00:13<00:03,  7.88it/s]Capturing CUDA graphs (FULL):  71%|███████   | 59/83 [00:13<00:03,  7.79it/s]Capturing CUDA graphs (FULL):  72%|███████▏  | 60/83 [00:13<00:02,  7.83it/s]Capturing CUDA graphs (FULL):  73%|███████▎  | 61/83 [00:13<00:02,  7.88it/s]Capturing CUDA graphs (FULL):  75%|███████▍  | 62/83 [00:13<00:02,  7.93it/s]Capturing CUDA graphs (FULL):  76%|███████▌  | 63/83 [00:13<00:02,  7.95it/s]Capturing CUDA graphs (FULL):  77%|███████▋  | 64/83 [00:14<00:02,  7.91it/s]Capturing CUDA graphs (FULL):  78%|███████▊  | 65/83 [00:14<00:02,  7.93it/s]Capturing CUDA graphs (FULL):  80%|███████▉  | 66/83 [00:14<00:02,  8.00it/s]Capturing CUDA graphs (FULL):  81%|████████  | 67/83 [00:14<00:01,  8.11it/s]Capturing CUDA graphs (FULL):  82%|████████▏ | 68/83 [00:14<00:01,  8.18it/s]Capturing CUDA graphs (FULL):  83%|████████▎ | 69/83 [00:14<00:01,  8.25it/s]Capturing CUDA graphs (FULL):  84%|████████▍ | 70/83 [00:14<00:01,  8.35it/s]Capturing CUDA graphs (FULL):  86%|████████▌ | 71/83 [00:14<00:01,  8.08it/s]Capturing CUDA graphs (FULL):  87%|████████▋ | 72/83 [00:15<00:01,  8.03it/s]Capturing CUDA graphs (FULL):  88%|████████▊ | 73/83 [00:15<00:01,  7.89it/s]Capturing CUDA graphs (FULL):  89%|████████▉ | 74/83 [00:15<00:01,  8.11it/s]Capturing CUDA graphs (FULL):  90%|█████████ | 75/83 [00:15<00:00,  8.34it/s]Capturing CUDA graphs (FULL):  92%|█████████▏| 76/83 [00:15<00:00,  8.47it/s]Capturing CUDA graphs (FULL):  93%|█████████▎| 77/83 [00:15<00:00,  8.60it/s]Capturing CUDA graphs (FULL):  95%|█████████▌| 79/83 [00:15<00:00,  9.40it/s]Capturing CUDA graphs (FULL):  98%|█████████▊| 81/83 [00:16<00:00,  9.82it/s]Capturing CUDA graphs (FULL): 100%|██████████| 83/83 [00:16<00:00, 10.07it/s]Capturing CUDA graphs (FULL): 100%|██████████| 83/83 [00:16<00:00,  5.12it/s]
+(Worker_TP0 pid=3627) INFO 10-23 17:10:12 [speculator.py:147] Capturing model for DFlash2 speculator...
+Capturing dflash2 CUDA graphs (FULL):   0%|          | 0/83 [00:00<?, ?it/s]Capturing dflash2 CUDA graphs (FULL):   2%|▏         | 2/83 [00:00<00:04, 18.51it/s]Capturing dflash2 CUDA graphs (FULL):   7%|▋         | 6/83 [00:00<00:02, 29.82it/s]Capturing dflash2 CUDA graphs (FULL):  12%|█▏        | 10/83 [00:00<00:02, 33.82it/s]Capturing dflash2 CUDA graphs (FULL):  17%|█▋        | 14/83 [00:00<00:02, 33.44it/s]Capturing dflash2 CUDA graphs (FULL):  22%|██▏       | 18/83 [00:00<00:01, 33.85it/s]Capturing dflash2 CUDA graphs (FULL):  27%|██▋       | 22/83 [00:00<00:01, 34.69it/s]Capturing dflash2 CUDA graphs (FULL):  31%|███▏      | 26/83 [00:00<00:01, 36.25it/s]Capturing dflash2 CUDA graphs (FULL):  36%|███▌      | 30/83 [00:00<00:01, 37.17it/s]Capturing dflash2 CUDA graphs (FULL):  42%|████▏     | 35/83 [00:00<00:01, 39.16it/s]Capturing dflash2 CUDA graphs (FULL):  48%|████▊     | 40/83 [00:01<00:01, 40.96it/s]Capturing dflash2 CUDA graphs (FULL):  54%|█████▍    | 45/83 [00:01<00:00, 42.89it/s]Capturing dflash2 CUDA graphs (FULL):  60%|██████    | 50/83 [00:01<00:00, 44.61it/s]Capturing dflash2 CUDA graphs (FULL):  70%|██████▉   | 58/83 [00:01<00:00, 52.89it/s]Capturing dflash2 CUDA graphs (FULL):  82%|████████▏ | 68/83 [00:01<00:00, 66.02it/s]Capturing dflash2 CUDA graphs (FULL):  95%|█████████▌| 79/83 [00:01<00:00, 78.45it/s]Capturing dflash2 CUDA graphs (FULL): 100%|██████████| 83/83 [00:01<00:00, 50.18it/s]
+(Worker_TP0 pid=3627) INFO 10-23 17:10:14 [model_runner.py:1059] Graph capturing finished in 35 secs, took 2.34 GiB
+(Worker_TP0 pid=3627) INFO 10-23 17:10:14 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=3533) INFO 10-23 17:10:14 [core.py:383] init engine (profile, create kv cache, warmup model) took 196.98 s
+(EngineCore pid=3533) INFO 10-23 17:10:15 [kv_cache_utils.py:763] kv cache group sizes [3584, 16, 3584, 3584, 3584, 3584, 256]
+(EngineCore pid=3533) INFO 10-23 17:10:15 [kv_cache_utils.py:764] kv lcm block sizes 3584
+(EngineCore pid=3533) WARNING 10-23 17:10:17 [scheduler.py:298] EAGLE trailing prefix-cache block dropping is disabled. This is experimental and may affect speculative-token acceptance rates.
+(EngineCore pid=3533) INFO 10-23 17:10:17 [adaptive_k.py:182] adaptive k: code mode gated, 108 tokens hold a backtick, tool call markers 154843/154844
+(EngineCore pid=3533) INFO 10-23 17:10:17 [adaptive_k.py:169] adaptive k: levels [2, 3, 4, 5, 7], online cost model from (27.5, 0.795, 0.5)
+(EngineCore pid=3533) INFO 10-23 17:10:17 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=3533) INFO 10-23 17:10:17 [compilation.py:331] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=1) INFO 10-23 17:10:17 [entry.py:132] Supported tasks: ['generate']
+(APIServer pid=1) INFO 10-23 17:10:18 [factories.py:76] Scale-out endpoints are disabled. Set --enable-scale-out to enable them.
+(APIServer pid=1) INFO 10-23 17:10:18 [parser_manager.py:35] "auto" tool choice has been enabled.
+(APIServer pid=1) INFO 10-23 17:10:18 [hf.py:642] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1) WARNING 10-23 17:10:18 [model.py:1850] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1) INFO 10-23 17:10:18 [entry.py:136] Starting vLLM server on http://0.0.0.0:8888
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:60] Available routes are:
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /docs, Methods: GET, HEAD
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /load, Methods: GET
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /version, Methods: GET
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /kv_event_sources, Methods: GET
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /health, Methods: GET
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /metrics, Methods: GET
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /tokenize, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /detokenize, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /v1/models, Methods: GET
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /ping, Methods: GET
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /ping, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /invocations, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /v1/responses, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /v1/completions, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /v1/messages, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /generative_scoring, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 10-23 17:10:18 [launcher.py:69] Route: /is_scaling_elastic_ep, Methods: POST
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:50650 - "GET /v1/models HTTP/1.1" 200 OK
+(Worker_TP0 pid=3627) WARNING 10-23 17:10:21 [jit_monitor.py:140] Triton kernel JIT compilation during inference: BuildPrefillChunkMetadataKernel.kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=3627) WARNING 10-23 17:10:21 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _kpool_tail_seed_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=3627) WARNING 10-23 17:10:22 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _prepare_dflash_inputs_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=3627) WARNING 10-23 17:10:22 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _compute_local_logits_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=3627) WARNING 10-23 17:10:22 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _rejection_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=3627) WARNING 10-23 17:10:22 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _resample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=3627) WARNING 10-23 17:10:22 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _accumulate_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+INFO:     127.0.0.1:50652 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+self-test: ok    'What is the capital of France? Answer with o' -> 'Paris'
+(EngineCore pid=3533) INFO 10-23 17:10:22 [adaptive_k.py:252] adaptive k: cost model base 25.4 ms, 0.793 ms/expert, 0.497 ms/token, diversity 0.65, 1 steps, mean error 1%, 0 code-mode switches
+INFO:     127.0.0.1:50654 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+self-test: ok    'What is 12 + 7? Answer with just the number.' -> '19'
+(EngineCore pid=3533) INFO 10-23 17:10:23 [adaptive_k.py:371] adaptive k: 7 -> 4; steps per k so far {4: 1, 7: 11}
+INFO:     127.0.0.1:50666 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+self-test: ok    'Complete with one word: the opposite of hot ' -> 'The opposite of hot is **cold**.'
+INFO:     127.0.0.1:50676 - "GET /metrics HTTP/1.1" 200 OK
+self-test: acceptance length 4.25 of max 8 (per-token rate 46.4%, k=7)
+self-test: PASSED
+== stage: serving ==
+INFO:     127.0.0.1:47832 - "GET /health HTTP/1.1" 200 OK
+(Worker_TP0 pid=3627) WARNING 10-23 17:10:27 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=3627) WARNING 10-23 17:10:27 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_step_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=3627) WARNING 10-23 17:10:28 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_mask_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=1) INFO 10-23 17:10:28 [loggers.py:320] Engine 000: Avg prompt throughput: 8.5 tokens/s, Avg generation throughput: 2.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:10:28 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.14, Accepted throughput: 1.40 tokens/s, Drafted throughput: 3.74 tokens/s, Accepted: 15 tokens, Drafted: 40 tokens, Per-position acceptance rate: 0.714, 0.714, 0.286, 0.143, 0.143, 0.143, 0.000, Avg Draft acceptance rate: 37.5%
+(EngineCore pid=3533) INFO 10-23 17:10:28 [adaptive_k.py:371] adaptive k: 4 -> 2; steps per k so far {2: 1, 4: 19, 7: 11}
+INFO:     127.0.0.1:47842 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47848 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43068 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 10-23 17:10:38 [loggers.py:320] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 5.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:10:38 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.36, Accepted throughput: 3.40 tokens/s, Drafted throughput: 8.90 tokens/s, Accepted: 34 tokens, Drafted: 89 tokens, Per-position acceptance rate: 0.760, 0.480, 0.080, 0.040, 0.000, 0.000, 0.000, Avg Draft acceptance rate: 38.2%
+INFO:     127.0.0.1:43072 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43086 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 10-23 17:10:48 [loggers.py:320] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:58100 - "GET /v1/models HTTP/1.1" 200 OK
+(EngineCore pid=3533) INFO 10-23 17:11:00 [adaptive_k.py:252] adaptive k: cost model base 32.5 ms, 0.782 ms/expert, 0.491 ms/token, diversity 0.28, 34 steps, mean error 9%, 0 code-mode switches
+(EngineCore pid=3533) INFO 10-23 17:11:00 [adaptive_k.py:371] adaptive k: 3 -> 7; steps per k so far {2: 6, 3: 7, 4: 19, 5: 4, 7: 12}
+INFO:     127.0.0.1:58112 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58116 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58118 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58134 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 10-23 17:11:08 [loggers.py:320] Engine 000: Avg prompt throughput: 24.1 tokens/s, Avg generation throughput: 4.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:11:08 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 4.44, Accepted throughput: 1.03 tokens/s, Drafted throughput: 1.70 tokens/s, Accepted: 31 tokens, Drafted: 51 tokens, Per-position acceptance rate: 1.000, 0.889, 0.778, 0.222, 0.222, 0.222, 0.111, Avg Draft acceptance rate: 60.8%
+(Worker_TP0 pid=3627) WARNING 10-23 17:11:14 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _select_topk_rows_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+INFO:     127.0.0.1:58146 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58702 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58706 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58722 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+(APIServer pid=1) INFO 10-23 17:11:18 [loggers.py:320] Engine 000: Avg prompt throughput: 289.3 tokens/s, Avg generation throughput: 1.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:11:18 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 4.75, Accepted throughput: 1.50 tokens/s, Drafted throughput: 2.80 tokens/s, Accepted: 15 tokens, Drafted: 28 tokens, Per-position acceptance rate: 1.000, 1.000, 0.500, 0.500, 0.250, 0.250, 0.250, Avg Draft acceptance rate: 53.6%
+(APIServer pid=1) INFO 10-23 17:11:28 [loggers.py:320] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+INFO:     127.0.0.1:33216 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60842 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=3533) INFO 10-23 17:12:45 [adaptive_k.py:252] adaptive k: cost model base 32.8 ms, 0.769 ms/expert, 0.488 ms/token, diversity 0.37, 52 steps, mean error 13%, 1 code-mode switches
+(EngineCore pid=3533) INFO 10-23 17:12:45 [adaptive_k.py:371] adaptive k: 7 -> 4; steps per k so far {2: 6, 3: 7, 4: 20, 5: 4, 7: 61}
+INFO:     10.10.0.2:48278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:45110 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 10-23 17:12:48 [loggers.py:320] Engine 000: Avg prompt throughput: 19488.4 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:12:48 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.85, Accepted throughput: 1.36 tokens/s, Drafted throughput: 3.21 tokens/s, Accepted: 122 tokens, Drafted: 289 tokens, Per-position acceptance rate: 0.833, 0.576, 0.348, 0.091, 0.000, 0.000, 0.000, Avg Draft acceptance rate: 42.2%
+(EngineCore pid=3533) INFO 10-23 17:12:50 [adaptive_k.py:371] adaptive k: 7 -> 3; steps per k so far {2: 6, 3: 55, 4: 68, 5: 7, 7: 73}
+INFO:     10.10.0.2:59284 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=3533) INFO 10-23 17:12:56 [adaptive_k.py:371] adaptive k: 3 -> 2; steps per k so far {2: 7, 3: 114, 4: 114, 5: 19, 7: 79}
+(APIServer pid=1) INFO 10-23 17:12:58 [loggers.py:320] Engine 000: Avg prompt throughput: 3.4 tokens/s, Avg generation throughput: 60.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:12:58 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.76, Accepted throughput: 38.50 tokens/s, Drafted throughput: 81.49 tokens/s, Accepted: 385 tokens, Drafted: 815 tokens, Per-position acceptance rate: 0.817, 0.534, 0.329, 0.064, 0.005, 0.005, 0.005, Avg Draft acceptance rate: 47.2%
+INFO:     10.10.0.2:42812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=3627) WARNING 10-23 17:12:59 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _refit_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=3533) INFO 10-23 17:13:01 [adaptive_k.py:371] adaptive k: 3 -> 5; steps per k so far {2: 9, 3: 181, 4: 149, 5: 27, 7: 83}
+INFO:     10.10.0.2:42826 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:40958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 10-23 17:13:08 [loggers.py:320] Engine 000: Avg prompt throughput: 12.0 tokens/s, Avg generation throughput: 68.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:13:08 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.44, Accepted throughput: 48.80 tokens/s, Drafted throughput: 79.69 tokens/s, Accepted: 488 tokens, Drafted: 797 tokens, Per-position acceptance rate: 0.830, 0.595, 0.390, 0.175, 0.160, 0.150, 0.140, Avg Draft acceptance rate: 61.2%
+INFO:     10.10.0.2:40960 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:40972 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:40984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:40988 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     10.10.0.2:41000 - "GET /version HTTP/1.1" 200 OK
+INFO:     10.10.0.2:41014 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=3627) WARNING 10-23 17:13:17 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=3533) INFO 10-23 17:13:18 [adaptive_k.py:252] adaptive k: cost model base 30.5 ms, 0.698 ms/expert, 0.476 ms/token, diversity 0.48, 563 steps, mean error 10%, 8 code-mode switches
+(APIServer pid=1) INFO 10-23 17:13:18 [loggers.py:320] Engine 000: Avg prompt throughput: 129.3 tokens/s, Avg generation throughput: 16.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, MM cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:13:18 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 6.83, Accepted throughput: 14.00 tokens/s, Drafted throughput: 16.80 tokens/s, Accepted: 140 tokens, Drafted: 168 tokens, Per-position acceptance rate: 1.000, 0.875, 0.875, 0.875, 0.792, 0.750, 0.667, Avg Draft acceptance rate: 83.3%
+(EngineCore pid=3533) INFO 10-23 17:13:19 [adaptive_k.py:371] adaptive k: 7 -> 4; steps per k so far {2: 16, 3: 258, 4: 150, 5: 50, 7: 176}
+INFO:     10.10.0.2:56286 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:56286 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:56300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:56300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=3533) INFO 10-23 17:13:24 [adaptive_k.py:371] adaptive k: 3 -> 2; steps per k so far {2: 17, 3: 285, 4: 164, 5: 65, 7: 212}
+INFO:     10.10.0.2:56304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:56304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:56304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:39048 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:39048 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 10-23 17:13:28 [loggers.py:320] Engine 000: Avg prompt throughput: 134.5 tokens/s, Avg generation throughput: 41.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 5.0%, MM cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:13:28 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.02, Accepted throughput: 27.30 tokens/s, Drafted throughput: 67.79 tokens/s, Accepted: 273 tokens, Drafted: 678 tokens, Per-position acceptance rate: 0.719, 0.600, 0.407, 0.163, 0.059, 0.044, 0.030, Avg Draft acceptance rate: 40.3%
+(EngineCore pid=3533) INFO 10-23 17:13:30 [adaptive_k.py:371] adaptive k: 5 -> 7; steps per k so far {2: 19, 3: 300, 4: 205, 5: 71, 7: 233}
+INFO:     10.10.0.2:39058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:39058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:39058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:39062 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:39062 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=3533) INFO 10-23 17:13:35 [adaptive_k.py:371] adaptive k: 7 -> 5; steps per k so far {2: 19, 3: 300, 4: 211, 5: 76, 7: 301}
+INFO:     10.10.0.2:39070 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     10.10.0.2:39070 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 10-23 17:13:38 [loggers.py:320] Engine 000: Avg prompt throughput: 175.8 tokens/s, Avg generation throughput: 48.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 8.8%, MM cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:13:38 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.76, Accepted throughput: 35.59 tokens/s, Drafted throughput: 71.99 tokens/s, Accepted: 356 tokens, Drafted: 720 tokens, Per-position acceptance rate: 0.837, 0.643, 0.481, 0.372, 0.264, 0.093, 0.070, Avg Draft acceptance rate: 49.4%
+INFO:     10.10.0.2:39070 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:39070 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=3533) INFO 10-23 17:13:40 [adaptive_k.py:371] adaptive k: 7 -> 5; steps per k so far {2: 21, 3: 302, 4: 211, 5: 132, 7: 316}
+INFO:     10.10.0.2:45148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:45148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:45148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=3533) INFO 10-23 17:13:45 [adaptive_k.py:371] adaptive k: 5 -> 2; steps per k so far {2: 22, 3: 326, 4: 211, 5: 190, 7: 322}
+INFO:     10.10.0.2:45156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:45156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 10-23 17:13:48 [loggers.py:320] Engine 000: Avg prompt throughput: 119.6 tokens/s, Avg generation throughput: 46.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 12.2%, MM cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:13:48 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.13, Accepted throughput: 31.50 tokens/s, Drafted throughput: 71.19 tokens/s, Accepted: 315 tokens, Drafted: 712 tokens, Per-position acceptance rate: 0.757, 0.568, 0.405, 0.203, 0.162, 0.020, 0.014, Avg Draft acceptance rate: 44.2%
+(EngineCore pid=3533) INFO 10-23 17:13:48 [adaptive_k.py:252] adaptive k: cost model base 30.9 ms, 0.583 ms/expert, 0.442 ms/token, diversity 0.68, 999 steps, mean error 10%, 27 code-mode switches
+INFO:     10.10.0.2:47128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=3533) INFO 10-23 17:13:50 [adaptive_k.py:371] adaptive k: 3 -> 5; steps per k so far {2: 23, 3: 380, 4: 211, 5: 225, 7: 335}
+INFO:     10.10.0.2:47130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:47130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:47142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=3533) INFO 10-23 17:13:56 [adaptive_k.py:371] adaptive k: 4 -> 2; steps per k so far {2: 79, 3: 388, 4: 252, 5: 236, 7: 338}
+INFO:     10.10.0.2:47156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 10-23 17:13:58 [loggers.py:320] Engine 000: Avg prompt throughput: 58.4 tokens/s, Avg generation throughput: 39.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 14.7%, MM cache hit rate: 0.0%
+(APIServer pid=1) INFO 10-23 17:13:58 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.11, Accepted throughput: 20.50 tokens/s, Drafted throughput: 59.59 tokens/s, Accepted: 205 tokens, Drafted: 596 tokens, Per-position acceptance rate: 0.636, 0.310, 0.076, 0.033, 0.027, 0.016, 0.016, Avg Draft acceptance rate: 34.4%
+INFO:     10.10.0.2:47156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:47156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:50474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:50474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     10.10.0.2:50474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=3533) INFO 10-23 17:14:02 [adaptive_k.py:371] adaptive k: 2 -> 4; steps per k so far {2: 139, 3: 395, 4: 278, 5: 239, 7: 354}
+INFO:     10.10.0.2:50486 - "POST /v1/chat/completions HTTP/1.1" 200 OK

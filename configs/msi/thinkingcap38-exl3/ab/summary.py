@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-import json
+import json, os
+runs = os.environ.get("TC_RUNS", os.path.join(os.environ["HOME"], "runs"))
 rows = []
 for l in ["base", "tc"]:
     try:
-        rows += json.load(open(f"/home/<user>/runs/tc38-ab-{l}.json"))
+        rows += json.load(open(os.path.join(runs, f"tc38-ab-{l}.json")))
     except Exception as e:
         print(l, "missing", e)
 ok = [r for r in rows if "error" not in r]

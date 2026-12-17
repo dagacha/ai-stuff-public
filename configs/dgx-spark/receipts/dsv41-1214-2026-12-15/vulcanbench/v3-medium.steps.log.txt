@@ -1,0 +1,4 @@
+2026-12-15T23:01:17+00:00 START oss-flask-teardown-robust
+2026-12-15T23:21:22+00:00 END oss-flask-teardown-robust rc=0 functional=0.0 total=0.0 
+2026-12-15T23:21:22+00:00 START oss-sqlglot-qualify-lateral-star
+2026-12-15T23:49:02+00:00 STOPPED by operator: harness drops reasoning

@@ -1,0 +1,67 @@
+#!/bin/bash
+# v2 2026-10-24 (after PR #142 review): report selection by stage marker, info output captured before grep, mv errors visible. The 12:27 gate ran v1 (see trial doc).
+# ThinkingCap trial on spark-head: install the converted checkpoint, swap it into the live Qwen container, check, gate from gn100, decide, roll back unless clearly better.
+S=/tmp/claude-1000/-home-dgx/f2ea81ea-c7dc-4ae2-88c3-96e82196a59d/scratchpad
+OUT=$HOME/models/ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP; SRC=$HOME/models/thinkingcap-bf16
+HF=$HOME/.cache/huggingface; VH=$HF/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP; VREV=$(cat $VH/refs/main)
+MID=local/ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP; MDIR=$HF/hub/models--local--ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP
+REV=$(echo -n "thinkingcap-mlx4-2026-10-24" | sha1sum | cut -c1-40)
+IMG=tensorfold-qwen38:v0.6.1-grammar; C=qwen38-flash-next-tf; URL=http://127.0.0.1:8889
+RCPT=$HOME/tf-logs/thinkingcap-gate-2026-10-24.txt
+BASE_REASONING=35285   # live Qwen (Vontra) on the same 24 prompts, seed 42, 2026-10-23
+log(){ echo "### $* $(date -Is)" | tee -a $RCPT; }
+SERVE_ARGS=(--host 0.0.0.0 --port 8889 --name Qwen3.8-Flash-Next --parallel 5 --context 262144 --kv-dtype int8 --mtp-drafts 6 --mtp-confidence 0.60 --temperature 1.0 --top-p 0.95 --top-k 20 --max-tokens 32768 --ple-on-ssd --vision --vision-max-images 50 --thinking)
+run_container(){ # $1 = model id
+  docker run -d --name $C --gpus all --ipc=host --network host --ulimit memlock=-1 --ulimit stack=67108864 \
+    -e HF_HUB_OFFLINE=1 -e TENSORFOLD_NO_UPDATE_CHECK=1 -e TENSORFOLD_PREFILL_ROWS=2048 -e TENSORFOLD_VIDEO_TOKENS=16384 \
+    -e TENSORFOLD_VISION_WORKSPACE_MIB=0 -e TENSORFOLD_MTP_COPY=1 -e TENSORFOLD_MEMORY_RESERVE_GIB=2 -e TENSORFOLD_IMAGE_TOKENS=16384 \
+    -v $HF:/root/.cache/huggingface -v $HOME/.cache/tensorfold-qwen38:/cache $IMG tensorfold serve "$1" "${SERVE_ARGS[@]}" >/dev/null
+}
+wait_health(){ # up to 20 min
+  for i in $(seq 1 240); do
+    code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 $URL/health 2>/dev/null); [ "$code" = 200 ] && return 0
+    [ "$(docker inspect -f '{{.State.Running}}' $C 2>/dev/null)" = true ] || { docker logs --tail 30 $C 2>&1 | tee -a $RCPT; return 1; }
+    sleep 5
+  done; return 1
+}
+smoke(){ curl -s --max-time 180 $URL/v1/chat/completions -H 'Content-Type: application/json' -d '{"model":"Qwen3.8-Flash-Next","max_tokens":32,"temperature":0,"chat_template_kwargs":{"enable_thinking":false},"messages":[{"role":"user","content":"Reply with OK."}]}' | python3 -c 'import json,sys;r=json.load(sys.stdin);print(r["choices"][0]["message"]["content"][:60])'; }
+stop_container(){ docker stop -t 30 $C >/dev/null 2>&1; docker rm -f $C >/dev/null 2>&1; }
+rollback(){ log "ROLLBACK to Vontra: $1"; stop_container; run_container Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP; if wait_health; then log "rollback health 200, smoke: $(smoke)"; else log "ROLLBACK FAILED: Qwen is DOWN"; fi; echo "DECISION ROLLBACK ($1)" | tee -a $RCPT; }
+
+log "install checkpoint as $MID @ $REV"
+mkdir -p $MDIR/snapshots/$REV $MDIR/refs
+[ -e $MDIR/snapshots/$REV/model.safetensors.index.json ] || mv $OUT/model-*.safetensors $OUT/model.safetensors.index.json $MDIR/snapshots/$REV/ || { log "install failed"; exit 1; }
+cp $VH/snapshots/$VREV/config.json $MDIR/snapshots/$REV/config.json      # same architecture + quantization block, see trial doc
+for f in tokenizer.json tokenizer_config.json vocab.json merges.txt chat_template.jinja generation_config.json preprocessor_config.json video_preprocessor_config.json LICENSE; do cp $SRC/$f $MDIR/snapshots/$REV/ || log "WARN missing $f"; done
+echo -n $REV > $MDIR/refs/main
+ls $MDIR/snapshots/$REV | wc -l | tee -a $RCPT; du -sh $MDIR/snapshots/$REV | tee -a $RCPT
+log "tensorfold info"
+INFO=$(docker run --rm -e HF_HUB_OFFLINE=1 -v $HF:/root/.cache/huggingface:ro --entrypoint tensorfold $IMG info $MID 2>&1); echo "$INFO" | tee -a $RCPT
+grep -qE 'runs on.*NVIDIA GPUs' <<<"$INFO" || { log "tensorfold info does not accept the checkpoint; nothing changed"; echo "DECISION ABORT (info)" | tee -a $RCPT; exit 1; }
+log "pre-state"; docker inspect -f '{{.Config.Image}} {{join .Args " "}}' $C | tee -a $RCPT
+log "stop live Qwen"; stop_container
+log "start ThinkingCap"; run_container $MID
+if ! wait_health; then rollback "ThinkingCap failed to come up"; exit 1; fi
+log "health 200 after start; smoke: $(smoke)"
+docker logs $C 2>&1 | grep -iE 'loaded|GiB|streams|window|error|warn' | head -20 | tee -a $RCPT
+cd $S/tools4c/tools
+log "toolcheck"; API_URL=$URL python3 toolcheck.py 2>&1 | tee -a $RCPT
+log "visioncheck"; API_URL=$URL python3 visioncheck.py 2>&1 | tee -a $RCPT
+log "needle"; API_URL=$URL python3 needle.py thinkingcap 248000 2>&1 | tee -a $RCPT
+log "gate on gn100 (tool-eval full + hard, think-tokens)"
+T0=$(date -u +%Y-%m-%dT%H-%M)
+scp -q $S/tc-gn100-gate.sh dgx@10.10.0.2:~/runs/tc-gn100-gate.sh
+ssh dgx@10.10.0.2 'bash ~/runs/tc-gn100-gate.sh > ~/runs/tc-gn100-gate-2026-10-24.log 2>&1; echo gn100-gate-exit $?' | tee -a $RCPT
+log "results"
+# the gn100 script prints "REPORT full <path>" and "REPORT hard <path>" after each stage (every report contains the words "Hard Mode", so the file content cannot tell them apart)
+score(){ ssh dgx@10.10.0.2 "f=\$(grep -m1 '^REPORT $1 ' ~/runs/tc-gn100-gate-2026-10-24.log | cut -d' ' -f3); echo \"$1 \$f \$(grep -m1 'Final Score' \$f)\" >&2; grep -m1 'Final Score' \$f | grep -oE '[0-9]+' | head -1" 2>>$RCPT; }
+FULL=$(score full); HARD=$(score hard)
+REAS=$(ssh dgx@10.10.0.2 "python3 -c \"import json;rs=[json.loads(l) for l in open('/home/dgx/runs/think-tokens-thinkingcap-mlx4-2026-10-24.jsonl') if 'usage' in l];print(sum(x['usage']['completion_tokens_details']['reasoning_tokens'] for x in rs), len(rs))\"")
+set -- $REAS; RSUM=${1:-0}; RN=${2:-0}
+echo "tool-eval full=$FULL hard=$HARD (baseline 87/83); reasoning tokens=$RSUM over $RN prompts (baseline $BASE_REASONING over 24)" | tee -a $RCPT
+if [ -n "$FULL" ] && [ -n "$HARD" ] && [ "$FULL" -ge 86 ] && [ "$HARD" -ge 82 ] && [ "$RN" = 24 ] && [ "$RSUM" -le $((BASE_REASONING * 80 / 100)) ]; then
+  echo "DECISION KEEP ThinkingCap live (score within 1 point of baseline, >=20% fewer reasoning tokens)" | tee -a $RCPT
+else
+  rollback "not clearly better: full=$FULL hard=$HARD reasoning=$RSUM"
+fi
+log "end"

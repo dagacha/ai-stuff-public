@@ -1,0 +1,11 @@
+# Trial 2026-12-15: stock recipe, site values only. GLM keeps :8888 (head proxy), so the trial uses its own port.
+WORKER=dgx@10.10.4.2
+PORT=8899
+VISION_ON_WORKER=1   # gn100 fell to 2.9 GiB available in the 2026-12-15 trial
+# Maintainer advice in issue 187 (2026-12-15): hold the graph cache down to keep memory free
+GRAPH_FLOOR_GIB=3.5
+GRAPHS_MAX=24
+# gn100 fell to 2.1 GiB at the start of a long-context test on 2026-12-16 (maintainer advice, issue 187)
+POOL_TOKENS=1048576
+# Not installed here: root daemon, not tested on kernel 6.17, and gn100 has a desktop session
+SPARK_ATTIC=0

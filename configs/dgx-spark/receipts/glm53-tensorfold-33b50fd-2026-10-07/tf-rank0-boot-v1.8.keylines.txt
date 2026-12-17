@@ -1,0 +1,26 @@
+[tensorfold] EXL3 support is experimental: replies are exact, but the MLX checkpoint (Vontra/GLM-5.3-Flash-MLX-4bit-MTP) is tested more and runs faster (docs/recipes/glm-5.3-flash.md)
+[tensorfold] GLM-5.3-Flash runs on two NVIDIA GPUs with 128 GB each (two DGX Sparks): pull it on both and serve with --tp 2 on both (docs/recipes/glm-5.3-flash.md)
+[tensorfold] loading GLM-5.3-Flash-EXL3: GLM-5.3-Flash (glm5_next) on CUDA, rank 0 of 2
+[tensorfold] building CUDA extension tensorfold_roce_v1 (first start after an install or update; later starts reuse it)
+[tensorfold] all-gathers up to 512 KiB over RoCE (rocep1s0f0, roceP2p1s0f0; b12x's RoCEnante transport), larger ones over NCCL
+[tensorfold] CUDA rank 0 startup estimate 88.09 GiB within 98.47 GiB; native 1048576, allocated prompt/reply window 1048576, cache slots 1048592
+[tensorfold] the checkpoint's MTP head is not loaded (TF_GLM_MTP=auto): DFlash2 drafts every request
+[tensorfold] building CUDA extension tensorfold_glm_l2pf_v2 (first start after an install or update; later starts reuse it)
+[tensorfold] L2 prefetch in decode windows (bulk, up to 8 MiB a site): a 45 sites 8.0 MiB, f 45 sites 8.0 MiB, o 45 sites 8.0 MiB
+[tensorfold] building CUDA extension tensorfold_glm_hc_v2 (first start after an install or update; later starts reuse it)
+[tensorfold] building CUDA extension tensorfold_qmm_v4 (first start after an install or update; later starts reuse it)
+[tensorfold] building CUDA extension tensorfold_glm_kda_v2 (first start after an install or update; later starts reuse it)
+[tensorfold] building CUDA extension tensorfold_experts_v8 (first start after an install or update; later starts reuse it)
+[tensorfold] building CUDA extension tensorfold_glm_exl3_v20 (first start after an install or update; later starts reuse it)
+[tensorfold] prompt chunks' hyper-connections: rows split between the ranks, exchanges by send/receive on a second stream in 2 pieces, the next block's front on own rows meanwhile (chunks of 64+ rows)
+[tensorfold] verify windows up to 16 rows, CUDA graphs for 1, 2, 3, 4, 5, 6, 7, 8, 16 rows (TF_GLM_MAX_ROWS, TF_GLM_WIDE_GRAPHS); copies from the reply match 16 tokens (TF_GLM_COPY_REPLY_MATCH)
+[tensorfold] TF_GLM_KV=fp8: the DSA latent cache and the indexer's pooled keys as e4m3 rows with a power-of-two scale each (lossy; drafted replies still equal serial ones)
+[tensorfold] prompt chunks and kept prompt states on a 64-token grid (TF_GLM_PROMPT_GRID)
+[tensorfold] TF_GLM_KDA_CHUNKED=1: KDA prompt chunks in chunked (WY) form, 32-row sub-chunks (close to the serial kernel, not its bits; decode keeps the serial kernel)
+[tensorfold] shared-prefix prompt states: kept where a prompt stops sharing another and at the end of its system block, when they add 256+ tokens (TF_GLM_SHARED_PREFIX)
+[tensorfold] building CUDA extension tensorfold_glm_kda_chunk (first start after an install or update; later starts reuse it)
+[tensorfold] drafter timings (ms, fastest of 7): {'v1': 27.16, 'v2': 33.87, 'v3': 39.82, 'v4': 46.53, 'v5': 50.51, 'v6': 55.28, 'v7': 57.12, 'v8': 59.79, 'block': 3.03, 'taps8': 0.41}
+[tensorfold] drafter costs (ms): verify 27.2 35.5 39.8 44.1 48.5 52.8 57.1 61.4; DFlash2 block 3.03 (+0.051 a tap row)
+[tensorfold] vision: image and video input, a 1.05 GiB tower with 0.75 GiB of workspace; at most 2048 tokens a picture, 16384 a clip (128 frames at 2 a second)
+[tensorfold] --parallel 4: up to 4 requests decode together, their caches in one pool of 2244608 tokens (each up to 1048576), their verify windows 32 rows together (TF_GLM_MULTI_WINDOW); DFlash2 drafts, prompt chunks of 1024 rows while others decode (TF_GLM_FILL_ROWS, TF_GLM_FILL_SHARE 0.5); waiting prompts share prompt chunks (TF_GLM_MULTI_PREFILL); sampler streams, depth policy, async messages off, lone stream on the one-stream graphs off; prompt layer slices target 200 ms
+[tensorfold] serving GLM-5.3-Flash-EXL3 at http://0.0.0.0:8888/v1 on CUDA, rank 0 of 2 (sampling: temperature 1.0, top_p 0.95; drafts: on; prompts: bf16 activations; context: 1048576; loaded in 280.4s)

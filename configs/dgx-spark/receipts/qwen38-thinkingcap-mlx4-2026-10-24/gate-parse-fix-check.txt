@@ -1,0 +1,8 @@
+# gate-parse-fix-check: tc-gate.sh v2 score extraction run against the two reports of the 12:28 gate (fake gn100 log with REPORT lines), 2026-10-24 19:2x BST
+full /home/dgx/runs/runs/2026/10/2026-10-24T11-30-04.597999Z_a485445e.md - **Final Score**: **82** / 100
+hard /home/dgx/runs/runs/2026/10/2026-10-24T11-39-47.221160Z_53fcc368.md - **Final Score**: **73** / 100
+FULL=82 HARD=73
+ROLLBACK (full=82 hard=73 reasoning=16426)
+KEEP (with full=87 hard=83 reasoning=16426: rule accepts)
+# retype_u32 unit test (test_retype_u32.py in tensorfold-qwen38:v0.6.1-grammar):
+retype_u32 OK: header I32->U32, same length, same bytes, reads back as uint32

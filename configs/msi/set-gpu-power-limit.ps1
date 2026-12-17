@@ -4,7 +4,7 @@
 # Idempotent: only calls `nvidia-smi -pl` when the current limit differs; logs only changes/failures.
 $target = 475
 $smi = "C:\Windows\System32\nvidia-smi.exe"
-$log = "C:\Users\<user>\gpu-pl.log"
+$log = Join-Path $env:USERPROFILE "gpu-pl.log"
 $ts  = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 $cur = ""
 for ($i = 1; $i -le 12; $i++) {

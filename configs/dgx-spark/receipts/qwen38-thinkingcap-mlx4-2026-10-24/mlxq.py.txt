@@ -1,0 +1,39 @@
+"""MLX affine quantisation (bits=4, group=32) in torch, ported from mlx/backend/metal/kernels/quantized.h
+(affine_quantize) and mlx/backend/cpu/quantized.cpp (quantize). Returns (weight u32 packed, scales, biases)."""
+import torch
+
+def _round_away(x):
+    """C round(): half away from zero (torch.round is half to even)"""
+    return torch.sign(x) * torch.floor(torch.abs(x) + 0.5)
+
+def quantize(w: torch.Tensor, bits: int = 4, group: int = 32, variant: str = "metal", rounding: str = "away"):
+    rnd = _round_away if rounding == "away" else torch.round
+    assert w.shape[-1] % group == 0, w.shape
+    n_bins = float((1 << bits) - 1)
+    eps = 1e-7
+    shape = w.shape
+    g = w.reshape(-1, group).to(torch.float32)
+    w_min = g.amin(dim=1)
+    w_max = g.amax(dim=1)
+    if variant == "metal":                     # metal kernel starts w_max at 0
+        w_max = torch.clamp(w_max, min=0.0)
+    scale = torch.clamp((w_max - w_min) / n_bins, min=eps)
+    side = w_min.abs() > w_max.abs()
+    scale = torch.where(side, scale, -scale)
+    edge = torch.where(side, w_min, w_max)
+    q0 = rnd(edge / scale)             # rint / round: ties differ only at exact .5, checked by the test
+    at_zero = q0 == 0
+    scale = torch.where(at_zero, scale, edge / q0)
+    bias = torch.where(at_zero, torch.zeros_like(edge), edge)
+    q = rnd((g - bias[:, None]) / scale[:, None])
+    q = torch.clamp(q, 0.0, n_bins).to(torch.int64)
+    pack = 32 // bits
+    q = q.reshape(-1, pack)
+    shifts = torch.arange(pack, dtype=torch.int64, device=q.device) * bits
+    packed = (q << shifts).sum(dim=1)          # little-endian within the u32
+    packed = packed.to(torch.int64) & 0xFFFFFFFF
+    out = packed.to(torch.int32).view(torch.int32)   # safetensors stores U32; reinterpret bits
+    out = out.reshape(*shape[:-1], shape[-1] // pack)
+    scales = scale.to(w.dtype).reshape(*shape[:-1], shape[-1] // group)
+    biases = bias.to(w.dtype).reshape(*shape[:-1], shape[-1] // group)
+    return out, scales, biases

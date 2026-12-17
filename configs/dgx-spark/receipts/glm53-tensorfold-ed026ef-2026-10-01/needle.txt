@@ -1,0 +1,2 @@
+tf-trial: needle 194851 tok, prefill 121.4208 s, total 123.0 s, answer 'violet-harbor-7291': CORRECT
+EXIT=0

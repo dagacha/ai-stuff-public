@@ -1,0 +1,54 @@
+### install checkpoint as local/ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP @ 7c39246eda9fba6a6f4bbc47e9f67b3cfd670cf9 2026-10-24T12:25:44+01:00
+34
+106G	/home/dgx/.cache/huggingface/hub/models--local--ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/7c39246eda9fba6a6f4bbc47e9f67b3cfd670cf9
+### tensorfold info 2026-10-24T12:25:45+01:00
+model_type   qwen4_exp
+family       Qwen3.8 Flash Next (tensorfold.families.qwen4_exp)
+engine       MLX lane engine, CUDA engine
+kernels      qwen/flash_next/v1
+num_hidden_layers 48
+hidden_size  2560
+num_experts  512
+num_experts_per_tok 10
+vocab_size   248320
+max_position_embeddings 262144
+quantization MLX 4-bit, groups of 32
+runs on      Apple Silicon (MLX), NVIDIA GPUs (CUDA)
+sampling     {'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}
+### pre-state 2026-10-24T12:25:45+01:00
+tensorfold-qwen38:v0.6.1-grammar tensorfold serve Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP --host 0.0.0.0 --port 8889 --name Qwen3.8-Flash-Next --parallel 5 --context 262144 --kv-dtype int8 --mtp-drafts 6 --mtp-confidence 0.60 --temperature 1.0 --top-p 0.95 --top-k 20 --max-tokens 32768 --ple-on-ssd --vision --vision-max-images 50 --thinking
+### stop live Qwen 2026-10-24T12:25:45+01:00
+### start ThinkingCap 2026-10-24T12:25:48+01:00
+PyTorch Version 2.13.0a0+9186a08
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: CUDA Forward Compatibility mode ENABLED.
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.159.03.
+  See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
+
+[tensorfold] note: local/ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP is not a checkpoint TensorFold is tested with (Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP, turboderp/Qwen3.8-Flash-Next-exl3, local-inference-lab/Qwen3.8-Flash-Next-NVFP4, RadixArk/Qwen3.8-Flash-Next-NVFP4). It runs when its format matches what the Qwen3.8 Flash Next kernels read: replies stay exact to serial decoding, speed and quality are unmeasured. To run a model or checkpoint TensorFold has no recipe for, write one with the recipe book (https://github.com/ashhart/TensorFold/blob/main/docs/recipes/README.md: adding a family on a Mac, adding a CUDA family on NVIDIA GPUs), and read the runbook first (https://github.com/ashhart/TensorFold/blob/main/RUNBOOK.md).
+[tensorfold] loading Qwen3.8-Flash-Next: Qwen3.8 Flash Next (qwen4_exp) on CUDA
+[tensorfold] CUDA rank 0 startup estimate 85.39 GiB within 112.66 GiB; native 262144, allocated prompt/reply window 262144, cache slots 262151
+tensorfold: model-00001.safetensors: the n-gram weight must be a U32 tensor
+### ROLLBACK to Vontra: ThinkingCap failed to come up 2026-10-24T12:25:58+01:00
+### rollback health 200, smoke: OK 2026-10-24T12:26:29+01:00
+DECISION ROLLBACK (ThinkingCap failed to come up)

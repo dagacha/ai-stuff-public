@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Realistic A/B: run a prompt set against one served model; record tokens, time, MTP acceptance."""
 import json, sys, time, urllib.request, re
+from pathlib import Path
 url, model, label, out = sys.argv[1:5]
 seeds = [42]
-ROOT = "/mnt/c/Users/<user>/dagacha/ai-stuff"
+ROOT = str(Path(__file__).resolve().parent.parent.parent.parent.parent)
 
 def rd(p):
     return open(p, encoding="utf-8", errors="replace").read()
@@ -13,9 +14,9 @@ prompts = {
   "Our production model service crash-loops right after a restart. systemd log:\n\n```\n"
   "Sep 24 00:22:42 msioffice systemd[301]: qwen38-exl3.service: Scheduled restart job, restart counter is at 22.\n"
   "Sep 24 00:22:42 msioffice systemd[301]: Started qwen38-exl3.service\n"
-  "Sep 24 00:22:42 msioffice bash[54513]: error: missing /home/<user>/qwen38-exl3-venv/bin/python (run prepare-kit.sh 55-mtp-262k-vision)\n"
+  "Sep 24 00:22:42 msioffice bash[54513]: error: missing /home/alex/qwen38-exl3-venv/bin/python (run prepare-kit.sh 55-mtp-262k-vision)\n"
   "Sep 24 00:22:42 msioffice systemd[301]: qwen38-exl3.service: Main process exited, code=exited, status=1/FAILURE\n```\n\n"
-  "But `test -x /home/<user>/qwen38-exl3-venv/bin/python` succeeds and `/home/<user>/qwen38-exl3-venv/bin/python -c 'print(1)'` prints 1. "
+  "But `test -x /home/alex/qwen38-exl3-venv/bin/python` succeeds and `/home/alex/qwen38-exl3-venv/bin/python -c 'print(1)'` prints 1. "
   "The launcher is:\n\n```bash\n" + rd(ROOT + "/configs/msi/serve-qwen38-exl3.sh") + "\n```\n\n"
   "The repo lives on /mnt/c (Windows NTFS) and is also edited from a Mac. It worked on Sep 3 and nothing in the launcher changed. "
   "Diagnose the root cause, show how to confirm it in one command, and give the fix plus a prevention."),

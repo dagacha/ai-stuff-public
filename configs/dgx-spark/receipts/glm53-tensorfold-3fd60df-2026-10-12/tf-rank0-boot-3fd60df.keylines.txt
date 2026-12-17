@@ -1,0 +1,4 @@
+[tensorfold] all-gathers up to 512 KiB over RoCE (rocep1s0f0, roceP2p1s0f0; b12x's RoCEnante transport), larger ones over NCCL
+[tensorfold] CUDA rank 0 startup estimate 88.09 GiB within 99.87 GiB; native 1048576, allocated prompt/reply window 1048576, cache slots 1048592
+[tensorfold] --parallel 4: up to 4 requests decode together, their caches in one pool of 2344960 tokens (each up to 1048576), their verify windows 32 rows together (TF_GLM_MULTI_WINDOW); DFlash2 draft
+[tensorfold] serving GLM-5.3-Flash-EXL3 at http://0.0.0.0:8888/v1 on CUDA, rank 0 of 2 (sampling: temperature 1.0, top_p 0.95; drafts: on; prompts: bf16 activations; context: 1048576; loaded in 400.8s

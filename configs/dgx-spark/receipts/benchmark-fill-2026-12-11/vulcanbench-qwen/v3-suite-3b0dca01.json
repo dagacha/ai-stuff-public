@@ -1,0 +1,265 @@
+{
+  "suite_id": "suite-3b0dca01",
+  "suite": "v3",
+  "model": "openai:Qwen3.8-Flash-Next",
+  "effort": null,
+  "experiment_id": null,
+  "repeat": 1,
+  "max_concurrency": 1,
+  "max_cost": null,
+  "spent_usd": 0.0,
+  "cost_unknown": false,
+  "started_at": "2026-12-11T17:53:44.280199+00:00",
+  "finished_at": "2026-12-11T21:44:52.360124+00:00",
+  "n_tasks": 23,
+  "n_runs": 21,
+  "n_skipped": 0,
+  "only_missing": false,
+  "covered_cached": [],
+  "tasks": [
+    {
+      "task_id": "oss-chi-readfrom-tee-doublecount",
+      "run_id": "oss-chi-readfrom-tee-doublecount-4a520dd8",
+      "total": 0.8767,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 245.964,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-cobra-noduplicateargs",
+      "run_id": "oss-cobra-noduplicateargs-4dc2433c",
+      "total": 0.9382,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 79.418,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-hono-client-header-merge",
+      "run_id": "oss-hono-client-header-merge-506cd523",
+      "total": 0.8889,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 1156.341,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-hono-request-bytes",
+      "run_id": "oss-hono-request-bytes-78fe0129",
+      "total": 0.8889,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 433.269,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-itertools-strip-prefix",
+      "run_id": "oss-itertools-strip-prefix-56b0f9ee",
+      "total": 0.1517,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 16.01,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-jiff-date-day-lt1",
+      "run_id": "oss-jiff-date-day-lt1-c0d8c16d",
+      "total": 0.8333,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 546.353,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-jiff-signdur-panic",
+      "run_id": "oss-jiff-signdur-panic-098c2283",
+      "total": 0.1289,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 27.345,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-jiff-strftime-negpad",
+      "run_id": "oss-jiff-strftime-negpad-4995047a",
+      "total": 0.0,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 1806.417,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-more-itertools-interleave-empty",
+      "run_id": "oss-more-itertools-interleave-empty-a4590d10",
+      "total": 0.9584,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 34.747,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-networkx-leiden-communities",
+      "run_id": "oss-networkx-leiden-communities-ed503c58",
+      "total": 0.013,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 713.654,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-packaging-range-prerelease-policy",
+      "run_id": "oss-packaging-range-prerelease-policy-faa4a8a2",
+      "total": 0.1362,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 20.719,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-pennylane-trotter-fragmented",
+      "run_id": "oss-pennylane-trotter-fragmented-cfb691ca",
+      "total": 0.0,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 1170.486,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-pflag-uintslice-hex",
+      "run_id": "oss-pflag-uintslice-hex-253ca2d9",
+      "total": 0.8866,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 93.205,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-semver-inc-dotted-prerelease",
+      "run_id": "oss-semver-inc-dotted-prerelease-f21594ff",
+      "total": 0.7262,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 1162.122,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-semver-truncate",
+      "run_id": "oss-semver-truncate-0f5e2055",
+      "total": 0.7374,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 218.56,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-semver-xrange-order",
+      "run_id": "oss-semver-xrange-order-c7804358",
+      "total": 0.0,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 1206.023,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-sqlglot-canonicalize-internal-names",
+      "run_id": "oss-sqlglot-canonicalize-internal-names-a6ae0225",
+      "total": 0.0,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 1806.647,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-sqlglot-iso8601-nanos",
+      "run_id": "oss-sqlglot-iso8601-nanos-e48617c4",
+      "total": 0.0,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 1806.199,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-sqlglot-qualify-lateral-star",
+      "run_id": "oss-sqlglot-qualify-lateral-star-5facc6af",
+      "total": 0.0,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 1806.287,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-zod-invert-codec",
+      "run_id": "oss-zod-invert-codec-0085d950",
+      "total": 0.8889,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 662.163,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-zod-proto-catchall",
+      "run_id": "oss-zod-proto-catchall-d89d6acc",
+      "total": 0.9184,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 225.807,
+      "effort": null,
+      "experiment_id": null
+    }
+  ],
+  "errors": [
+    {
+      "task_id": "oss-flask-teardown-robust",
+      "error": "failed to start sandbox container from 'vulcanbench/sandbox:flask-5928': 404 Client Error for http+docker://localhost/v1.52/images/create?tag=flask-5928&fromImage=vulcanbench%2Fsandbox: Not Found (\"pull access denied for vulcanbench/sandbox, repository does not exist or may require 'docker login'\")"
+    },
+    {
+      "task_id": "oss-aiohttp-upgrade-deferred",
+      "error": "failed to start sandbox container from 'vulcanbench/sandbox:aiohttp-13016': 404 Client Error for http+docker://localhost/v1.52/images/create?tag=aiohttp-13016&fromImage=vulcanbench%2Fsandbox: Not Found (\"pull access denied for vulcanbench/sandbox, repository does not exist or may require 'docker login'\")"
+    }
+  ],
+  "skipped": [],
+  "aggregate": [
+    {
+      "model": "openai:Qwen3.8-Flash-Next",
+      "n_tasks": 21,
+      "n_runs": 21,
+      "repeats": 1.0,
+      "solved": 11,
+      "pass_at_1": 0.5238,
+      "pass_at_1_stderr": 0.1117,
+      "pass_at_k": 0.5238,
+      "avg_total": 0.4748,
+      "avg_total_stderr": 0.0933,
+      "total_tokens": 1743002,
+      "total_cost": null,
+      "cost_known": false,
+      "avg_duration_s": 725.6065,
+      "avg_functional": 0.5238,
+      "avg_quality": 1.0,
+      "avg_security": 0.6667,
+      "avg_efficiency": 0.237,
+      "avg_human_like": null
+    }
+  ]
+}

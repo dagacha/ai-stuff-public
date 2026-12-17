@@ -1,0 +1,92 @@
+{
+  "run_id": "oss-fla[REDACTED]",
+  "task_id": "oss-flask-teardown-robust",
+  "model": "openai:Qwen3.8-Flash-Next",
+  "steps": 136,
+  "scores": {
+    "functional": 0.0,
+    "quality": null,
+    "security": null,
+    "efficiency": 0.0,
+    "human_like": null,
+    "total": 0.0,
+    "budget_exceeded": true,
+    "metric_details": {
+      "quality": {
+        "reason": "run budget exceeded"
+      },
+      "security": {
+        "reason": "run budget exceeded"
+      },
+      "human_like": {
+        "reason": "run budget exceeded"
+      }
+    }
+  },
+  "artifacts": {
+    "trace": "runs/oss-fla[REDACTED]/trace.jsonl",
+    "replay_html": "runs/oss-fla[REDACTED]/replay.html"
+  },
+  "finished_at": "2026-12-11T22:04:11.226869+00:00",
+  "total_tokens": 108358,
+  "tokens": {
+    "prompt": 60078,
+    "completion": 48280,
+    "total": 108358
+  },
+  "cost_usd": null,
+  "cost_detail": {
+    "agent": null,
+    "judges": 0.0,
+    "total": null,
+    "model_priced": false
+  },
+  "duration_s": 1206.258,
+  "started_at": "2026-12-11T21:45:54.909116+00:00",
+  "finished": false,
+  "cost_capped": false,
+  "manifest": {
+    "model": "openai:Qwen3.8-Flash-Next",
+    "judge_model": "openai:Qwen3.8-Flash-Next",
+    "runtime": {
+      "python": "3.12.3",
+      "platform": "linux",
+      "host_python": "3.12.3",
+      "host_platform": "linux"
+    },
+    "sandbox": {
+      "mode": "docker",
+      "image": "vulcanbench/sandbox:flask-5928",
+      "network": false
+    },
+    "tools": {
+      "git": null,
+      "ruff": null,
+      "bandit": null,
+      "radon": null,
+      "go": null,
+      "node": null
+    },
+    "task": {
+      "repo_scale": "medium",
+      "task_complexity": "system",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "file_count": 29,
+      "loc": 9425
+    }
+  },
+  "task_hash": "483e13511f6601d37247a71e0bd97fe20e2ace08b35ccffdc83db56cfbb12236",
+  "suite": null,
+  "suite_id": null,
+  "verifier": {
+    "scores": {
+      "functional": 0.0,
+      "error": "run budget exceeded before verification"
+    },
+    "budget_exceeded": true
+  },
+  "replay_command": "vulcanbench replay oss-fla[REDACTED]"
+}

@@ -1,0 +1,14 @@
+== Sun Oct  4 11:32:50 PM BST 2026 vulcanbench v1-carbyne c1 (rerun)
+running suite v1-carbyne with openai:GLM-5.3-Flash-EXL3 ...
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+openai:GLM-5.3-Flash-EXL3: pass@1=0.7727±0.0914 pass@1=0.7727 over 22 tasks (22 
+runs)  avg_total=0.8371 cost=$None
+== Sun Oct  4 11:45:09 PM BST 2026 CARBYNE2 DONE

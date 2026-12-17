@@ -8,8 +8,8 @@ case "$ARM" in
   *) echo "usage: $0 mtp|dflash2|55-mtp-262k|55-dflash2-131k|55-dflash2-160k|55-mtp-262k-vision|55-dflash2-160k-vision" >&2; exit 2 ;;
 esac
 
-ROOT=/mnt/c/Users/<user>/dagacha/ai-stuff
-KIT=${QWEN38_EXL3_KIT:-/mnt/c/Users/<user>/dagacha/Qwen3.8-27B-DFlash2-EXL3-5.0bpw}
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+KIT=${QWEN38_EXL3_KIT:?set QWEN38_EXL3_KIT to the deployment-kit checkout}
 CONFIG="$ROOT/configs/msi/qwen38-exl3-canary/$ARM.env"
 PATCH="$ROOT/configs/msi/qwen38-exl3-canary/deployment-kit-81ba06e.patch"
 EXPECTED_BASE=81ba06efe415b3049f16950d35c3b5d3fe890edf

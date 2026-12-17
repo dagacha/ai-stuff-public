@@ -1,0 +1,24 @@
+started_at,run,task,functional,duration_s,generated_tokens,outcome
+2026-12-15T23:43:26.338947+00:00,oss-flask-teardown-robust-373823e4,oss-flask-teardown-robust,0.67,93,22580,fail_to_pass 2/3 passing
+2026-12-15T23:45:01.940613+00:00,oss-aiohttp-upgrade-deferred-6719abf6,oss-aiohttp-upgrade-deferred,1.0,697,95775,fail_to_pass 3/3 passing
+2026-12-15T23:56:40.810478+00:00,oss-sqlglot-qualify-lateral-star-f44ef7de,oss-sqlglot-qualify-lateral-star,1.0,141,33735,fail_to_pass 4/4 passing
+2026-12-15T23:59:02.404940+00:00,oss-sqlglot-iso8601-nanos-6068681a,oss-sqlglot-iso8601-nanos,1.0,62,11558,fail_to_pass 3/3 passing
+2026-12-16T00:00:04.864850+00:00,oss-packaging-range-prerelease-policy-2667dd5c,oss-packaging-range-prerelease-policy,1.0,35,5832,fail_to_pass 3/3 passing
+2026-12-16T00:00:40.430198+00:00,oss-more-itertools-interleave-empty-76d70b44,oss-more-itertools-interleave-empty,1.0,18,1247,fail_to_pass 3/3 passing
+2026-12-16T08:10:42.906075+00:00,oss-networkx-leiden-communities-acc2af42,oss-networkx-leiden-communities,0.0,3607,89229,time budget
+2026-12-16T09:10:51.609457+00:00,oss-sqlglot-canonicalize-internal-names-fb07ee73,oss-sqlglot-canonicalize-internal-names,0.5,131,31632,fail_to_pass 3/6 passing
+2026-12-16T09:13:04.876412+00:00,oss-pennylane-trotter-fragmented-a6dae91a,oss-pennylane-trotter-fragmented,0.2,352,74971,fail_to_pass 1/5 passing
+2026-12-16T09:19:00.187791+00:00,oss-itertools-strip-prefix-546ac51a,oss-itertools-strip-prefix,1.0,267,35943,fail_to_pass 4/4 passing
+2026-12-16T09:23:28.506829+00:00,oss-jiff-signdur-panic-1db986e0,oss-jiff-signdur-panic,1.0,76,3955,fail_to_pass 3/3 passing
+2026-12-16T09:24:46.257045+00:00,oss-jiff-date-day-lt1-50a5d7d5,oss-jiff-date-day-lt1,1.0,115,4566,fail_to_pass 3/3 passing
+2026-12-16T09:26:43.094037+00:00,oss-jiff-strftime-negpad-c1654f22,oss-jiff-strftime-negpad,1.0,515,65268,fail_to_pass 3/3 passing
+2026-12-16T09:35:19.854157+00:00,oss-zod-invert-codec-464e53e0,oss-zod-invert-codec,1.0,89,19629,fail_to_pass 5/5 passing
+2026-12-16T09:36:51.068446+00:00,oss-zod-proto-catchall-33ccae7a,oss-zod-proto-catchall,1.0,59,5615,fail_to_pass 3/3 passing
+2026-12-16T09:37:51.922213+00:00,oss-hono-request-bytes-0c750de9,oss-hono-request-bytes,1.0,45,8152,fail_to_pass 4/4 passing
+2026-12-16T09:38:38.621121+00:00,oss-hono-client-header-merge-2bfeac2a,oss-hono-client-header-merge,1.0,56,10964,fail_to_pass 3/3 passing
+2026-12-16T09:39:36.617454+00:00,oss-semver-truncate-3b655f76,oss-semver-truncate,1.0,29,4686,fail_to_pass 4/4 passing
+2026-12-16T09:40:06.878427+00:00,oss-semver-inc-dotted-prerelease-d0adbb86,oss-semver-inc-dotted-prerelease,1.0,406,64154,fail_to_pass 3/3 passing
+2026-12-16T09:46:54.196281+00:00,oss-semver-xrange-order-ae4b0fab,oss-semver-xrange-order,1.0,52,8405,fail_to_pass 3/3 passing
+2026-12-16T09:47:47.162403+00:00,oss-chi-readfrom-tee-doublecount-2150a52d,oss-chi-readfrom-tee-doublecount,1.0,129,3828,fail_to_pass 3/3 passing
+2026-12-16T09:49:57.836334+00:00,oss-cobra-noduplicateargs-c7b58442,oss-cobra-noduplicateargs,1.0,101,1794,fail_to_pass 3/3 passing
+2026-12-16T09:51:40.555051+00:00,oss-pflag-uintslice-hex-d3c298c2,oss-pflag-uintslice-hex,1.0,57,3745,fail_to_pass 3/3 passing

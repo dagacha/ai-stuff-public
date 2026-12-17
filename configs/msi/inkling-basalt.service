@@ -1,0 +1,22 @@
+[Unit]
+Description=Production Inkling 2 Mini NVFP4 on Basalt (effort high, vision, FP8 KV, 262K, internal port 8101)
+# One GPU tenant at a time. The EXL3 and vLLM lanes are the rollback lanes.
+Conflicts=qwen38-exl3.service qwen38.service vllm.service
+# Conflicts= does not order the jobs. With After=, when one of these units starts while this one stops
+# (or the reverse), systemd completes the stop before the start: the port and the GPU are free first.
+After=qwen38-exl3.service qwen38.service vllm.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+ExecStart=/bin/bash ${WIN_DEPLOY}/scripts/serve-inkling-basalt.sh
+Restart=always
+RestartSec=10s
+TimeoutStartSec=600
+TimeoutStopSec=60
+KillSignal=SIGINT
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

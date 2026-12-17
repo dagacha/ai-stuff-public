@@ -44,7 +44,7 @@ export MAX_JOBS=4
 export CUDA_NVCC_THREADS=2
 export VLLM_ENFORCE_STRICT_TOOL_CALLING=0
 
-exec /home/<user>/vllm-0.27-venv/bin/vllm serve "$MSI_THINKINGCAP_MODEL" \
+exec "${V:-$HOME/vllm-0.27-venv}/bin/vllm" serve "$MSI_THINKINGCAP_MODEL" \
   --host 0.0.0.0 --port "$MSI_INTERNAL_PORT" \
   --served-model-name "$MSI_THINKINGCAP_SERVED_NAME" \
   --language-model-only \
@@ -56,4 +56,4 @@ exec /home/<user>/vllm-0.27-venv/bin/vllm serve "$MSI_THINKINGCAP_MODEL" \
   --speculative-config '{"method":"qwen3_next_mtp","num_speculative_tokens":5}' \
   --reasoning-parser qwen3 \
   --override-generation-config '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0.0}' \
-  "$@" 2>&1 | tee -a /home/<user>/vllm.log
+  "$@" 2>&1 | tee -a "$HOME/vllm.log"

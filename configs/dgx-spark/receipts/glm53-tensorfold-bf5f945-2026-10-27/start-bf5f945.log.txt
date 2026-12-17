@@ -1,0 +1,93 @@
+
+
+  Mia's TensorFold Start Script
+  Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold · 2 x DGX Spark · 4 at once · 1048576-token window · fp8 KV · dflash2 drafts · port 8888
+
+[1/5] Setup: image and checkpoint on both Sparks
+[start.sh] Ready: tensorfold-glm53:v0.6.0 (patches 789e8f3bdfa2) and Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold on both Sparks
+[2/5] Checks: arguments, link, previous server, port, memory
+[start.sh] Rail roceP2p1s0f0 <-> roceP2p1s0f1: 10.10.5.1 <-> 10.10.5.2 reaches the peer (MTU 1500): used
+[start.sh] Link: 10.10.4.1 (enp1s0f0np0) <-> 10.10.4.2 (enp1s0f1np1), RoCE rocep1s0f0,roceP2p1s0f0 / rocep1s0f1,roceP2p1s0f1 (GID 3 / 3; 2 rail(s) -> NCCL_IB_HCA, TF_ROCE_HCA)
+[start.sh] Removing the previous (stopped) container glm53-flash-tf on both Sparks, its log saved first (a crash's evidence)
+[start.sh] Rank 0's log: /home/dgx/.cache/tensorfold-glm53/logs/20261027-165544-rank0.log.gz
+[start.sh] Rank 1's log (on dgx@10.10.4.2): /home/dgx/.cache/tensorfold-glm53/logs/20261027-165545-rank1.log.gz
+[start.sh] Arguments OK, port 8888 free, 117 GiB memory available here, 118 GiB on the worker
+[3/5] Launch: container glm53-flash-tf, rank 1 on dgx@10.10.4.2, then rank 0 here
+[start.sh] Rank 1 on dgx@10.10.4.2: tensorfold serve /root/.cache/huggingface/hub/models--Mia-AiLab--GLM-5.3-Flash-EXL3-4bpw-TensorFold/snapshots/078455ffe6472f9a52fbc1139f58b9db2881b25c --tp 2 --rank 1 --master 10.10.4.1 --master-port 29551 --drafter /root/.cache/huggingface/hub/models--incoai--GLM-5.3-Flash-DFlash2/snapshots/bf582e4eacc1810f76656d1811693ff6c6737d2a --context 1048576 --parallel 4 --max-tokens 65536 --thinking --vision --max-tokens 65536
+[start.sh] Rank 0 here: tensorfold serve /root/.cache/huggingface/hub/models--Mia-AiLab--GLM-5.3-Flash-EXL3-4bpw-TensorFold/snapshots/078455ffe6472f9a52fbc1139f58b9db2881b25c --tp 2 --rank 0 --master 10.10.4.1 --master-port 29551 --name GLM-5.3-Flash-EXL3 --host 0.0.0.0 --port 8888 --drafter /root/.cache/huggingface/hub/models--incoai--GLM-5.3-Flash-DFlash2/snapshots/bf582e4eacc1810f76656d1811693ff6c6737d2a --context 1048576 --parallel 4 --max-tokens 65536 --thinking --vision --max-tokens 65536
+[4/5] Loading: ~80 GiB of weights on each Spark (2-6 min; the very first start also compiles CUDA kernels)
+  │ GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+  │ (found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+  │ and the Product-Specific Terms for NVIDIA AI Products
+  │ (found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+  │ [tensorfold] GLM-5.3-Flash runs on two NVIDIA GPUs with 128 GB each (two DGX Sparks): pull it on both and serve with --tp 2 on both (docs/recipes/glm-5.3-flash.md)
+  │ [tensorfold] loading GLM-5.3-Flash-EXL3: GLM-5.3-Flash (glm5_next) on CUDA, rank 0 of 2
+  │ [tensorfold] building CUDA extension tensorfold_roce_v1 (first start after an install or update; later starts reuse it)
+  │ [tensorfold] all-gathers up to 512 KiB over RoCE (rocep1s0f0, roceP2p1s0f0; b12x's RoCEnante transport), larger ones over NCCL
+  ⋯ 16s elapsed, 0.3 GiB on the GPU here, 0.3 on the worker
+  │ [tensorfold] CUDA rank 0 startup estimate 88.74 GiB within 102.09 GiB; native 1048576, allocated prompt/reply window 1048576, cache slots 1048592
+  │ [tensorfold] CUDA rank 0 budget counts the 2.66 GiB free on the per-CPU page lists beyond their resting level (neither MemFree nor MemAvailable does)
+  ⋯ 32s elapsed, 22.2 of ~88.74 GiB on the GPU here, 22.2 on the worker
+  ⋯ 48s elapsed, 42.8 of ~88.74 GiB on the GPU here, 42.2 on the worker
+  ⋯ 61s elapsed, 56.9 of ~88.74 GiB on the GPU here, 56.9 on the worker
+  ⋯ 78s elapsed, 77.4 of ~88.74 GiB on the GPU here, 76.5 on the worker
+  │ [tensorfold] the checkpoint's MTP head is not loaded (TF_GLM_MTP=auto): DFlash2 drafts every request
+  │ [tensorfold] building CUDA extension tensorfold_glm_l2pf_v2 (first start after an install or update; later starts reuse it)
+  │ [tensorfold] L2 prefetch in decode windows (bulk, up to 8 MiB a site): a 45 sites 8.0 MiB, f 45 sites 8.0 MiB, o 45 sites 8.0 MiB
+  │ [tensorfold] building CUDA extension tensorfold_glm_scores_v1 (first start after an install or update; later starts reuse it)
+  ⋯ 94s elapsed, 91.6 of ~88.74 GiB on the GPU here, 91.6 on the worker
+  ⋯ 107s elapsed, 91.6 of ~88.74 GiB on the GPU here, 91.6 on the worker
+  │ [tensorfold] building CUDA extension tensorfold_glm_segchunks_v1 (first start after an install or update; later starts reuse it)
+  ⋯ 123s elapsed, 91.6 of ~88.74 GiB on the GPU here, 91.6 on the worker
+  ⋯ 136s elapsed, 91.6 of ~88.74 GiB on the GPU here, 91.6 on the worker
+  │ [tensorfold] building CUDA extension tensorfold_glm_onepass_v1 (first start after an install or update; later starts reuse it)
+  ⋯ 152s elapsed, 91.6 of ~88.74 GiB on the GPU here, 91.6 on the worker
+  ⋯ 168s elapsed, 91.6 of ~88.74 GiB on the GPU here, 91.6 on the worker
+  │ [tensorfold] building CUDA extension tensorfold_glm_segscores_v1 (first start after an install or update; later starts reuse it)
+  ⋯ 181s elapsed, 91.6 of ~88.74 GiB on the GPU here, 91.6 on the worker
+  ⋯ 197s elapsed, 91.6 of ~88.74 GiB on the GPU here, 91.6 on the worker
+  │ [tensorfold] building CUDA extension tensorfold_glm_hc_v2 (first start after an install or update; later starts reuse it)
+  │ [tensorfold] building CUDA extension tensorfold_qmm_v5 (first start after an install or update; later starts reuse it)
+  ⋯ 213s elapsed, 92.3 of ~88.74 GiB on the GPU here, 92.3 on the worker
+  ⋯ 226s elapsed, 92.3 of ~88.74 GiB on the GPU here, 92.3 on the worker
+  │ [tensorfold] building CUDA extension tensorfold_glm_kda_v2 (first start after an install or update; later starts reuse it)
+  ⋯ 242s elapsed, 92.3 of ~88.74 GiB on the GPU here, 92.3 on the worker
+  │ [tensorfold] building CUDA extension tensorfold_experts_v8 (first start after an install or update; later starts reuse it)
+  ⋯ 258s elapsed, 92.3 of ~88.74 GiB on the GPU here, 92.3 on the worker
+  │ [tensorfold] building CUDA extension tensorfold_glm_exl3_v20 (first start after an install or update; later starts reuse it)
+  ⋯ 271s elapsed, 92.3 of ~88.74 GiB on the GPU here, 92.3 on the worker
+  ⋯ 287s elapsed, 92.3 of ~88.74 GiB on the GPU here, 92.3 on the worker
+  ⋯ 300s elapsed, 92.3 of ~88.74 GiB on the GPU here, 92.3 on the worker
+  ⋯ 316s elapsed, 92.6 of ~88.74 GiB on the GPU here, 92.6 on the worker
+  ⋯ 333s elapsed, 93.0 of ~88.74 GiB on the GPU here, 93.0 on the worker
+  ⋯ 346s elapsed, 93.2 of ~88.74 GiB on the GPU here, 93.2 on the worker
+  │ [tensorfold] prompt chunks' hyper-connections: rows split between the ranks, exchanges by send/receive on a second stream in 2 pieces, the next block's front on own rows meanwhile (chunks of 64+ rows)
+  │ [tensorfold] verify windows up to 16 rows, CUDA graphs for 1, 2, 3, 4, 5, 6, 7, 8, 16 rows (TF_GLM_MAX_ROWS, TF_GLM_WIDE_GRAPHS); copies from the reply match 16 tokens (TF_GLM_COPY_REPLY_MATCH)
+  │ [tensorfold] TF_GLM_KV=fp8: the DSA latent cache and the indexer's pooled keys as e4m3 rows with a power-of-two scale each (lossy; drafted replies still equal serial ones)
+  │ [tensorfold] prompt chunks and kept prompt states on a 64-token grid (TF_GLM_PROMPT_GRID)
+  │ [tensorfold] TF_GLM_KDA_CHUNKED=1: KDA prompt chunks in chunked (WY) form, 32-row sub-chunks (close to the serial kernel, not its bits; decode keeps the serial kernel)
+  │ [tensorfold] shared-prefix prompt states: kept where a prompt stops sharing another and at the end of its system block, when they add 256+ tokens (TF_GLM_SHARED_PREFIX)
+  │ [tensorfold] building CUDA extension tensorfold_glm_kda_chunk (first start after an install or update; later starts reuse it)
+  ⋯ 362s elapsed, 93.5 of ~88.74 GiB on the GPU here, 93.5 on the worker
+  │ [tensorfold] drafter timings (ms, fastest of 7): {'v1': 25.65, 'v2': 31.76, 'v3': 37.45, 'v4': 43.42, 'v5': 47.37, 'v6': 51.8, 'v7': 53.5, 'v8': 56.0, 'block': 2.75, 'taps8': 0.35}
+  │ [tensorfold] drafter costs (ms): verify 25.7 33.4 37.5 41.5 45.5 49.6 53.6 57.7; DFlash2 block 2.75 (+0.044 a tap row)
+  │ [tensorfold] vision: image and video input, a 1.05 GiB tower with 1.41 GiB of workspace; at most 2048 tokens a picture, 16384 a clip (128 frames at 2 a second)
+  ⋯ 378s elapsed, 95.1 of ~88.74 GiB on the GPU here, 94.0 on the worker
+  │ [tensorfold] --parallel 4: up to 4 requests decode together, their caches in one pool of 2344960 tokens (each up to 1048576), their verify windows 32 rows together (TF_GLM_MULTI_WINDOW); DFlash2 drafts, prompt chunks of 2048 rows while others decode (TF_GLM_FILL_ROWS, TF_GLM_FILL_SHARE 0.5); waiting prompts share prompt chunks (TF_GLM_MULTI_PREFILL); sampler streams, depth policy, async messages off, lone stream on the one-stream graphs off; prompt layer slices target 200 ms
+  │ [tensorfold] reply markup is read at its 8 marker tokens; the same text spelled in ordinary tokens stays words (TF_GLM_REPLY_IDS=0 turns it off)
+  │ [tensorfold] added-token text in requests is tokenized as text (35 tokens guarded; TF_GLM_LITERAL_TOKENS=0 turns it off)
+  │ [tensorfold] serving GLM-5.3-Flash-EXL3 at http://0.0.0.0:8888/v1 on CUDA, rank 0 of 2 (sampling: temperature 1.0, top_p 0.95; drafts: on; prompts: bf16 activations; context: 1048576; loaded in 390.3s)
+  ⋯ 391s elapsed, 95.2 of ~88.74 GiB on the GPU here, 94.1 on the worker
+[start.sh] Server answered after 394s
+[5/5] Smoke test: one chat completion through both ranks
+[start.sh] OK: 'OK', 2 tokens, 0.0976 s
+
+  ✔ GLM-5.3-Flash-EXL3 is now LIVE! on port 8888
+
+    API      http://10.10.4.1:8888/v1   (model: GLM-5.3-Flash-EXL3)
+    Window   1048576 tokens · 4 at once · fp8 KV · dflash2 drafts · q4 dense weights · images and video · RoCE all-gathers · split prefill · chunked KDA
+    Drafts   fnc7:0.3 · copy drafts up to 15, code rules · shared system prompts on
+    Logs     docker logs -f glm53-flash-tf   (rank 1: ssh dgx@10.10.4.2 docker logs -f glm53-flash-tf)
+    Restart  ./start.sh restart
+    Stop     ./stop.sh
+

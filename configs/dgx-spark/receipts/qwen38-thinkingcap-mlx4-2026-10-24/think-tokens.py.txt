@@ -1,0 +1,49 @@
+"""Thinking-token receipt: fixed prompt set, one request at a time, records usage and reasoning length per prompt.
+usage: think-tokens.py BASE_URL MODEL OUT.jsonl [seed]"""
+import json, sys, time, urllib.request
+base, model, out = sys.argv[1], sys.argv[2], sys.argv[3]
+seed = int(sys.argv[4]) if len(sys.argv) > 4 else 42
+PROMPTS = [
+ "A train leaves at 09:40 and arrives at 13:05 the same day after a 25 minute stop. Average speed while moving is 96 km/h. How far is the trip in km?",
+ "Find all integer solutions of x^2 - 5x + 6 <= 0 and give their sum.",
+ "A bakery sells croissants at 2.40 and muffins at 1.80. Sarah paid 25.20 for 12 items. How many of each did she buy?",
+ "Three friends split a bill of 187.50 with a 15 percent tip added first. One pays 40 percent, the others equal shares. What does each pay?",
+ "Compute the number of trailing zeros in 125! and explain briefly.",
+ "What is the probability of rolling at least one 6 in four rolls of a fair die? Give a decimal to 4 places.",
+ "Write a Python function that returns the longest palindromic substring of a string, with O(n^2) time, and two short tests.",
+ "Write a bash one-liner that lists the five largest files under the current directory recursively, human readable sizes.",
+ "Explain the bug: `for i in range(len(xs)): if xs[i] == 0: xs.remove(xs[i])` and give a correct version.",
+ "Write a SQL query that returns, per customer, the date of their second order. Tables: orders(id, customer_id, placed_at).",
+ "Implement an LRU cache class in Python with get and put in O(1). Keep it under 30 lines.",
+ "Given a Go function that leaks goroutines when the context is cancelled before a channel send, show a minimal fix pattern.",
+ "I have 3 DGX Sparks connected in a ring with ConnectX-7. Plan a 5-step checklist to verify RDMA before launching a tensor-parallel job.",
+ "Summarise in 5 bullet points the trade-offs between NVFP4 and INT4 group-wise quantisation for MoE inference.",
+ "You are a tool-using assistant. The user asks to book a table for 4 at 19:30 tomorrow at an Italian place nearby. List the tool calls you would make and in what order, and what you would ask if information is missing.",
+ "Draft a 120-word status update to a manager: the migration slipped two days because of a failing certificate rotation, now fixed; next milestone unchanged.",
+ "A farmer has 100 m of fence and wants a rectangular pen against a long barn wall (no fence needed on that side). What dimensions maximise area?",
+ "If today is Thursday 23 October 2026, what day of the week is 1 January 2027? Show the reasoning briefly.",
+ "Translate to Spanish and keep the register formal: 'We regret the delay and will issue a full refund within five working days.'",
+ "Decide: a 190 GiB download over shared Wi-Fi at 50 MiB/s, or wait 40 minutes for a wired link at 900 MiB/s. Which finishes first and by how much?",
+ "Prove that the sum of the first n odd numbers is n^2.",
+ "Write a regular expression that matches ISO 8601 dates (YYYY-MM-DD) with valid months 01-12 and days 01-31, and show two matching and two non-matching examples.",
+ "A JSON API returns {\"items\": [{\"id\": 1, \"tags\": [\"a\", \"b\"]}, {\"id\": 2, \"tags\": []}]}. Write a jq expression that prints the ids of items with no tags.",
+ "Explain in 4 sentences why speculative decoding does not change the output distribution of the target model.",
+]
+with open(out, "a") as fh:
+    for i, p in enumerate(PROMPTS):
+        body = {"model": model, "messages": [{"role": "user", "content": p}], "temperature": 1.0, "top_p": 0.95,
+                "max_tokens": 32768, "seed": seed, "stream": False, "extra_body": {"top_k": 20}, "top_k": 20}
+        req = urllib.request.Request(f"{base}/v1/chat/completions", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        t0 = time.time()
+        try:
+            with urllib.request.urlopen(req, timeout=1800) as r: resp = json.load(r)
+        except Exception as e:
+            print(i, "ERROR", e, flush=True); fh.write(json.dumps({"i": i, "error": str(e)}) + "\n"); continue
+        dt = time.time() - t0
+        msg = resp["choices"][0]["message"]
+        reasoning = msg.get("reasoning_content") or msg.get("reasoning") or ""
+        content = msg.get("content") or ""
+        rec = {"i": i, "model": resp.get("model"), "seed": seed, "wall_s": round(dt, 1), "usage": resp.get("usage"),
+               "finish_reason": resp["choices"][0].get("finish_reason"), "reasoning_chars": len(reasoning), "content_chars": len(content),
+               "prompt": p[:60]}
+        print(json.dumps(rec), flush=True); fh.write(json.dumps(rec) + "\n")

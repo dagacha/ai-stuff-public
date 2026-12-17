@@ -58,7 +58,7 @@ index b7e7d47..f185a20 100755
 +fi
 +
 diff --git a/tools/serve_openai.py b/tools/serve_openai.py
-index 23d22e4..595d1da 100644
+index 23d22e4..d9e6e9d 100644
 --- a/tools/serve_openai.py
 +++ b/tools/serve_openai.py
 @@ -11,0 +12 @@ Endpoints:
@@ -356,7 +356,7 @@ index 23d22e4..595d1da 100644
 +    } for name in (MODEL_IDS or [MODEL_ID])]})
 @@ -371,0 +625 @@ async def health(request):
 +            "vision": request.app.get("vision_model") is not None,
-@@ -377,0 +632,70 @@ async def health(request):
+@@ -377,0 +632,82 @@ async def health(request):
 +async def version(request):
 +    try:
 +        import exllamav3
@@ -369,6 +369,8 @@ index 23d22e4..595d1da 100644
 +_EFFORT_ALIASES = {"high": "xhigh", "max": "xhigh", "minimal": "low", "min": "low"}
 +_EFFORT_OFF = {"off", "none", "disabled", "false"}
 +_VALID_EFFORTS = {"low", "medium", "xhigh"}
++# Thinking mode for requests that do not mention thinking at all (--default_thinking).
++_DEFAULT_THINKING = True
 +
 +
 +def _template_controls(body):
@@ -378,26 +380,36 @@ index 23d22e4..595d1da 100644
 +        kwargs = {}
 +    thinking = body.get("thinking") if isinstance(body.get("thinking"), dict) else {}
 +    reasoning = body.get("reasoning") if isinstance(body.get("reasoning"), dict) else {}
++    explicit = "enable_thinking" in body or "enable_thinking" in kwargs
 +    enable_thinking = body.get("enable_thinking",
-+                               kwargs.get("enable_thinking", True))
++                               kwargs.get("enable_thinking", _DEFAULT_THINKING))
 +    ttype = str(thinking.get("type") or "").strip().lower()
 +    if ttype in _EFFORT_OFF:
 +        enable_thinking = False
++        explicit = True
 +    elif ttype in {"enabled", "on", "true"}:
 +        enable_thinking = True
++        explicit = True
 +    effort = body.get("reasoning_effort")
 +    if effort is None:
 +        effort = reasoning.get("effort")
 +    if effort is None:
-+        effort = kwargs.get("reasoning_effort", "low")
++        effort = kwargs.get("reasoning_effort")
++    asked_effort = effort is not None and str(effort).strip() != ""
++    if effort is None:
++        effort = "low"
 +    effort = str(effort or "low").strip().lower()
 +    if effort in _EFFORT_OFF:
 +        enable_thinking = False
 +        effort = "low"
 +    else:
 +        effort = _EFFORT_ALIASES.get(effort, effort)
++        asked_effort = asked_effort and effort in _VALID_EFFORTS
 +        if effort not in _VALID_EFFORTS:
 +            effort = "low"
++        # Default-off servers still think when the client names an effort without an on/off switch.
++        if asked_effort and not explicit:
++            enable_thinking = True
 +    return bool(enable_thinking), effort
 +
 +
@@ -427,29 +439,29 @@ index 23d22e4..595d1da 100644
 +    return web.json_response({"token_ids": token_ids})
 +
 +
-@@ -383 +707 @@ def parse_request(body):
+@@ -383 +719 @@ def parse_request(body):
 -                     body.get("max_completion_tokens") or 1024)
 +                     body.get("max_completion_tokens") or 32768)
-@@ -386,0 +711,5 @@ def parse_request(body):
+@@ -386,0 +723,5 @@ def parse_request(body):
 +    min_p = float(body.get("min_p", 0.0))
 +    repetition_penalty = float(body.get("repetition_penalty", 1.0))
 +    frequency_penalty = float(body.get("frequency_penalty", 0.0))
 +    presence_penalty = float(body.get("presence_penalty", 0.0))
 +    enable_thinking, reasoning_effort = _template_controls(body)
-@@ -397 +726,4 @@ def parse_request(body):
+@@ -397 +738,4 @@ def parse_request(body):
 -        top_p = top_p, top_k = top_k,
 +        top_p = top_p, top_k = top_k, min_p = min_p,
 +        repetition_penalty = repetition_penalty,
 +        frequency_penalty = frequency_penalty,
 +        presence_penalty = presence_penalty,
-@@ -401,0 +734,3 @@ def parse_request(body):
+@@ -401,0 +746,3 @@ def parse_request(body):
 +        enable_thinking = enable_thinking,
 +        reasoning_effort = reasoning_effort,
 +        ignore_eos = bool(body.get("ignore_eos", False)),
-@@ -403 +738 @@ def parse_request(body):
+@@ -403 +750 @@ def parse_request(body):
 -        model_id = body.get("model", "qwen3.8-27b-exl3-3.5bpw-wm"),
 +        model_id = body.get("model", MODEL_ID),
-@@ -427,0 +763,16 @@ async def chat_completions(request):
+@@ -427,0 +775,16 @@ async def chat_completions(request):
 +    try:
 +        # Embeds any images now (vision forward, off the event loop).
 +        req["messages"], embeddings = await asyncio.to_thread(
@@ -466,51 +478,51 @@ index 23d22e4..595d1da 100644
 +            {"error": {"message": f"image embedding failed: {e}", "type": "server_error"}},
 +            status = 500)
 +
-@@ -433 +784,5 @@ async def chat_completions(request):
+@@ -433 +796,5 @@ async def chat_completions(request):
 -                req["seed"], req["tools"], req["tool_choice"], req["stop"])
 +                req["min_p"], req["repetition_penalty"],
 +                req["frequency_penalty"], req["presence_penalty"],
 +                req["seed"], req["tools"], req["tool_choice"], req["stop"],
 +                req["enable_thinking"], req["reasoning_effort"], req["ignore_eos"],
 +                embeddings = embeddings)
-@@ -474,0 +830,2 @@ async def chat_completions(request):
+@@ -474,0 +842,2 @@ async def chat_completions(request):
 +                    req["min_p"], req["repetition_penalty"],
 +                    req["frequency_penalty"], req["presence_penalty"],
-@@ -476 +833,3 @@ async def chat_completions(request):
+@@ -476 +845,3 @@ async def chat_completions(request):
 -                    on_text = None if forced_choice else on_text)
 +                    req["enable_thinking"], req["reasoning_effort"], req["ignore_eos"],
 +                    on_text = None if forced_choice else on_text,
 +                    embeddings = embeddings)
-@@ -478 +837 @@ async def chat_completions(request):
+@@ -478 +849 @@ async def chat_completions(request):
 -                                          ("done", (calls, finish, reasoning, content)))
 +                    ("done", (calls, finish, reasoning, content, ptoks, otoks)))
-@@ -483 +842 @@ async def chat_completions(request):
+@@ -483 +854 @@ async def chat_completions(request):
 -        async def send(delta, finish = None):
 +        async def send(delta, finish = None, usage = None):
-@@ -487,0 +847,2 @@ async def chat_completions(request):
+@@ -487,0 +859,2 @@ async def chat_completions(request):
 +            if usage is not None:
 +                obj["usage"] = usage
-@@ -492 +853 @@ async def chat_completions(request):
+@@ -492 +865 @@ async def chat_completions(request):
 -        in_think = [True]          # generation starts inside <think> (template)
 +        in_think = [req["enable_thinking"]]
-@@ -556 +917 @@ async def chat_completions(request):
+@@ -556 +929 @@ async def chat_completions(request):
 -                calls, finish, reasoning, content = payload
 +                calls, finish, reasoning, content, ptoks, otoks = payload
-@@ -568 +929,3 @@ async def chat_completions(request):
+@@ -568 +941,3 @@ async def chat_completions(request):
 -                await send({}, finish = finish)
 +                await send({}, finish = finish, usage = {
 +                    "prompt_tokens": ptoks, "completion_tokens": otoks,
 +                    "total_tokens": ptoks + otoks})
-@@ -580 +943,2 @@ def main():
+@@ -580 +955,2 @@ def main():
 -    global MODEL_DIR, DRAFT_DIR, PORT
 +    global MODEL_DIR, DRAFT_DIR, PORT, MODEL_ID, MODEL_IDS
-+    global _ALLOW_IMAGE_URLS, _IMAGE_MAX_BYTES, _IMAGE_MAX_PIXELS
-@@ -582,0 +947,4 @@ def main():
++    global _ALLOW_IMAGE_URLS, _IMAGE_MAX_BYTES, _IMAGE_MAX_PIXELS, _DEFAULT_THINKING
+@@ -582,0 +959,4 @@ def main():
 +    ap.add_argument("--served_model_name", default = None, nargs = "+",
 +                    help = "Model ID(s) advertised by /v1/models; the first is "
 +                           "canonical, the rest are aliases so existing clients "
 +                           "keep working across lane switches")
-@@ -602,0 +971,10 @@ def main():
+@@ -602,0 +983,13 @@ def main():
 +    ap.add_argument("--vision", action = "store_true",
 +                    help = "load the checkpoint's vision tower and accept "
 +                           "image_url content parts")
@@ -521,23 +533,27 @@ index 23d22e4..595d1da 100644
 +                    help = "max encoded bytes per image (data URI or fetched)")
 +    ap.add_argument("--max_image_mp", type = float, default = 64,
 +                    help = "max megapixels per image before decoding")
-@@ -603,0 +982,6 @@ def main():
++    ap.add_argument("--default_thinking", choices = ["on", "off"], default = "on",
++                    help = "thinking mode when a request does not mention thinking "
++                           "(off for models trained without it, e.g. the pi-adapted lane)")
+@@ -603,0 +997,7 @@ def main():
++    _DEFAULT_THINKING = args.default_thinking == "on"
 +    _ALLOW_IMAGE_URLS = bool(args.allow_image_urls)
 +    _IMAGE_MAX_BYTES = int(args.max_image_mb * 1024 * 1024)
 +    _IMAGE_MAX_PIXELS = int(args.max_image_mp * 1e6)
 +    if args.served_model_name:
 +        MODEL_IDS = list(args.served_model_name)
 +        MODEL_ID = MODEL_IDS[0]
-@@ -620,0 +1005 @@ def main():
+@@ -620,0 +1021 @@ def main():
 +          + (" + vision" if args.vision else "")
-@@ -622 +1007,3 @@ def main():
+@@ -622 +1023,3 @@ def main():
 -    generator, tokenizer = build_model(argv, use_draft = use_draft)
 +    generator, tokenizer, vision_model = build_model(
 +        argv, use_draft = use_draft,
 +        vision_model_dir = args.model if args.vision else None)
-@@ -628,0 +1016 @@ def main():
+@@ -628,0 +1032 @@ def main():
 +    app["vision_model"] = vision_model
-@@ -630,0 +1019 @@ def main():
+@@ -630,0 +1035 @@ def main():
 +    app.router.add_get("/version", version)
-@@ -631,0 +1021 @@ def main():
+@@ -631,0 +1037 @@ def main():
 +    app.router.add_post("/v1/chat/completions/render", render_chat)

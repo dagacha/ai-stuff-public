@@ -6,19 +6,25 @@
 #                               override, restart, verify the ThinkingCap name is served
 #   bash promote.sh rollback -> restore the pre-ThinkingCap launcher backup, restart,
 #                               verify the ThinkingCap name is NOT served
-# Temporary rollback without touching files (the unit does not set the variable itself;
-# note the value persists in the user manager until unset, which the forward path does):
+# Temporary rollback without touching files (the launcher defaults the arm; a manager
+# override wins over the baked default):
 #   systemctl --user set-environment QWEN38_EXL3_ARM_ENV=$ROOT/configs/msi/qwen38-exl3-canary/55-mtp-262k-vision.env
 #   systemctl --user restart qwen38-exl3.service      # undo: unset-environment + restart
+#
+# Required environment:
+#   WIN_DEPLOY  Windows home as seen from WSL (absolute, e.g. /mnt/c/Users/<username>)
+#   BRIDGE      bridge base URL of this box (e.g. http://<host>:8100)
 set -euo pipefail
-ROOT=/mnt/c/Users/<user>/dagacha/ai-stuff
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+# shellcheck disable=SC1091
+source "$ROOT/configs/msi/win-deploy.sh"
 SRC=$ROOT/configs/msi/serve-qwen38-exl3.sh
 ARM=$ROOT/configs/msi/qwen38-exl3-canary/tc38-55-mtp-262k-vision.env
-L=/mnt/c/Users/<user>/serve-qwen38-exl3.sh
-B=/mnt/c/Users/<user>/serve-qwen38-exl3.sh.bak-pre-thinkingcap
-BRIDGE=http://100.<tailscale-ip-1>:8100
+L="$WIN_DEPLOY/scripts/serve-qwen38-exl3.sh"
+B="$L.bak-pre-thinkingcap"
+BRIDGE=${BRIDGE:?set BRIDGE to the bridge base URL of this box (e.g. http://<host>:8100)}
 TC_NAME=thinkingcap-qwen3.8-27b-exl3-5.5bpw
-TC_MODEL=/home/<user>/models/bottlecapai/ThinkingCap-Qwen3.8-27B-EXL3-5.5bpw
+TC_MODEL=$HOME/models/bottlecapai/ThinkingCap-Qwen3.8-27B-EXL3-5.5bpw
 # Last main revision before PR #128: its serve-qwen38-exl3.sh is the base Qwen3.8 EXL3 launcher.
 BASE_REV=41fea40
 MODE=${1:-promote}
@@ -29,6 +35,9 @@ if [ "$MODE" = rollback ]; then
   [ -f "$B" ] || { echo "no backup at $B; recover it with: git -C $ROOT show $BASE_REV:configs/msi/serve-qwen38-exl3.sh > $B"; exit 1; }
   if is_tc_launcher "$B"; then echo "REFUSING: $B is itself a ThinkingCap launcher, not the base one; restore from git: git -C $ROOT show $BASE_REV:configs/msi/serve-qwen38-exl3.sh > $B"; exit 1; fi
   cp "$B" "$L"; echo "restored pre-ThinkingCap launcher from $B"
+  # The deployed base launcher cannot resolve the default arm from its own directory.
+  bash "$ROOT/configs/msi/bake-arm.sh" "$L" "$ROOT/configs/msi/qwen38-exl3-canary/55-mtp-262k-vision.env"
+  systemctl --user unset-environment QWEN38_EXL3_ARM_ENV 2>/dev/null || true
 else
   for f in "$SRC" "$ARM"; do [ -f "$f" ] || { echo "missing $f (is the main checkout on a revision that has the tc38 arm?)"; exit 1; }; done
   if grep -q $'\r' "$ARM"; then echo "$ARM contains CR line endings; run: sed -i 's/\\r\$//' $ARM"; exit 1; fi
@@ -49,9 +58,10 @@ else
   is_tc_launcher "$B" && { echo "REFUSING: backup $B is a ThinkingCap launcher; fix it before promoting (git -C $ROOT show $BASE_REV:configs/msi/serve-qwen38-exl3.sh > $B)"; exit 1; }
   sed 's/\r$//' "$SRC" > "$L"; chmod +x "$L"
   echo "installed $SRC -> $L (backup: $B)"
-  # A temporary rollback leaves QWEN38_EXL3_ARM_ENV in the user manager; the installed
-  # launcher honors it, so clear it or this promote would silently keep serving the base arm.
-  systemctl --user unset-environment QWEN38_EXL3_ARM_ENV
+  # Bake the default arm into the installed launcher and clear any stale manager override,
+  # so the unit does not depend on a runtime-only set-environment value (lost on reboot).
+  bash "$ROOT/configs/msi/bake-arm.sh" "$L" "$ARM"
+  systemctl --user unset-environment QWEN38_EXL3_ARM_ENV 2>/dev/null || true
 fi
 bash -n "$L"
 systemctl --user restart qwen38-exl3.service

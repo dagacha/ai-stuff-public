@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export MAX_JOBS=4
 export CUDA_NVCC_THREADS=2
 
-exec /home/<user>/vllm-official-venv/bin/vllm serve "$MSI_OFFICIAL_MODEL" \
+exec "${V:-$HOME/vllm-official-venv}/bin/vllm" serve "$MSI_OFFICIAL_MODEL" \
   --host 0.0.0.0 --port "$MSI_INTERNAL_PORT" \
   --served-model-name "$MSI_OFFICIAL_SERVED_NAME" \
   --quantization modelopt \
@@ -19,4 +19,4 @@ exec /home/<user>/vllm-official-venv/bin/vllm serve "$MSI_OFFICIAL_MODEL" \
   --enable-auto-tool-choice --tool-call-parser "$MSI_TOOL_CALL_PARSER" \
   --speculative-config '{"method":"mtp","num_speculative_tokens":4}' \
   --kernel-config '{"enable_flashinfer_autotune": false}' \
-  "$@" 2>&1 | tee /home/<user>/vllm.log
+  "$@" 2>&1 | tee "$HOME/vllm.log"

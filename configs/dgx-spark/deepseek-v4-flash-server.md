@@ -1,6 +1,6 @@
 # DeepSeek V4 Flash (DSpark) inference server on 2x DGX Spark
 
-**Status: active — verified 2026-09-06.**
+**Status:** superseded on port 8888. This guide records the DeepSeek deployment verified on September 6. See the [TensorFold runbook](glm-5.3-flash-exl3-tensorfold.md) for the current stack.
 
 How the local LLM server is deployed and configured, plus the client-side
 requirements that tripped up opencode and droid (leaked `DSML` tool-call

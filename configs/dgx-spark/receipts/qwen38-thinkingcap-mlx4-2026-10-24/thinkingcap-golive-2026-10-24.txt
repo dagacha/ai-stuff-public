@@ -1,0 +1,4 @@
+2026-10-24T13:09:19+01:00 started qwen38-flash-next-tf with local/ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP; waiting for health
+2026-10-24T13:09:44+01:00 health 200
+smoke: OK
+toolcheck: OK: tags is a JSON array

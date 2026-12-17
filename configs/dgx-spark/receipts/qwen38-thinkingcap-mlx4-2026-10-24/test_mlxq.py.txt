@@ -1,0 +1,50 @@
+"""Bit-exact check of mlxq.quantize (CPU) against Vontra's checkpoint on base Qwen bf16 tensors."""
+import json, sys, torch
+from safetensors import safe_open
+from mlxq import quantize
+base_dir, vontra_dir = sys.argv[1], sys.argv[2]
+names = sys.argv[3:]
+bidx = json.load(open(f"{base_dir}/model.safetensors.index.json"))["weight_map"]
+vidx = json.load(open(f"{vontra_dir}/model.safetensors.index.json"))["weight_map"]
+def vload(name):
+    with safe_open(f"{vontra_dir}/{vidx[name]}", "pt") as f: return f.get_tensor(name)
+def bload(name):
+    with safe_open(f"{base_dir}/{bidx[name]}", "pt") as f: return f.get_tensor(name)
+def mlxname(k):
+    k = k.replace("model.language_model.", "language_model.model.", 1) if k.startswith("model.language_model.") else k
+    if k.startswith("lm_head."): k = "language_model." + k
+    if k.startswith("mtp."): k = "language_model." + k
+    return k.replace(".mlp.experts.", ".mlp.switch_mlp.")
+for hf in names:
+    w = bload(hf)
+    targets = []
+    if hf.endswith("experts.gate_up_proj"):
+        half = w.shape[1] // 2
+        targets = [(mlxname(hf).replace("gate_up_proj", "gate_proj"), w[:, :half]), (mlxname(hf).replace("gate_up_proj", "up_proj"), w[:, half:])]
+    elif hf.endswith("experts.down_proj"):
+        targets = [(mlxname(hf), w)]
+    else:
+        targets = [(mlxname(hf)[:-7], w)]  # strip .weight
+    for mname, t in targets:
+        vw, vs, vb = vload(mname + ".weight"), vload(mname + ".scales"), vload(mname + ".biases")
+        def unpack(u):
+            u = u.view(torch.int32).to(torch.int64) & 0xFFFFFFFF
+            return torch.stack([(u >> (4 * i)) & 0xF for i in range(8)], dim=-1)
+        for variant, rounding in (("metal", "away"),):
+            dev = "cpu"  # CUDA is not bit-exact (quantizer-bit-exact-test.txt), always test on CPU
+            def qchunked(x):
+                if x.dim() == 3 and x.shape[0] > 64:
+                    parts = [quantize(x[i:i + 64].contiguous().to(dev), variant=variant, rounding=rounding) for i in range(0, x.shape[0], 64)]
+                    return tuple(torch.cat([p[j] for p in parts]).cpu() for j in range(3))
+                r = quantize(x.contiguous().to(dev), variant=variant, rounding=rounding); return tuple(z.cpu() for z in r)
+            qw, qs, qb = qchunked(t)
+            if qw.numel() <= 20_000_000:
+                dq = (unpack(qw) - unpack(vw)).abs()
+                extra = f" values_eq={(dq == 0).float().mean().item():.6f} max_dq={dq.max().item()}"
+            else:
+                extra = " (values check skipped: large tensor, packed-word equality covers it)"
+            variant = f"{variant}/{rounding}"
+            ok_w = (qw.view(torch.int32) == vw.view(torch.int32)).float().mean().item()
+            ok_s = (qs.view(torch.int16) == vs.view(torch.int16)).float().mean().item()
+            ok_b = (qb.view(torch.int16) == vb.view(torch.int16)).float().mean().item()
+            print(f"{variant:5s} {mname}: shape hf={tuple(t.shape)} v={tuple(vw.shape)} weight_eq={ok_w:.6f} scales_eq={ok_s:.6f} biases_eq={ok_b:.6f}{extra}")

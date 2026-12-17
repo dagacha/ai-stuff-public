@@ -6,8 +6,8 @@ Conflicts=qwen38.service vllm.service
 
 [Service]
 Type=simple
-WorkingDirectory=/home/<user>
-ExecStart=/bin/bash /mnt/c/Users/<user>/serve-qwen38-exl3.sh
+WorkingDirectory=%h
+ExecStart=/bin/bash ${WIN_DEPLOY}/scripts/serve-qwen38-exl3.sh
 MemoryHigh=30G
 MemoryMax=36G
 Restart=always

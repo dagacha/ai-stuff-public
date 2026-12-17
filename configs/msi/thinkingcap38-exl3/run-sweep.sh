@@ -4,13 +4,15 @@
 #   B card-low   : temp 1.0, reasoning_effort low
 #   C t06-xhigh  : temp 0.6, reasoning_effort xhigh   (baseline Qwen3.8 = 91/63 here)
 set -uo pipefail
-R=/home/<user>/runs; T=/mnt/c/Users/<user>/dagacha/ai-stuff/configs/msi/thinkingcap38-exl3; TEB=/home/<user>/teb-venv/bin/tool-eval-bench
+R="$HOME/runs"; T="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; TEB=${TC_TEB:-$HOME/teb-venv/bin/tool-eval-bench}
 LANIP=$(hostname -I | awk '{for(i=1;i<=NF;i++) if ($i ~ /^192\.168\./) {print $i; exit}}')
 URL=http://$LANIP:8102/v1; M=thinkingcap-qwen3.8-27b-nvfp4a4
-LOG=$R/tc38-sweep.log; exec >>"$LOG" 2>&1
+LOG=$R/tc38-sweep.log; BRIDGE=${BRIDGE:?set BRIDGE to the bridge base URL of this box (e.g. http://<host>:8100)}
+
+exec >>"$LOG" 2>&1
 echo "=== $(date -Is) sweep start url=$URL"
-restore() { echo "=== $(date -Is) restoring prod"; pkill -f "vllm serve /home/<user>/models/bottlecapai" || true; sleep 8
-  bash /mnt/c/Users/<user>/dagacha/ai-stuff/configs/msi/switch-lane.sh qwen38-exl3; echo "=== $(date -Is) done"; }
+restore() { echo "=== $(date -Is) restoring prod"; pkill -f "vllm serve $HOME/models/bottlecapai" || true; sleep 8
+  bash "${SWITCH_LANE:-$T/../switch-lane.sh}" qwen38-exl3; echo "=== $(date -Is) done"; }
 trap restore EXIT
 systemctl --user stop qwen38-exl3.service qwen38.service vllm.service 2>/dev/null; sleep 8
 bash $T/serve-thinkingcap38-test.sh > $R/tc38-sweep-server.log 2>&1 &
@@ -31,11 +33,11 @@ run_arm() { # name temp effort
 run_arm card-xhigh 1.0 xhigh
 run_arm card-low   1.0 low
 run_arm t06-xhigh  0.6 xhigh
-python3 - <<'PY'
-import json
+R=$R python3 - <<'PY'
+import json, os
 for a in ["card-xhigh","card-low","t06-xhigh"]:
   for s in ["full","hm3"]:
-    try: d=json.load(open(f"/home/<user>/runs/tc38-{a}-{s}.json")); print(f"{a} {s}: final={d.get('final_score')} deploy={d.get('deployability')} resp={d.get('responsiveness')} safety={d.get('safety_warnings')}")
+    try: d=json.load(open(os.path.join(os.environ["R"], f"tc38-{a}-{s}.json"))); print(f"{a} {s}: final={d.get('final_score')} deploy={d.get('deployability')} resp={d.get('responsiveness')} safety={d.get('safety_warnings')}")
     except Exception as e: print(a,s,"ERR",e)
 PY
 cat $R/tc38-sweep-tokens.txt

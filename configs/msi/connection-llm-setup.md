@@ -1,5 +1,7 @@
 # Local LLM connection setup (Windows + WSL2 + Tailscale)
 
+**Status:** historical. These vLLM service commands can stop the production EXL3 service. Use the [EXL3 runbook](qwen38-exl3-canary/README.md) for the current deployment.
+
 Local vLLM server in WSL2 on this Windows box, served to a Raspberry Pi (and other tailnet devices) over Tailscale. As of 2026-05-23 the end-to-end path is verified working from Mac and Pi.
 
 ## Hardware
@@ -12,11 +14,11 @@ The vLLM endpoint has **no authentication** — anyone on this tailnet (includin
 
 ## Repo ↔ deployment layout
 
-Canonical copies of every file referenced below live in this repo under `configs/msi/`. They get deployed to the runtime locations in the table at the bottom (most to `C:\Users\<user>\`, the systemd units to `~/.config/systemd/user/` inside WSL). When making changes, edit the repo copy and run:
+Canonical copies of every file referenced below live in this repo under `configs/msi/`. They get deployed to the runtime locations in the table at the bottom (most to `C:\Users\<user>\`, the systemd units to `~/.config/systemd/user/` inside WSL). Historical vLLM deployment command below. On file drift this helper can restart vLLM, which conflicts with EXL3, or restart the shared bridge and interrupt client access on port 8100.
 ```
 wsl -d Ubuntu-24.04 -u <user> -- bash /mnt/c/Users/<user>/dagacha/ai-stuff/configs/msi/sync-to-runtime.sh
 ```
-That script (`configs/msi/sync-to-runtime.sh`) compares each repo file to its deployed counterpart with `cmp -s`, copies only the ones that differ, and restarts exactly the systemd services whose backing files changed (`daemon-reload` if a `.service` itself changed). It's idempotent — safe to run as often as you like; a no-op when nothing has drifted.
+That script (`configs/msi/sync-to-runtime.sh`) compares each repo file to its deployed counterpart with `cmp -s`, copies only the ones that differ, and restarts exactly the systemd services whose backing files changed (`daemon-reload` if a `.service` itself changed). It skips restarts when the deployed files match.
 
 ## Architecture
 
@@ -55,7 +57,7 @@ Workaround: vLLM listens on a port the outside world doesn't reach, and a standa
 
 External Tailscale peers' TCP to `100.<tailscale-ip-1>:8000` silently times out before SYN-ACK. Other ports (9999, 8100, 8200) all work from the same peers with identical firewall rules. Almost certainly a tailnet ACL excluding `*:8000`, configured at <https://login.tailscale.com/admin/acls>. Couldn't be verified directly — Tailscale CLI on this host is locked to user `<user>` (401 Unauthorized for `<user>`).
 
-## Running it — set-and-forget via systemd (current setup)
+## Running it — set-and-forget via systemd (historical vLLM setup)
 
 As of 2026-05-23 both processes run as **WSL user-systemd services** under user `<user>`, with linger enabled. They survive ssh/RDP disconnect, terminal close, and WSL VM restarts. Auto-restart on failure.
 
@@ -63,7 +65,7 @@ Service files (in `~/.config/systemd/user/`):
 - `vllm.service` — runs `serve-thinkingcap.sh` (`morosystems/ThinkingCap-Qwen3.6-27B-NVFP4`, 128K ctx, MTP n=5 — production since 2026-07-22; previously `serve-official.sh`/nvidia official, before that `serve-vllm.sh`/AEON), restarts on failure with 10s backoff, 10 min start timeout, `MemoryHigh=34G`/`MemoryMax=38G` to contain JIT compile spikes
 - `vllm-bridge.service` — runs the Python TCP forwarder, restarts always with 5s backoff
 
-Day-to-day commands:
+**Historical vLLM commands.** Starting or restarting vLLM stops the conflicting EXL3 unit. Stopping the shared bridge disconnects clients on port 8100 even if EXL3 keeps running.
 ```
 # Status
 wsl -d Ubuntu-24.04 -u <user> -- systemctl --user list-units 'vllm*'
@@ -141,7 +143,7 @@ Should return JSON listing the served model.
 
 Already covered by systemd + linger (above). Both services run independent of any login session, so RDP/SSH disconnect doesn't matter — `journalctl --user -u vllm -f` over ssh to tail logs, then disconnect freely.
 
-For ad-hoc debugging without touching the systemd services, the manual two-window flow above still works once you `systemctl --user stop vllm vllm-bridge` first.
+The historical two-window debug session stopped both vLLM and the bridge first. Stopping the bridge today disconnects EXL3 clients.
 
 ## Switching to a different model
 
@@ -298,7 +300,7 @@ The Pi provider `msioffice` (defined in `~/.pi/agent/models.json`) points at `ht
 
 ## vLLM launch flags (for reference)
 
-Production flags live in `configs/msi/serve-thinkingcap.sh` (which `vllm.service` invokes). To change a flag permanently: edit the repo copy, run `sync-to-runtime.sh` (deploys + restarts). Extra flags passed to the script go through to `vllm serve` verbatim; for duplicated flags the last occurrence wins.
+Historical vLLM flags live in `configs/msi/serve-thinkingcap.sh` (which `vllm.service` invokes). To change a flag permanently: edit the repo copy, use the sync helper only during a deliberate vLLM cutover (it can restart the conflicting unit). Extra flags passed to the script go through to `vllm serve` verbatim; for duplicated flags the last occurrence wins.
 
 ```
 /home/<user>/vllm-0.27-venv/bin/vllm serve morosystems/ThinkingCap-Qwen3.6-27B-NVFP4 \

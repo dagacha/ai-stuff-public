@@ -1,0 +1,4 @@
+2026-12-16 16:30:35 memguard: watching dsv41-1017-exl3-tf, floor 2.0 GiB for 4 s, hard floor 1 GiB (MemAvailable 117 GiB now)
+2026-12-16 16:45:09 memguard: MemAvailable was under the 2.0 GiB floor for 1768 ms (lowest 1489 MiB) and recovered: no kill
+2026-12-16 16:45:19 memguard: MemAvailable 1817 MiB (lowest 1812 MiB) was under the 2.0 GiB floor for 4 s or under the 1 GiB hard floor: killed container dsv41-1017-exl3-tf
+2026-12-16 16:48:30 memguard: watching dsv41-1017-exl3-tf, floor 2.0 GiB for 4 s, hard floor 1 GiB (MemAvailable 116 GiB now)

@@ -1,15 +1,9 @@
 # Qwen3.8-Flash-Next (NVFP4) inference server on a single DGX Spark
 
-**Status:** stopped since 2026-09-15 — `spark-indie` is rank 1 of the [GLM-5.3-Flash TP=3](glm-5.3-flash-exl3.md#tp3-on-the-3-node-ring-2026-09-15-restart-2026-09-18) job, which takes the whole GB10; this stack cannot run concurrently with it. Last verified 2026-09-04; restart with `./start.sh` after `./stop.sh tp3` on the head.
+**Status:** historical. The single-node Qwen server stopped on September 15, 2026. Since October 1 the [TensorFold GLM deployment](glm-5.3-flash-exl3-tensorfold.md) uses the whole gx10 GPU as rank 1. Start the replacement ThinkingCap endpoint on the head with `~/qwen38-thinkingcap/start.sh`. See the [ThinkingCap deployment record](qwen38-thinkingcap-mlx4-trial.md).
 
-Third DGX Spark serving stack, and the first on **`spark-indie`**. When it
-was deployed the indie was a standalone single Spark outside the 2-node
-cluster that runs the [DeepSeek V4 Flash DSpark](deepseek-v4-flash-server.md)
-and [GLM-5.3-Flash EXL3](glm-5.3-flash-exl3.md) stacks, and this stack ran
-concurrently with both. Since the 2026-09-11 [ring](ring-cluster.md) the indie
-is Node3 of the cluster, and since 2026-09-15 it is rank 1 of GLM TP=3 — so
-this stack is mutually exclusive with GLM TP=3 (same GB10) and concurrent
-only with the 2-node TP=2 / DSpark fallbacks.
+The setup below records the earlier standalone vLLM deployment on `spark-indie`.
+
 
 TP=1 on one GB10: the 99 GB NVFP4 checkpoint fits in 121 GiB of unified
 memory only because the PLE table is offloaded and memory-mapped instead of

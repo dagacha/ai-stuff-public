@@ -1,0 +1,8 @@
+2026-10-24 02:59:28 downloads finished on head and gx10
+2026-10-24 03:00:45 rsync gx10 ok
+2026-10-24 03:00:48 rsync gn100 ok
+2026-10-24 03:00:48 shards on head: 131/131
+2026-10-24 03:00:48 verify ok, starting conversion (CPU)
+shape mismatch language_model.model.layers.0.linear_attn.conv1d.weight: got [10240, 1, 4] want [10240, 4, 1]
+2026-10-24 03:00:51 conversion exit 1
+FAIL

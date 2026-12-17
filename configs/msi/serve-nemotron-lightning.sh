@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091
 . "$SCRIPT_DIR/common.sh"
 
-V=/home/<user>/vllm-0.27-venv
+V=${V:-$HOME/vllm-0.27-venv}
 # pipefail makes a failed download abort here instead of silently serving a
 # stale cached snapshot (tail alone would mask the hf exit code).
 "$V/bin/hf" download nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4 2>&1 | tail -2
@@ -24,4 +24,4 @@ exec "$V/bin/vllm" serve nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4 \
   --gpu-memory-utilization 0.90 \
   --max-model-len "$MSI_MAX_MODEL_LEN" \
   "$@" \
-  2>&1 | tee /home/<user>/nemotron-vllm.log
+  2>&1 | tee "$HOME/nemotron-vllm.log"

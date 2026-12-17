@@ -1,0 +1,149 @@
+diff --git a/harness/agent/loop.py b/harness/agent/loop.py
+index 80bd287c..55c3d04d 100644
+--- a/harness/agent/loop.py
++++ b/harness/agent/loop.py
+@@ -256,7 +256,12 @@ def run_agent(  # noqa: PLR0915
+                 routing=routing,
+                 agent_container_spec=(
+                     AgentContainerSpec(
+-                        image=default_agent_image(cli_adapter.harness_id),
++                        image=(
++                            # local pi port: run pi in the task's own sandbox image
++                            getattr(executor, "image", None)
++                            if cli_adapter.harness_id == "pi" and getattr(executor, "image", None)
++                            else default_agent_image(cli_adapter.harness_id)
++                        ),
+                         resources=resources,
+                     )
+                     if agent_container and cli_adapter is not None
+diff --git a/harness/agent/pi_agent.py b/harness/agent/pi_agent.py
+index 7156ed43..5b1f58f7 100644
+--- a/harness/agent/pi_agent.py
++++ b/harness/agent/pi_agent.py
+@@ -26,6 +26,8 @@ from typing import Any
+ 
+ from harness.agent.cli_agents import (
+     CliAgentOutcome,
++    _agent_container_argv,
++    _kill_agent_container,
+     HarnessCapabilities,
+     HarnessPreflight,
+     _subscription_env,
+@@ -39,7 +41,13 @@ from harness.redaction import sanitize
+ # its API key. Pi reads the key from the variable named in models.json, which
+ # the adapter always exports as MUSE_API_KEY for Meta.
+ MODELS = {"meta/muse-wonder-1.0": ("MUSE_API_KEY", "META_MUSE_SPARK_API", "MODEL_API_KEY")}
+-CHILD_KEY_ENV = {"meta": "MUSE_API_KEY"}
++CHILD_KEY_ENV = {"meta": "MUSE_API_KEY", "local": "PI_LOCAL_API_KEY"}
++# Local port: provider "local" = an operator-run OpenAI-compatible server listed in models.json.
++LOCAL_KEYS = ("PI_LOCAL_API_KEY",)
++
++
++def _keys_for(model: str) -> tuple[str, ...]:
++    return LOCAL_KEYS if model.startswith("local/") else MODELS.get(model, ())
+ DISABLED_RESOURCES = (
+     "--no-session",
+     "--no-context-files",
+@@ -142,7 +150,9 @@ class PiAdapter:
+         except ProviderError as exc:
+             return HarnessPreflight(self.harness_id, False, None, False, None, detail=str(exc))
+         version = _version(node, cli)
+-        has_key = any(os.environ.get(k) for keys in MODELS.values() for k in keys)
++        has_key = any(
++            os.environ.get(k) for keys in (*MODELS.values(), LOCAL_KEYS) for k in keys
++        )
+         return HarnessPreflight(
+             self.harness_id,
+             bool(version),
+@@ -173,18 +183,17 @@ class PiAdapter:
+         **kwargs: Any,
+     ) -> CliAgentOutcome:
+         del kwargs
+-        if agent_container:
+-            raise ProviderError("Pi runs locally under the outer sandbox, not in a container")
+-        if model not in MODELS:
++        if not _keys_for(model):
+             raise ProviderError(f"Pi model {model!r} is not configured for VulcanBench")
++        effort = os.environ.get("VULCANBENCH_PI_THINKING") or effort
+         if effort is None:
+             raise ProviderError("Pi requires an explicit thinking level")
+         if timeout_s is None or timeout_s <= 0:
+             raise ProviderError("Pi requires a positive wall-clock timeout")
+         provider, _, provider_model = model.partition("/")
+-        key = next((os.environ[k] for k in MODELS[model] if os.environ.get(k)), None)
++        key = next((os.environ[k] for k in _keys_for(model) if os.environ.get(k)), None)
+         if not key:
+-            raise ProviderError(f"Pi needs one of {', '.join(MODELS[model])} for {model}")
++            raise ProviderError(f"Pi needs one of {', '.join(_keys_for(model))} for {model}")
+         checked = self.preflight()
+         # HarnessPreflight.ready means subscription-ready; Pi is API-billed by design.
+         if not (checked.available and checked.authenticated):
+@@ -210,10 +219,35 @@ class PiAdapter:
+         profile = boundary_profile(workspace, scratch)
+         profile_path = scratch / "boundary.sb"
+         profile_path.write_text(profile)
++        container_name = f"vb-pi-{uuid.uuid4().hex[:12]}" if agent_container else None
++        if agent_container:
++            # Local Linux port: docker is the boundary. Workspace + run scratch are the only writable
++            # mounts; node and the pi install are read-only; default network (the model server).
++            pi_root = Path(os.environ.get("VULCANBENCH_PI_MOUNT") or cli.parents[5]).resolve()
++            node_root = node.parents[1]
++            child_env = {
++                k: env[k]
++                for k in ("PI_CODING_AGENT_DIR", "PI_OFFLINE", "TMPDIR", "TMP", "TEMP")
++            }
++            child_env["HOME"] = str(scratch)
++            # npx/npm must fail fast instead of waiting on the registry (parity with the network-off sandbox)
++            child_env["NPM_CONFIG_OFFLINE"] = "true"
++            prefix = _agent_container_argv(
++                agent_container,
++                workspace,
++                container_name,
++                {scratch: str(scratch), node_root: f"{node_root}:ro", pi_root: f"{pi_root}:ro"},
++                child_env,
++            )
++            # The API key goes by NAME only: docker reads the value from the environment of this
++            # process (env= of Popen below). The value must not be in argv, which the trace records.
++            prefix[-1:-1] = ["--env", CHILD_KEY_ENV[provider]]
++            context = ""
++        else:
++            prefix = ["/usr/bin/sandbox-exec", "-f", str(profile_path)]
++            context = sandbox_context(scratch)
+         cmd = [
+-            "/usr/bin/sandbox-exec",
+-            "-f",
+-            str(profile_path),
++            *prefix,
+             str(node),
+             str(cli),
+             "--mode",
+@@ -225,7 +259,7 @@ class PiAdapter:
+             provider_model,
+             "--thinking",
+             effort,
+-            sandbox_context(scratch) + prompt,
++            context + prompt,
+         ]
+         session_id = str(uuid.uuid4())
+         collector.record(
+@@ -253,7 +287,10 @@ class PiAdapter:
+             billing="api",
+             cost_basis="metered-api-pricing",
+             execution_boundary=(
+-                "macOS outer sandbox; workspace/session writes; shared-temp/checkout read deny; "
++                f"docker container ({agent_container.image}); workspace/session writes; default network; "
++                "no web tools; API key in the agent environment"
++                if agent_container
++                else "macOS outer sandbox; workspace/session writes; shared-temp/checkout read deny; "
+                 "explicit TMPDIR context; no web tools; shell network not isolated; API key in "
+                 "the agent environment"
+             ),
+@@ -280,6 +317,8 @@ class PiAdapter:
+         reader.start()
+ 
+         def kill() -> None:
++            if container_name:
++                _kill_agent_container(container_name)
+             with suppress(ProcessLookupError):
+                 os.killpg(proc.pid, signal.SIGKILL)
+ 

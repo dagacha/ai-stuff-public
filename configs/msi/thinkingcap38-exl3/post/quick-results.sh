@@ -1,11 +1,11 @@
 #!/bin/bash
-R=/home/<user>/runs
+R="$HOME/runs"
 echo "=== benchmark_v2"; grep -E '\[(needle|code|tool|speed)\]' $R/tc38-prod-benchmark-v2.log | grep -vE 'tool\].*PASS' | cut -c1-140
 echo "tools: $(grep -c '\[tool\].*PASS' $R/tc38-prod-benchmark-v2.log) pass / $(grep -c '^\[tool\]' $R/tc38-prod-benchmark-v2.log) total"
-python3 - <<'PY'
-import json
+R=$R python3 - <<'PY'
+import json, os
 for f,lab in [("tc38-prod-benchmark-v2","TC prod"),("qwen38-exl3-55-mtp-262k-vision-benchmark-v2","base EXL3 canary")]:
-    try: d=json.load(open(f"/home/<user>/runs/{f}.json"))
+    try: d=json.load(open(os.path.join(os.environ["R"], f"{f}.json")))
     except Exception as e: print(f,"missing"); continue
     sp=d.get("speed",{}); q=d.get("quality",{})
     def g(o,*ks):

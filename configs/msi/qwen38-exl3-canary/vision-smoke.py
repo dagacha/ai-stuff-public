@@ -24,7 +24,8 @@ def vram():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--image", default="/mnt/c/Users/<user>/x-thinkingcap.jpg")
+    ap.add_argument("--image", default=os.environ.get("IMAGE", ""),
+                    help="fixture image (or IMAGE env); required")
     ap.add_argument("--scale", type=float, default=1.0,
                     help="upscale factor (3.1 reproduces the ~28MP vLLM crash image)")
     ap.add_argument("--mtp", action="store_true", help="also load the MTP head and speculate")
@@ -39,6 +40,8 @@ def main():
                     "then describe every visual element in detail.")
     ap.add_argument("--json", default=None, help="write results here")
     args = ap.parse_args()
+    if not args.image or not os.path.exists(args.image):
+        sys.exit("set image (--image or IMAGE env) to an existing fixture image")
 
     from exllamav3 import Config, Model, Cache, Tokenizer, Generator, Job
     from exllamav3.generator.sampler.presets import ComboSampler

@@ -1,0 +1,46 @@
+### install checkpoint as local/ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP @ 7c39246eda9fba6a6f4bbc47e9f67b3cfd670cf9 2026-10-24T12:27:48+01:00
+34
+106G	/home/dgx/.cache/huggingface/hub/models--local--ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/7c39246eda9fba6a6f4bbc47e9f67b3cfd670cf9
+### tensorfold info 2026-10-24T12:27:48+01:00
+model_type   qwen4_exp
+family       Qwen3.8 Flash Next (tensorfold.families.qwen4_exp)
+engine       MLX lane engine, CUDA engine
+kernels      qwen/flash_next/v1
+num_hidden_layers 48
+hidden_size  2560
+num_experts  512
+num_experts_per_tok 10
+vocab_size   248320
+max_position_embeddings 262144
+quantization MLX 4-bit, groups of 32
+runs on      Apple Silicon (MLX), NVIDIA GPUs (CUDA)
+sampling     {'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}
+### pre-state 2026-10-24T12:27:48+01:00
+tensorfold-qwen38:v0.6.1-grammar tensorfold serve Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP --host 0.0.0.0 --port 8889 --name Qwen3.8-Flash-Next --parallel 5 --context 262144 --kv-dtype int8 --mtp-drafts 6 --mtp-confidence 0.60 --temperature 1.0 --top-p 0.95 --top-k 20 --max-tokens 32768 --ple-on-ssd --vision --vision-max-images 50 --thinking
+### stop live Qwen 2026-10-24T12:27:48+01:00
+### start ThinkingCap 2026-10-24T12:27:50+01:00
+### health 200 after start; smoke: OK 2026-10-24T12:28:21+01:00
+[tensorfold] CUDA rank 0 startup estimate 85.39 GiB within 113.27 GiB; native 262144, allocated prompt/reply window 262144, cache slots 262151
+W1024 11:28:06.557000 1 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1024 11:28:06.571000 1 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[tensorfold] vision: image and video input, a 0.84 GiB tower with 0.00 GiB of workspace reserved
+[tensorfold] Flash Next on CUDA: 1 to 6 MTP drafts a round, a chain stops before a later draft under 60%; up to 5 streams, each growing to 262144 prompt/reply tokens while memory lasts (32.5 GiB free for their caches, 4.47 GiB for one at the full window), eager; int8 KV cache (fp16 scale per 32 values); n-gram tables read from SSD at each lookup; 0 decode graphs captured; idle prompt pieces 2048 rows; prompt kernels warmed in 1.9s
+[tensorfold] serving Qwen3.8-Flash-Next at http://0.0.0.0:8889/v1 on CUDA (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: on; prompts: bf16 activations; context: 262144; loaded in 24.5s)
+### toolcheck 2026-10-24T12:28:21+01:00
+tool call add_tags({"doc_id": 42, "tags": ["urgent", "finance", "q3"]})
+toolcheck: OK: tags is a JSON array
+### visioncheck 2026-10-24T12:28:23+01:00
+reply (150 prompt tokens): The image contains a red circle and a blue square.
+visioncheck: OK: the model sees the red circle and the blue square
+### needle 2026-10-24T12:28:23+01:00
+thinkingcap: needle 194893 tok, prefill 97.1081 s, total 99.0 s, answer 'violet-harbor-7291': CORRECT
+### gate on gn100 (tool-eval full + hard, think-tokens) 2026-10-24T12:30:02+01:00
+gn100-gate-exit 0
+### results 2026-10-24T12:48:08+01:00
+2026-10-24T11-39-47.221160Z_53fcc368.md - **Final Score**: **73** / 100 1
+2026-10-24T11-30-04.597999Z_a485445e.md - **Final Score**: **82** / 100 1
+tool-eval full= hard=73 (baseline 87/83); reasoning tokens=16426 over 24 prompts (baseline 35285 over 24)
+### ROLLBACK to Vontra: not clearly better: full= hard=73 reasoning=16426 2026-10-24T12:48:09+01:00
+### rollback health 200, smoke: OK 2026-10-24T12:48:37+01:00
+DECISION ROLLBACK (not clearly better: full= hard=73 reasoning=16426)
+### end 2026-10-24T12:48:37+01:00

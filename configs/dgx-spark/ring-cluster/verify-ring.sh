@@ -1,7 +1,7 @@
 #!/bin/bash
 # run on the HEAD after all three nodes applied netplan; exits non-zero (with a count) if any check fails.
 # Covers every link in both directions plus ssh over the ring to both peers; prints the check count on success.
-W_TS=${W_TS:-100.<tailscale-ip-6>}   # worker over Tailscale (its CX7 addresses are what we are testing)
+W_TS=${W_TS:?set W_TS to the worker node Tailscale address (the CX7 addresses are what we are testing)}
 SSH="ssh -o ConnectTimeout=5 -o BatchMode=yes"
 fails=0; checks=0
 p(){ checks=$((checks+1)); printf '%-34s ' "$1 -> $2"; if ping -c1 -W2 -I "$3" "$2" >/dev/null 2>&1; then echo OK; else echo FAIL; fails=$((fails+1)); fi; }

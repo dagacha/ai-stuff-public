@@ -1,0 +1,14 @@
+# tr3-v1.5 2026-10-05 13:10:45 BST http://127.0.0.1:8888/v1/chat/completions
+tr3-v1.5 rep=0 tok=7881 cached=0 prefill_s=4.1077 tok_s=1918.6 wall_s=4.2
+tr3-v1.5 rep=0 tok=31435 cached=0 prefill_s=16.405 tok_s=1916.2 wall_s=16.5
+tr3-v1.5 rep=0 tok=125708 cached=0 prefill_s=70.6846 tok_s=1778.4 wall_s=71.0
+tr3-v1.5 rep=0 tok=194828 cached=0 prefill_s=117.0373 tok_s=1664.7 wall_s=117.6
+tr3-v1.5 rep=1 tok=7862 cached=0 prefill_s=4.1596 tok_s=1890.1 wall_s=4.2
+tr3-v1.5 rep=1 tok=31450 cached=0 prefill_s=16.3381 tok_s=1924.9 wall_s=16.5
+tr3-v1.5 rep=1 tok=125632 cached=0 prefill_s=70.9178 tok_s=1771.5 wall_s=71.3
+tr3-v1.5 rep=1 tok=194813 cached=0 prefill_s=117.2452 tok_s=1661.6 wall_s=117.8
+tr3-v1.5 rep=2 tok=7881 cached=0 prefill_s=4.0965 tok_s=1923.8 wall_s=4.2
+tr3-v1.5 rep=2 tok=31462 cached=0 prefill_s=16.3964 tok_s=1918.8 wall_s=16.5
+tr3-v1.5 rep=2 tok=125644 cached=0 prefill_s=70.7148 tok_s=1776.8 wall_s=71.1
+tr3-v1.5 rep=2 tok=194902 cached=0 prefill_s=117.3437 tok_s=1660.9 wall_s=117.9
+# tr3-v1.5 done 2026-10-05 13:21:14 BST

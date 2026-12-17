@@ -1,0 +1,5 @@
+TP=1
+PORT=8890   # head: 8888 is glm-proxy, 8889 is the Qwen lane
+THINKING=1   # same default as the live GLM lane, so the think-on harness commands compare
+MEMORY_RESERVE_GIB=8   # head also runs the desktop and the gBench client; 4.5 let memguard stop the server at 00:27
+CONTEXT=262144   # 786432 does not fit beside an 8 GiB reserve

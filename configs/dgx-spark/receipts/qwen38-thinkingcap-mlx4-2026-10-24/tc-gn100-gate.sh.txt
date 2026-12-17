@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# ThinkingCap-Qwen3.8-Flash-Next (own MLX 4-bit conversion) on the live Qwen lane, head :8889, same flags as qwen38-tf-v061-grammar-gate.sh
+export PATH=$HOME/.local/bin:$PATH
+export TOOL_EVAL_BASE_URL=http://10.10.0.1:8889
+cd ~/runs
+M=Qwen3.8-Flash-Next
+S="--seed 42 --temperature 1.0 --top-p 0.95 --timeout 900 --backend-kwargs {\"max_tokens\":32768,\"top_k\":20}"
+set -x
+echo "### STAGE full-think $(date -Is)"
+tool-eval-bench run --model $M $S
+echo "REPORT full $(ls -t ~/runs/runs/*/*/*.md | head -1)"
+echo "### STAGE hard-think $(date -Is)"
+tool-eval-bench run --model $M --hardmode-only $S
+echo "REPORT hard $(ls -t ~/runs/runs/*/*/*.md | head -1)"
+echo "### STAGE think-tokens $(date -Is)"
+python3 think-tokens.py http://10.10.0.1:8889 $M ~/runs/think-tokens-thinkingcap-mlx4-2026-10-24.jsonl 42
+echo "### STAGE done $(date -Is)"

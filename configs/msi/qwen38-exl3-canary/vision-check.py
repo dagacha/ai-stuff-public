@@ -8,7 +8,8 @@ the server still healthy afterwards.
 
   ~/qwen38-exl3-venv/bin/python vision-check.py [--base_url http://127.0.0.1:8102] [--rounds 3]
 """
-import argparse, base64, io, json, sys, time, urllib.request
+import argparse, base64, io, json, os, sys, time, urllib.request
+from pathlib import Path
 
 
 def post(base_url, body, stream=False, timeout=900):
@@ -33,12 +34,18 @@ def post(base_url, body, stream=False, timeout=900):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base_url", default="http://127.0.0.1:8102")
-    ap.add_argument("--image", default="/mnt/c/Users/<user>/x-thinkingcap.jpg")
+    ap.add_argument("--image", default=os.environ.get("IMAGE", ""),
+                    help="fixture image (or IMAGE env); required")
     ap.add_argument("--second_image",
-                    default="/mnt/c/Users/<user>/dagacha/ai-stuff/benchmarks/vulcanbench/images/vulcanbench-v3-table.png")
+                    default=os.environ.get(
+                        "SECOND_IMAGE",
+                        str(Path(__file__).resolve().parent.parent.parent.parent /
+                            "benchmarks/vulcanbench/images/vulcanbench-v3-table.png")))
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--json", default=None)
     args = ap.parse_args()
+    if not args.image or not os.path.exists(args.image):
+        sys.exit("set image (--image or IMAGE env) to an existing fixture image")
 
     from PIL import Image
     im = Image.open(args.image).convert("RGB")

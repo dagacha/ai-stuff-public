@@ -4,7 +4,7 @@
 
 Operational notes, setup guides, and benchmark results for running local LLM infrastructure and AI agent frameworks — on DGX Spark clusters, Windows/WSL2 workstations, cloud GPUs, and Apple Silicon. This is the public mirror of my personal ops knowledge base.
 
-> **Not production software** — this repo contains operational notes, setup guides, research artifacts, and benchmark results. No secrets are committed. Most docs reference 2026-05/06; some configs reference models that may have changed.
+> **Not production software** — this repo contains operational notes, setup guides, research artifacts, and benchmark results. No secrets are committed. Most docs reference 2026-05/06; some configs reference models that may have changed. Replace the documented placeholders with your local values before running a script. Check each script before you use it.
 
 ---
 
@@ -19,11 +19,14 @@ Operational notes, setup guides, and benchmark results for running local LLM inf
 | Run a local model on Linux (llama.cpp) | [`configs/vastai/llama-server-launch.sh`](configs/vastai/llama-server-launch.sh) |
 | Run a local model on Windows (llama.cpp / vLLM) | [`configs/bosgame/project_llm_setup.md`](configs/bosgame/project_llm_setup.md) or [`configs/msi/connection-llm-setup.md`](configs/msi/connection-llm-setup.md) |
 | Deploy on a DGX Spark cluster | [`configs/dgx-spark/deepseek-v4-flash-server.md`](configs/dgx-spark/deepseek-v4-flash-server.md) |
-| Run GLM-5.3-Flash on the DGX Spark cluster (and switch stacks) | [`configs/dgx-spark/glm-5.3-flash-exl3.md`](configs/dgx-spark/glm-5.3-flash-exl3.md) |
+| Run GLM-5.3-Flash on 2 DGX Sparks with TensorFold (live) | [`configs/dgx-spark/glm-5.3-flash-exl3-tensorfold.md`](configs/dgx-spark/glm-5.3-flash-exl3-tensorfold.md) |
+| Run GLM-5.3-Flash on vLLM (TP=2 / TP=3, rollback lane; switch stacks) | [`configs/dgx-spark/glm-5.3-flash-exl3.md`](configs/dgx-spark/glm-5.3-flash-exl3.md) |
 | Wire three DGX Sparks into a CX7 ring (and validate with NCCL) | [`configs/dgx-spark/ring-cluster.md`](configs/dgx-spark/ring-cluster.md) |
-| Run Qwen3.8-Flash-Next on a single DGX Spark (TP=1) | [`configs/dgx-spark/qwen38-flash-next-single-spark.md`](configs/dgx-spark/qwen38-flash-next-single-spark.md) |
+| Run Qwen3.8-Flash-Next on a single DGX Spark with TensorFold (live, head `:8889`) | [`configs/dgx-spark/qwen38-flash-next-tensorfold-head.md`](configs/dgx-spark/qwen38-flash-next-tensorfold-head.md) |
+| Run Qwen3.8-Flash-Next on a single DGX Spark with vLLM (TP=1, stopped) | [`configs/dgx-spark/qwen38-flash-next-single-spark.md`](configs/dgx-spark/qwen38-flash-next-single-spark.md) |
 | Point the ZCode harness at a local model + configure its models | [`configs/agents/zcode-setup.md`](./configs/agents/zcode-setup.md) (providers) and [`configs/agents/zcode-model-config.md`](./configs/agents/zcode-model-config.md) (model list format) |
 | Enter model/provider configs in the DeepSeek Harness (dsh) | [`configs/agents/dsh-model-config.md`](./configs/agents/dsh-model-config.md) |
+| Configure models in the Pi coding agent | [`configs/agents/pi-model-config.md`](./configs/agents/pi-model-config.md) |
 | Set up a Vast.ai cloud instance | [`configs/vastai/WORKSPACE.md`](configs/vastai/WORKSPACE.md) |
 | Benchmark a model's throughput/coding ability | [`benchmarks/README.md`](benchmarks/README.md) |
 
@@ -53,8 +56,10 @@ Hardware setups and deployment guides for running local LLMs.
 | Machine | Primary guide | Supporting files | Type |
 |---------|---------------|------------------|------|
 | **DGX Spark** (2-node) | [`deepseek-v4-flash-server.md`](configs/dgx-spark/deepseek-v4-flash-server.md) | [`switch-dspark-model.sh`](configs/dgx-spark/switch-dspark-model.sh) | Operational runbook |
-| **DGX Spark** (GLM-5.3-Flash EXL3) | [`glm-5.3-flash-exl3.md`](configs/dgx-spark/glm-5.3-flash-exl3.md) | [`switch-stack.sh`](configs/dgx-spark/switch-stack.sh), [`receipts/`](configs/dgx-spark/receipts/) | Operational runbook: TP=3 on the 3-node ring (live, NFS weights, `.env.tp3`), TP=2 profile, upstream-update log, DeepSeek ⇄ GLM switcher |
-| **DGX Spark** (`spark-indie`, Qwen3.8-Flash-Next) | [`qwen38-flash-next-single-spark.md`](configs/dgx-spark/qwen38-flash-next-single-spark.md) | — | Operational runbook (single node, TP=1; stopped since 2026-09-15 while `spark-indie` serves as GLM TP=3 rank 1) |
+| **DGX Spark** (GLM-5.3-Flash EXL3, TensorFold) | [`glm-5.3-flash-exl3-tensorfold.md`](configs/dgx-spark/glm-5.3-flash-exl3-tensorfold.md) | [`receipts/glm53-tensorfold-ed026ef-2026-10-01/`](configs/dgx-spark/receipts/glm53-tensorfold-ed026ef-2026-10-01/) (proxy + cutover sources, gate logs) | Operational runbook (live since 2026-10-01): 2 Sparks (gn100 + gx10), head `:8888` proxied so clients see no change, cutover/rollback, gate results |
+| **DGX Spark** (GLM-5.3-Flash EXL3, vLLM) | [`glm-5.3-flash-exl3.md`](configs/dgx-spark/glm-5.3-flash-exl3.md) | [`switch-stack.sh`](configs/dgx-spark/switch-stack.sh), [`receipts/`](configs/dgx-spark/receipts/) | Operational runbook (stopped 2026-10-01, rollback lane): TP=3 on the 3-node ring (NFS weights, `.env.tp3`), TP=2 profile, upstream-update log, DeepSeek ⇄ GLM switcher |
+| **DGX Spark** (`spark-head`, Qwen3.8-Flash-Next, TensorFold) | [`qwen38-flash-next-tensorfold-head.md`](configs/dgx-spark/qwen38-flash-next-tensorfold-head.md) | [`receipts/qwen38-tensorfold-a3aa898-2026-10-02/`](configs/dgx-spark/receipts/qwen38-tensorfold-a3aa898-2026-10-02/) (run script, logs, tool-eval + VulcanBench results), [`receipts/qwen38-tensorfold-4c0dea8-2026-10-05/`](configs/dgx-spark/receipts/qwen38-tensorfold-4c0dea8-2026-10-05/) (v0.6.1 re-gate) | Operational runbook (live since 2026-10-01 on the head, `:8889`; recipe `4c0dea8` / TensorFold v0.6.1 since 2026-10-05, recipe defaults plus a local image with xgrammar, 5 × 262k) |
+| **DGX Spark** (`spark-indie`, Qwen3.8-Flash-Next) | [`qwen38-flash-next-single-spark.md`](configs/dgx-spark/qwen38-flash-next-single-spark.md) | — | Operational runbook (single node, TP=1; stopped since 2026-09-15; `spark-indie` is now GLM TensorFold rank 1, so this lane moves to the head) |
 | **DGX Spark** (GLM-5.2 analysis) | [`glm-5.2.md`](configs/dgx-spark/glm-5.2.md) | — | Feasibility / sizing analysis (not measured) |
 | **DGX Spark** (3-node ring) | [`ring-cluster.md`](configs/dgx-spark/ring-cluster.md) | [`ring-cluster/`](configs/dgx-spark/ring-cluster/) | Ring cabling/addressing, cutover, NCCL 22.9 GB/s, IOMMU + hotplug gotchas, TP=3 control-plane routes (netplan) |
 | **DGX Spark** (clock cap) | [`gb10-clock-cap.md`](configs/dgx-spark/gb10-clock-cap.md) | — | GB10 2200 MHz SM clock cap: measurement + systemd install |
@@ -137,6 +142,7 @@ Curated highlights — the full index lives in [`benchmarks/README.md`](benchmar
 - [DeepSeek-V4-Flash-DSpark Tool Eval (stock)](./benchmarks/tool-eval/report-2x-dgx-spark-deepseek-v4-flash-dspark-stock-tool-eval.md) — 85/100
 - [DeepSeek-V4-Flash-0731 (GA) Tool Eval](./benchmarks/tool-eval/report-2x-dgx-spark-deepseek-v4-flash-0731-tool-eval.md) — 88/100, fleet-best
 - [Qwen3.6-27B-NVFP4 MSI Tool Eval](./benchmarks/tool-eval/report-msi-qwen3.6-27b-nvfp4-tool-eval.md) — 88/100 base score
+- [Qwen3.8-Flash-Next TensorFold (spark-head) Tool Eval + VulcanBench](./benchmarks/tool-eval/report-single-dgx-spark-qwen38-flash-next-tensorfold-a3aa898.md) — 86/100 full, 83/100 Hard Mode (thinking on); v1 47/52 · carbyne 22/22; v3 not completed; tool-eval re-gate on TensorFold v0.6.1 (2026-10-05): 87 / 83
 - [Qwen3.8-Flash-Next (spark-indie) Tool Eval + VulcanBench](./benchmarks/tool-eval/report-single-dgx-spark-qwen38-flash-next-c1-thinking.md) — 85/100 full, 77/100 Hard Mode (thinking on)
 
 **VulcanBench** (`benchmarks/vulcanbench/`)
@@ -176,7 +182,7 @@ ai-stuff/
 │   ├── vastai/            # Vast.ai cloud instance (Linux)
 │   └── unified-model-gateway.md  # Cross-machine proxy SSOT
 ├── learnings/             # Research notes and operational runbooks
-└── scripts/               # Repo maintenance (check-links.py)
+└── scripts/               # Repo maintenance (link and command-file checks)
 ```
 
 ### Conventions
@@ -188,6 +194,7 @@ ai-stuff/
 | **Adding a benchmark report** | Place it in its suite dir (`tool-eval/`, `vulcanbench/`, `lane-assessments/`, `throughput/`) and link from `benchmarks/README.md` |
 | **Naming space-shooter runs** | New run dirs use `<model>-<backend>[-variant]`; existing dirs keep their names (renaming would churn cross-citations) |
 | **Link check** | Run `python3 scripts/check-links.py` after moving/renaming docs — it fails on broken relative markdown links (inline + reference-style; fenced code skipped, anchors not validated) |
+| **Command checks** | Run `python3 scripts/check_public_hygiene.py` and `bash -n` to find unresolved placeholders in command files. The placeholder check does not find credentials. See [the setup notes](CONTRIBUTING.md#before-opening-a-pr). |
 | **Doc status** | Docs **must** carry an explicit label: `active — verified YYYY-MM-DD`, `historical`, `feasibility / unmeasured`, or `superseded`. Unlabeled docs should be treated as unknown. |
 | **Secrets** | Never commit `.env`, API keys, or auth tokens — they are gitignored; use placeholders in docs |
 | **License** | Code: [MIT](LICENSE) · Docs, guides, and benchmark reports: [CC-BY-4.0](LICENSE-CC-BY-4.0) |

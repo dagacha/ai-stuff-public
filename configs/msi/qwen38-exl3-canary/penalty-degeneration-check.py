@@ -48,7 +48,7 @@ def synthetic_dialog():
         f = ImageFont.load_default()
     rows = [("Add DNS record", 20), ("Type: A", 80), ("Name (required): *.mech", 130),
             ("IPv4 address: 203.0.113.42", 180), ("Proxy status: DNS only", 230),
-            ("TTL: 5 min", 280), ("Preview: *.mech.<olas>.xyz  IN  A  203.0.113.42", 340),
+            ("TTL: 5 min", 280), ("Preview: app.example.test  IN  A  203.0.113.42", 340),
             ("[ Cancel ]      [ Save ]", 420)]
     for s, y in rows:
         d.text((30, y), s, fill="black", font=f)

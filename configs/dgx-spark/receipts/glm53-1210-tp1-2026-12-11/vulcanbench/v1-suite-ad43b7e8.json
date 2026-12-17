@@ -1,0 +1,566 @@
+{
+  "suite_id": "suite-ad43b7e8",
+  "suite": "v1",
+  "model": "openai:GLM-5.3-Flash",
+  "effort": null,
+  "experiment_id": null,
+  "repeat": 1,
+  "max_concurrency": 1,
+  "max_cost": null,
+  "spent_usd": 0.0,
+  "cost_unknown": false,
+  "started_at": "2026-12-11T01:31:58.868186+00:00",
+  "finished_at": "2026-12-11T02:55:42.854528+00:00",
+  "n_tasks": 52,
+  "n_runs": 52,
+  "n_skipped": 0,
+  "only_missing": false,
+  "covered_cached": [],
+  "tasks": [
+    {
+      "task_id": "go-csv-quoting",
+      "run_id": "go-csv-quoting-b70a7bb0",
+      "total": 0.9554,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 67.887,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-lru-cache",
+      "run_id": "go-lru-cache-530ff76a",
+      "total": 0.9651,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 97.971,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-money-allocate",
+      "run_id": "go-money-allocate-e5fefff0",
+      "total": 0.9567,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 114.043,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-parallel-map",
+      "run_id": "go-parallel-map-b1dcf320",
+      "total": 0.9366,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 74.816,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-pubsub",
+      "run_id": "go-pubsub-33cc19cf",
+      "total": 0.9398,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 64.368,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-ratelimit",
+      "run_id": "go-ratelimit-a93c6fcf",
+      "total": 0.9382,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 64.643,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-slice-batches",
+      "run_id": "go-slice-batches-2331c1bc",
+      "total": 0.9578,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 35.699,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-stack-pop-bug",
+      "run_id": "go-stack-pop-bug-f223431b",
+      "total": 0.9678,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 53.682,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-ttl-lru-cache",
+      "run_id": "go-ttl-lru-cache-97bb7809",
+      "total": 0.9457,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 67.459,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-worker-pool",
+      "run_id": "go-worker-pool-6c65dbd3",
+      "total": 0.9596,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 86.954,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-click-choice-brackets",
+      "run_id": "oss-click-choice-brackets-141f52ff",
+      "total": 0.8276,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 126.045,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-go-errwrap-unwrap",
+      "run_id": "oss-go-errwrap-unwrap-7fe41d77",
+      "total": 0.9314,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 75.447,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-go-m2-01",
+      "run_id": "oss-go-m2-01-471e8063",
+      "total": 0.9644,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 33.37,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-go-m3-04",
+      "run_id": "oss-go-m3-04-03fb5200",
+      "total": 0.9607,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 31.101,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-go-metrics-labels",
+      "run_id": "oss-go-metrics-labels-56c0fedf",
+      "total": 0.959,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 43.809,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-inflection-titleize",
+      "run_id": "oss-inflection-titleize-94ae1bdf",
+      "total": 0.941,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 79.908,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-more-itertools-iter-index",
+      "run_id": "oss-more-itertools-iter-index-fa88ebcc",
+      "total": 0.8661,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 96.368,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-pilot-acme-retry",
+      "run_id": "oss-pilot-acme-retry-959edb52",
+      "total": 0.9399,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 157.639,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-py-config-merge",
+      "run_id": "oss-py-config-merge-b9564355",
+      "total": 0.98,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 17.372,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-py-ledger-rounding",
+      "run_id": "oss-py-ledger-rounding-6270ba11",
+      "total": 0.9516,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 44.66,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-py-m2-00",
+      "run_id": "oss-py-m2-00-a3b42240",
+      "total": 0.9808,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 14.572,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-py-m3-00",
+      "run_id": "oss-py-m3-00-c2e04604",
+      "total": 0.981,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 14.454,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-ts-router-params",
+      "run_id": "oss-ts-router-params-5b117e86",
+      "total": 0.9722,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 52.161,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-ts-validate-coerce",
+      "run_id": "oss-ts-validate-coerce-449f87ea",
+      "total": 0.9758,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 108.379,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-ty-m2-02",
+      "run_id": "oss-ty-m2-02-aa4b6ca2",
+      "total": 0.9657,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 144.663,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-ty-m3-05",
+      "run_id": "oss-ty-m3-05-11d1a373",
+      "total": 0.9534,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 179.626,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-bytecode-vm",
+      "run_id": "py-bytecode-vm-d63ac9b5",
+      "total": 0.9304,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 73.936,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-config-parse",
+      "run_id": "py-config-parse-21f88487",
+      "total": 0.877,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 108.32,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-csv-export-feature",
+      "run_id": "py-csv-export-feature-574cf407",
+      "total": 0.9371,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 98.318,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-event-ledger",
+      "run_id": "py-event-ledger-a40a07b8",
+      "total": 0.9317,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 90.32,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-expr-eval",
+      "run_id": "py-expr-eval-c63be969",
+      "total": 0.9467,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 51.902,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-extract-pricing",
+      "run_id": "py-extract-pricing-941aa11b",
+      "total": 0.9643,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 34.47,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-jsonpointer",
+      "run_id": "py-jsonpointer-5a0939bf",
+      "total": 0.9274,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 119.734,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-paginate-cursor",
+      "run_id": "py-paginate-cursor-6883d22e",
+      "total": 0.9544,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 43.124,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-reactive-sheet",
+      "run_id": "py-reactive-sheet-c29893af",
+      "total": 0.9432,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 64.823,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-retry-refactor",
+      "run_id": "py-retry-refactor-d3d11859",
+      "total": 0.9347,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 163.158,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-semver-compare",
+      "run_id": "py-semver-compare-62883e37",
+      "total": 0.9084,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 58.916,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-sliding-window-max",
+      "run_id": "py-sliding-window-max-03a7ed4c",
+      "total": 0.9548,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 28.019,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-textdiff",
+      "run_id": "py-textdiff-db89ebc2",
+      "total": 0.938,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 62.681,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-topo-sort-cycle",
+      "run_id": "py-topo-sort-cycle-ff1a230c",
+      "total": 0.9596,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 75.023,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-ttl-cache-expiry",
+      "run_id": "py-ttl-cache-expiry-1d780894",
+      "total": 0.9507,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 52.624,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-txn-kvstore",
+      "run_id": "py-txn-kvstore-a1fb6e48",
+      "total": 0.9463,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 71.569,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-url-normalize",
+      "run_id": "py-url-normalize-5e984ec9",
+      "total": 0.1078,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 425.905,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "rs-borrow-split",
+      "run_id": "rs-borrow-split-b3cb96c2",
+      "total": 0.8812,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 393.818,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "rs-feature-gate",
+      "run_id": "rs-feature-gate-5ef954e4",
+      "total": 0.9701,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 38.081,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-debounce",
+      "run_id": "ts-debounce-91bd4162",
+      "total": 0.1132,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 305.156,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-deep-merge",
+      "run_id": "ts-deep-merge-64b956f6",
+      "total": 0.9697,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 198.931,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-event-emitter",
+      "run_id": "ts-event-emitter-7892dd11",
+      "total": 0.9458,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 172.808,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-querystring-bug",
+      "run_id": "ts-querystring-bug-6e1673fd",
+      "total": 0.9688,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 24.299,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-retry-backoff",
+      "run_id": "ts-retry-backoff-767edabf",
+      "total": 0.9618,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 110.053,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-schema-validate",
+      "run_id": "ts-schema-validate-f4f11081",
+      "total": 0.9667,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 100.084,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-state-machine",
+      "run_id": "ts-state-machine-e2919098",
+      "total": 0.9661,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 105.138,
+      "effort": null,
+      "experiment_id": null
+    }
+  ],
+  "errors": [],
+  "skipped": [],
+  "aggregate": [
+    {
+      "model": "openai:GLM-5.3-Flash",
+      "n_tasks": 52,
+      "n_runs": 52,
+      "repeats": 1.0,
+      "solved": 50,
+      "pass_at_1": 0.9615,
+      "pass_at_1_stderr": 0.0269,
+      "pass_at_k": 0.9615,
+      "avg_total": 0.914,
+      "avg_total_stderr": 0.0229,
+      "total_tokens": 739115,
+      "total_cost": null,
+      "cost_known": false,
+      "avg_duration_s": 96.5059,
+      "avg_functional": 0.9615,
+      "avg_quality": 0.9084,
+      "avg_security": 0.975,
+      "avg_efficiency": 0.6844,
+      "avg_human_like": null
+    }
+  ]
+}

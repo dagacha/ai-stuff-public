@@ -1,0 +1,47 @@
+"""Check the converted checkpoint against its bf16 source: re-quantise each named tensor on CPU with mlxq and compare
+bit for bit with the installed checkpoint (packed words, scales, biases); also report the dequantisation error vs bf16.
+usage: verify_ckpt.py BF16_DIR CKPT_DIR HF_NAME..."""
+import json, struct, sys, numpy as np, torch
+from safetensors import safe_open
+from mlxq import quantize
+bf16_dir, ckpt_dir, names = sys.argv[1], sys.argv[2], sys.argv[3:]
+bidx = json.load(open(f"{bf16_dir}/model.safetensors.index.json"))["weight_map"]
+cidx = json.load(open(f"{ckpt_dir}/model.safetensors.index.json"))["weight_map"]
+def bload(n):
+    with safe_open(f"{bf16_dir}/{bidx[n]}", "pt") as f: return f.get_tensor(n)
+def cload(n):   # raw read: safetensors.torch has no U32 and numpy has no bf16; return int32 words or int16 bf16 bits
+    with open(f"{ckpt_dir}/{cidx[n]}", "rb") as fh:
+        hn = struct.unpack("<Q", fh.read(8))[0]; h = json.loads(fh.read(hn))[n]
+        a, b = h["data_offsets"]; fh.seek(8 + hn + a); raw = fh.read(b - a)
+    dt = {"U32": np.int32, "BF16": np.int16}[h["dtype"]]
+    return torch.from_numpy(np.frombuffer(raw, dtype=dt).copy()).reshape(h["shape"])
+def mlxname(k):
+    if k.startswith("model.language_model."): k = "language_model.model." + k[len("model.language_model."):]
+    elif k.startswith("lm_head.") or k.startswith("mtp."): k = "language_model." + k
+    return k.replace(".mlp.experts.", ".mlp.switch_mlp.")
+def qchunked(x):
+    if x.dim() == 3 and x.shape[0] > 64:
+        parts = [quantize(x[i:i + 64].contiguous()) for i in range(0, x.shape[0], 64)]
+        return tuple(torch.cat([p[j] for p in parts]) for j in range(3))
+    return quantize(x.contiguous())
+def unpack(u):
+    u = u.to(torch.int64) & 0xFFFFFFFF
+    return torch.stack([(u >> (4 * i)) & 0xF for i in range(8)], dim=-1).reshape(*u.shape[:-1], u.shape[-1] * 8)
+for hf in names:
+    w = bload(hf); m = mlxname(hf)
+    if hf.endswith("experts.gate_up_proj"):
+        half = w.shape[1] // 2
+        targets = [(m.replace("gate_up_proj", "gate_proj"), w[:, :half]), (m.replace("gate_up_proj", "up_proj"), w[:, half:])]
+    elif hf.endswith("experts.down_proj"): targets = [(m, w)]
+    else: targets = [(m[:-7], w)]
+    for mname, t in targets:
+        qw, qs, qb = qchunked(t)
+        cw, cs, cb = cload(mname + ".weight"), cload(mname + ".scales"), cload(mname + ".biases")
+        eq_w = (qw == cw).float().mean().item(); eq_s = (qs.view(torch.int16) == cs).float().mean().item(); eq_b = (qb.view(torch.int16) == cb).float().mean().item()
+        # dequantise the checkpoint tensor and compare with the bf16 source
+        s = cs.view(torch.bfloat16).float(); b = cb.view(torch.bfloat16).float()
+        dq = unpack(cw).float().reshape(*t.shape[:-1], -1, 32) * s[..., None] + b[..., None]
+        err = (dq.reshape(t.shape) - t.float()).abs()
+        rel = (err.pow(2).mean().sqrt() / t.float().pow(2).mean().sqrt()).item()
+        print(f"{mname}: shape={tuple(t.shape)} ckpt_shard={cidx[mname + '.weight']} weight_eq={eq_w:.6f} scales_eq={eq_s:.6f} biases_eq={eq_b:.6f} | dequant vs bf16: max_abs={err.max().item():.4g} mean_abs={err.mean().item():.4g} rel_rms={rel:.4f}", flush=True)
+        del qw, qs, qb, cw, cs, cb, dq, err
