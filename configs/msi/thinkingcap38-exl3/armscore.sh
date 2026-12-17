@@ -1,6 +1,6 @@
 #!/bin/bash
-python3 - "$@" <<'PY'
-import json,sys
+R="${R:-$HOME/runs}" python3 - "$@" <<'PY'
+import json,sys,os
 def walk(d,path=""):
     out=[]
     if isinstance(d,dict):
@@ -11,7 +11,7 @@ def walk(d,path=""):
         for i,v in enumerate(d[:3]): out+=walk(v,path+f"[{i}].")
     return out
 for f in sys.argv[1:]:
-    try: d=json.load(open(f"/home/<user>/runs/{f}.json"))
+    try: d=json.load(open(os.path.join(os.environ["R"], f"{f}.json")))
     except Exception as e: print(f,"(missing)"); continue
     print(f"{f}: final={d.get('final_score')} deploy={d.get('deployability')} resp={d.get('responsiveness')} rating={d.get('rating')} safety={d.get('safety_warnings')}")
     toks=walk(d)

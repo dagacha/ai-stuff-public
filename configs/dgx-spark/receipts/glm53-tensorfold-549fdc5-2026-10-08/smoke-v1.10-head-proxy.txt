@@ -1,0 +1,19 @@
+# Smoke through the head proxy http://127.0.0.1:8888 (spark-head), 2026-10-08 ~12:04 BST, right after the v1.10 restart.
+# Transcript of the session's curl/python checks (model GLM-5.3-Flash-EXL3, no API key). Reproduced verbatim from the shell output.
+
+health 200
+models ['GLM-5.3-Flash-EXL3']
+--- think   (POST /v1/chat/completions, "What is 17*23? One number.", max_tokens 600, thinking on)
+keys ['role', 'content', 'reasoning'] | content '**391**' | reasoning 75 chars
+--- no-think   ("Reply with exactly: pong", max_tokens 20, chat_template_kwargs.enable_thinking=false)
+'pong' 2 tok
+--- tool call   ("What is the weather in Madrid? Use the tool.", one tool get_weather(city), thinking off)
+[('get_weather', '{"city":"Madrid"}')]
+--- image   (64x64 red PNG as data: URL, "What colour is this image? One word.", thinking off)
+'Red.' 33 prompt tok
+--- anthropic messages (new in v1.10)   (POST /v1/messages, anthropic-version 2023-06-01, "Reply with exactly: pong", max_tokens 20)
+{"id": "msg_c024bdce01e9422c915df0220150c1b8", "type": "message", "role": "assistant", "model": "GLM-5.3-Flash-EXL3", "content": [{"type": "text", "text": "pong"}], "stop_reason": "end_turn", "stop_sequence": null, "usage": {"input_tokens": 11, "output_tokens": 2, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens_details": {"thinking_tokens": 0}}}
+
+# Pre-upgrade decode check on v1.8 (same proxy, 2026-10-08 ~11:40 BST, thinking off, 384 tokens, "Write a 400-word essay about the history of lighthouses."):
+greedy  (temperature 0)            384 tok 7.6489 s 50.2 tok/s
+sampled (temperature 1.0, top_p .95) 384 tok 7.6441 s 50.2 tok/s

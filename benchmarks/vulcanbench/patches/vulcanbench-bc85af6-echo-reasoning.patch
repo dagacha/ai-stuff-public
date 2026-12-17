@@ -1,0 +1,19 @@
+diff --git a/harness/agent/loop.py b/harness/agent/loop.py
+index 8d5798d..b69af84 100644
+--- a/harness/agent/loop.py
++++ b/harness/agent/loop.py
+@@ -819,6 +819,14 @@ def _make_executor(
+ 
+ def _assistant_message(resp: Any) -> dict[str, Any]:
+     msg: dict[str, Any] = {"role": "assistant", "content": resp.content or ""}
++    if os.environ.get("VULCANBENCH_ECHO_REASONING") == "1":
++        # Models such as DeepSeek V4.1 need their reasoning kept across tool calls.
++        choices = (getattr(resp, "raw", None) or {}).get("choices") or [{}]
++        message = choices[0].get("message") or {}
++        # vLLM, and the proxy in front of the DeepSeek lane, name this field "reasoning".
++        reasoning = message.get("reasoning_content") or message.get("reasoning")
++        if reasoning:
++            msg["reasoning_content"] = reasoning
+     if resp.tool_calls:
+         msg["tool_calls"] = [
+             {

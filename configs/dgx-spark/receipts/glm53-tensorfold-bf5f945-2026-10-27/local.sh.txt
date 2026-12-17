@@ -1,0 +1,6 @@
+WORKER=dgx@10.10.4.2
+# 2026-10-04: stock v1.5 recipe incl. its default checkpoint (Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold, pinned by
+# scripts/config.sh). Two local deviations from upstream defaults, kept on the user's say:
+# gn100 also hosts the bench harness: keep the pool cap the gate ran with (upstream default 12.5)
+KV_POOL_GIB=11
+MAX_TOKENS=65536   # reply budget for requests without max_tokens (upstream 32768; the gate ran with 65536)

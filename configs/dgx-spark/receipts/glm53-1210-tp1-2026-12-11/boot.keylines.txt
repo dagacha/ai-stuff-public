@@ -1,0 +1,39 @@
+# boot 1 (00:15, reserve 4.5, context 786432; stopped by memguard 00:27)
+2026-12-11T00:16:51.866507802Z info: glm: 113 linears packed (8/8 bits), 0.11 GiB freed
+2026-12-11T00:16:51.940221754Z info: glm: prompt passes of 4096 rows, 2048 while another stream decodes
+2026-12-11T00:16:51.948967936Z info: glm: quant path: mul1 (dense: native-exl3)
+2026-12-11T00:16:57.512237282Z info: dflash2: drafter from /dflash2 (Apache-2.0), linears at 4 bits, 0.60 GiB on the device
+2026-12-11T00:16:58.506269801Z warning: TF_KV_SHARE=2 keeps 2 states in the prompt cache's slots, under 4 a GLM stream at --parallel 4: live streams evict each other's before a resume; the room holds 4 at any --prompt-cache-gib
+2026-12-11T00:17:03.513118158Z info: kv pool idle: promised 0, free 1837 + store 0 == total 1837
+2026-12-11T00:17:03.516886524Z info: KV page groups: one page 3.40 MiB, 512 rows of the full group; full: layers not named, 6.80 KiB a token, 512 rows a page, 0 B padding (0.0 %); snapshot, outside the pool: 438.00 MiB on 129 pages, 408.00 KiB padding (0.1 %)
+2026-12-11T00:17:03.527926085Z [tensorfold] CUDA sm_121 device 0 (NVIDIA GB10, memory shared with the host): model 100.36 GiB; 4 streams at once, the engine's own and 3 more taking 1837 pages of 512 rows (6.10 GiB) as they need them (enough for 1 at a 786432-token window), 638 MiB fixed each, of 8.8 GiB left after a 4.5 GiB reserve; prompts in passes of up to 2048 rows, 2 kept states' slots (0.9 GiB) and the prompt cache over the pool's pages; own glue kernels
+2026-12-11T00:17:03.527950261Z [tensorfold] serving GLM-5.3-Flash at http://0.0.0.0:8890/v1 (sampling: temperature 1.0, top_p 0.95; drafts: DFlash2 (/dflash2) + copies; context: 786432; loaded in 101.0s)
+2026-12-11T00:17:08.193699617Z info: kv pool idle: promised 0, free 1837 + store 0 == total 1837
+2026-12-11T00:17:36.899646807Z info: kv pool idle: promised 0, free 1837 + store 0 == total 1837
+2026-12-11T00:17:52.646789474Z info: kv pool idle: promised 0, free 1837 + store 0 == total 1837
+2026-12-11T00:18:08.712044043Z info: kv pool idle: promised 0, free 1837 + store 0 == total 1837
+2026-12-11T00:18:23.094015390Z info: kv pool idle: promised 0, free 1837 + store 0 == total 1837
+
+# memguard, boot 1
+2026-12-11T00:27:07Z [memguard] spark-head: 2.1 GiB available, under the 2.5 GiB floor for 4 s; stopping the server
+[W_OPEN] 2 request(s) open; they get TF_DRAIN_S to finish, then are cut off.
+Stopping rank 0 here (up to 45 s; requests in progress get TF_DRAIN_S to finish).
+
+# boot 2 (00:29, reserve 8, context 786432): refused
+tensorfold: --parallel 4 needs 1.88 GiB for its other streams' fixed parts, state runs and a page each, and the CUDA memory budget leaves 5.17 GiB: serve fewer, or free device memory
+
+# boot 3 (00:30, reserve 8, context 262144; stopped 06:55 after the runs)
+2026-12-11T00:30:50.488668236Z info: glm: 113 linears packed (8/8 bits), 0.11 GiB freed
+2026-12-11T00:30:50.559907461Z info: glm: prompt passes of 4096 rows, 2048 while another stream decodes
+2026-12-11T00:30:50.567592323Z info: glm: quant path: mul1 (dense: native-exl3)
+2026-12-11T00:30:52.699876662Z info: dflash2: drafter from /dflash2 (Apache-2.0), linears at 4 bits, 0.60 GiB on the device
+2026-12-11T00:30:52.919991396Z warning: TF_KV_SHARE=2 keeps 2 states in the prompt cache's slots, under 4 a GLM stream at --parallel 4: live streams evict each other's before a resume; the room holds 3 at any --prompt-cache-gib
+2026-12-11T00:30:52.991772321Z info: KV page groups: one page 3.40 MiB, 512 rows of the full group; full: layers not named, 6.80 KiB a token, 512 rows a page, 0 B padding (0.0 %); snapshot, outside the pool: 438.00 MiB on 129 pages, 408.00 KiB padding (0.1 %)
+2026-12-11T00:30:52.993840642Z [tensorfold] CUDA sm_121 device 0 (NVIDIA GB10, memory shared with the host): model 100.27 GiB; 4 streams at once, the engine's own and 3 more taking 762 pages of 512 rows (2.53 GiB) as they need them (enough for 1 at a 262144-token window), 638 MiB fixed each, of 5.3 GiB left after a 8.0 GiB reserve; prompts in passes of up to 2048 rows, 2 kept states' slots (0.9 GiB) and the prompt cache over the pool's pages; own glue kernels
+2026-12-11T00:30:52.993857954Z [tensorfold] serving GLM-5.3-Flash at http://0.0.0.0:8890/v1 (sampling: temperature 1.0, top_p 0.95; drafts: DFlash2 (/dflash2) + copies; context: 262144; loaded in 80.1s)
+2026-12-11T00:30:53.448262031Z info: kv pool idle: promised 0, free 762 + store 0 == total 762
+2026-12-11T00:31:30.335146706Z info: kv pool idle: promised 0, free 722 + store 40 == total 762
+2026-12-11T00:31:38.899265839Z info: kv pool idle: promised 0, free 710 + store 52 == total 762
+2026-12-11T00:32:53.855646686Z info: kv pool idle: promised 0, free 702 + store 60 == total 762
+2026-12-11T00:33:18.286131147Z info: kv pool idle: promised 0, free 698 + store 64 == total 762
+2026-12-11T00:33:35.519734759Z info: kv pool idle: promised 0, free 710 + store 52 == total 762

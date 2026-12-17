@@ -1,0 +1,125 @@
+"""Convert a Qwen3.8-Flash-Next bf16 HF checkpoint to the MLX affine 4-bit g32 layout of Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP.
+
+usage: convert_mlx4.py SRC_DIR VONTRA_DIR OUT_DIR [--device cpu|cuda, default cpu] [--shard-gib 5]
+The set of quantised tensors, the dtype and the shape of every output tensor come from the Vontra checkpoint's
+headers, so the output is checked tensor by tensor against that layout (3,747 tensors)."""
+import argparse, json, os, struct, sys, time
+import torch
+from safetensors import safe_open
+from safetensors.torch import save_file
+from mlxq import quantize
+
+ap = argparse.ArgumentParser()
+ap.add_argument("src"); ap.add_argument("vontra"); ap.add_argument("out")
+ap.add_argument("--device", default="cpu", help="cpu is bit-exact with MLX; cuda differs in ~0.4 %% of groups (quantizer-bit-exact-test.txt), pass it only on purpose")
+ap.add_argument("--shard-gib", type=float, default=5.0)
+ap.add_argument("--expert-chunk", type=int, default=64)
+a = ap.parse_args()
+
+def headers(d):
+    idx = json.load(open(f"{d}/model.safetensors.index.json"))["weight_map"]
+    out = {}
+    for f in sorted(set(idx.values())):
+        with open(f"{d}/{f}", "rb") as fh:
+            n = struct.unpack("<Q", fh.read(8))[0]; h = json.loads(fh.read(n)); h.pop("__metadata__", None)
+        out.update(h)
+    return idx, out
+
+src_idx, _ = headers(a.src)
+_, vh = headers(a.vontra)                      # name -> {dtype, shape}
+quantised = {k[:-7] for k in vh if k.endswith(".scales")}
+DT = {"BF16": torch.bfloat16, "F32": torch.float32, "F16": torch.float16, "U32": torch.int32, "I32": torch.int32, "I64": torch.int64, "U8": torch.uint8, "BOOL": torch.bool}
+
+def mlxname(k):
+    if k.startswith("model.language_model."): k = "language_model.model." + k[len("model.language_model."):]
+    elif k.startswith("lm_head."): k = "language_model." + k
+    elif k.startswith("mtp."): k = "language_model." + k
+    elif k.startswith("model.visual."): k = "vision_tower." + k[len("model.visual."):]
+    return k.replace(".mlp.experts.", ".mlp.switch_mlp.")
+
+def q(t):
+    """quantise along the last axis, chunked over the first axis for big 3-D expert tensors"""
+    if t.dim() == 3 and t.shape[0] > a.expert_chunk:
+        parts = [quantize(t[i:i + a.expert_chunk].to(a.device)) for i in range(0, t.shape[0], a.expert_chunk)]
+        return tuple(torch.cat([p[j] for p in parts]).cpu() for j in range(3))
+    w, s, b = quantize(t.to(a.device))
+    return w.cpu(), s.cpu(), b.cpu()
+
+os.makedirs(a.out, exist_ok=True)
+pending, pending_bytes, shard_no, weight_map, total = {}, 0, 0, {}, 0
+produced = set(); moved = []
+def retype_u32(path, names):
+    """safetensors.torch writes the packed int32 words as I32; the TensorFold reader wants U32 (same bytes).
+    Rewrite the header in place: "I32" and "U32" have the same length, so offsets do not move."""
+    with open(path, "r+b") as fh:
+        n = struct.unpack("<Q", fh.read(8))[0]; raw = fh.read(n); h = json.loads(raw)
+        for k in names:
+            assert h[k]["dtype"] == "I32", (k, h[k]["dtype"]); h[k]["dtype"] = "U32"
+        new = json.dumps(h, separators=(",", ":")).encode()
+        new += b" " * (len(raw) - len(new))        # keep the header byte length
+        assert len(new) == len(raw), (path, len(new), len(raw))
+        fh.seek(8); fh.write(new)
+
+def flush():
+    global pending, pending_bytes, shard_no
+    if not pending: return
+    shard_no += 1
+    name = f"model-{shard_no:05d}.safetensors"
+    save_file(pending, f"{a.out}/{name}", metadata={"format": "pt"})
+    retype_u32(f"{a.out}/{name}", [k for k in pending if vh[k]["dtype"] == "U32"])
+    for k in pending: weight_map[k] = name
+    print(f"  wrote {name} {pending_bytes / 2**30:.2f} GiB {len(pending)} tensors", flush=True)
+    pending, pending_bytes = {}, 0
+
+def emit_group(items):
+    """emit several tensors into the same shard (flush first if they would cross the size limit)"""
+    global pending_bytes
+    size = sum(x.numel() * x.element_size() for _, x in items)
+    if pending and pending_bytes + size > a.shard_gib * 2**30: flush()
+    for n, x in items: emit(n, x, defer_flush=True)
+    if pending_bytes >= a.shard_gib * 2**30: flush()
+
+def emit(name, t, defer_flush=False):
+    global pending_bytes, total
+    if name not in vh: sys.exit(f"unexpected tensor {name}")
+    want = vh[name]
+    if list(t.shape) != want["shape"] and t.dim() >= 3 and list(t.movedim(1, -1).shape) == want["shape"]:
+        t = t.movedim(1, -1).contiguous()          # MLX convolutions keep channels last: (out, k..., in)
+        moved.append(name)
+    if list(t.shape) != want["shape"]: sys.exit(f"shape mismatch {name}: got {list(t.shape)} want {want['shape']}")
+    wdt = DT[want["dtype"]]
+    if want["dtype"] == "U32":
+        if t.dtype != torch.int32: sys.exit(f"{name}: expected packed int32, got {t.dtype}")
+    elif t.dtype != wdt:
+        t = t.to(wdt)
+    t = t.contiguous()
+    pending[name] = t; pending_bytes += t.numel() * t.element_size(); total += t.numel() * t.element_size()
+    produced.add(name)
+    if not defer_flush and pending_bytes >= a.shard_gib * 2**30: flush()
+
+t0 = time.time()
+files = sorted(set(src_idx.values()))
+for fi, f in enumerate(files):
+    with safe_open(f"{a.src}/{f}", "pt") as fh:
+        for k in fh.keys():
+            t = fh.get_tensor(k)
+            m = mlxname(k)
+            if k.endswith(".mlp.experts.gate_up_proj"):
+                half = t.shape[1] // 2
+                targets = [(m.replace("gate_up_proj", "gate_proj"), t[:, :half]), (m.replace("gate_up_proj", "up_proj"), t[:, half:])]
+            elif k.endswith(".mlp.experts.down_proj"):
+                targets = [(m, t)]
+            else:
+                targets = [(m[:-7] if m.endswith(".weight") and m[:-7] in quantised else m, t)]
+            for base, tt in targets:
+                if base in quantised:
+                    w, s, b = q(tt.contiguous())
+                    emit_group([(base + ".weight", w), (base + ".scales", s), (base + ".biases", b)])
+                else:
+                    emit(base, tt)
+    print(f"[{fi + 1}/{len(files)}] {f} done, {time.time() - t0:.0f}s, {total / 2**30:.1f} GiB out", flush=True)
+flush()
+missing = set(vh) - produced
+if missing: sys.exit(f"missing {len(missing)} tensors, e.g. {sorted(missing)[:5]}")
+json.dump({"metadata": {"total_size": total}, "weight_map": dict(sorted(weight_map.items()))}, open(f"{a.out}/model.safetensors.index.json", "w"), indent=2)
+print("channels-last moved:", len(moved), moved[:3]); print(f"OK {len(produced)} tensors, {total / 2**30:.1f} GiB, {shard_no} shards, {time.time() - t0:.0f}s")

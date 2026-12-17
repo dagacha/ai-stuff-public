@@ -30,6 +30,14 @@ what works.
    `<tailnet>`, `<vastai-node>`, `<olas>`, `100.<tailscale-ip-N>` are
    intentional sanitization of private identifiers — please don't "fix"
    them into concrete-looking values.
+   Never put an unresolved placeholder in an executable command file.
+   Check for them with `python3 scripts/check_public_hygiene.py`.
+   Bash accepts some commands with placeholders and performs a different
+   operation. Check its syntax separately: `bash -n <script>`.
+4. **State the setup steps in guides.** Keep the placeholders in prose and
+   examples. Tell the reader to supply each local value before running a
+   script. Do not put a literal repairable placeholder in a ready-to-run
+   command.
 
 ## Things to know
 

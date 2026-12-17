@@ -1,0 +1,11 @@
+Smoothness benchmark -> http://10.10.0.2:8899 (model=DeepSeek-V4.1-Flash-1214, salt=sm40270)
+Suite            Streams Agg tok/s  P50 ms  P95 ms  P99 ms   Max ms  >100  >200  >500  Err
+------------------------------------------------------------------------------------------------
+steady_c2              2      95.4    17.7    45.7    51.2     52.7     0     0     0    0
+steady_c4              4     124.5    23.9    60.9    65.6    466.5     2     2     0    0
+interrupted_c2         2      33.4    21.9   313.2   350.6    481.1   110   108     0    0
+  disruptors: 17805tok/17539ms, 3141tok/2650ms, 3136tok/9364ms, 3132tok/14544ms
+interrupted_c3         3      47.1    24.0   307.2   320.0    351.2   179   169     0    0
+  disruptors: 17790tok/11247ms, 3129tok/13738ms, 3140tok/16249ms, 3138tok/18621ms
+tool_stream            1      63.3    26.3    37.9    42.6     86.2     0     0     0    0
+  tool_stream details: tool_deltas=345 finish=length tool_p50=26.3ms tool_p99=42.6ms tool_max=86.2ms

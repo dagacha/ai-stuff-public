@@ -1,0 +1,6 @@
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.159.03.
+[tensorfold] all-gathers up to 512 KiB over RoCE (rocep1s0f0, roceP2p1s0f0; b12x's RoCEnante transport), larger ones over NCCL
+[tensorfold] CUDA rank 0 startup estimate 88.09 GiB within 99.40 GiB; native 1048576, allocated prompt/reply window 1048576, cache slots 1048592
+[tensorfold] prompt chunks and kept prompt states on a 64-token grid (TF_GLM_PROMPT_GRID)
+[tensorfold] shared-prefix prompt states: kept where a prompt stops sharing another and at the end of its system block, when they add 256+ tokens (TF_GLM_SHARED_PREFIX)
+[tensorfold] --parallel 4: up to 4 requests decode together, their caches in one pool of 2344960 tokens (each up to 1048576), their verify windows 32 rows together (TF_GLM_MULTI_WINDOW); DFlash2 drafts, prompt chunks of 1024 rows while others decode (TF_GLM_FILL_ROWS, TF_GLM_FILL_SHARE 0.5); waiting prompts share prompt chunks (TF_GLM_MULTI_PREFILL); sampler streams, depth policy, async messages off, lone stream on the one-stream graphs off; prompt layer slices target 200 ms

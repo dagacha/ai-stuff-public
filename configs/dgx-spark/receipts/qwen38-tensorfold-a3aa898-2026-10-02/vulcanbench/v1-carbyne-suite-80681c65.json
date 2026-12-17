@@ -1,0 +1,266 @@
+{
+  "suite_id": "suite-80681c65",
+  "suite": "v1-carbyne",
+  "model": "openai:Qwen3.8-Flash-Next",
+  "effort": null,
+  "experiment_id": null,
+  "repeat": 1,
+  "max_concurrency": 1,
+  "max_cost": null,
+  "spent_usd": 0.0,
+  "cost_unknown": false,
+  "started_at": "2026-10-02T13:26:04.979765+00:00",
+  "finished_at": "2026-10-02T13:58:35.784736+00:00",
+  "n_tasks": 22,
+  "n_runs": 22,
+  "n_skipped": 0,
+  "only_missing": false,
+  "covered_cached": [],
+  "tasks": [
+    {
+      "task_id": "carbyne-add-months",
+      "run_id": "carbyne-add-months-2343812f",
+      "total": 0.9534,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 172.966,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-atomic-transfer",
+      "run_id": "carbyne-atomic-transfer-a1c37f20",
+      "total": 0.9517,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 92.886,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-batch-fetch",
+      "run_id": "carbyne-batch-fetch-97d340cf",
+      "total": 0.9237,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 70.159,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-bisect-leftmost",
+      "run_id": "carbyne-bisect-leftmost-eafd276b",
+      "total": 0.95,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 53.884,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-csv-quote",
+      "run_id": "carbyne-csv-quote-5bdbde95",
+      "total": 0.9433,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 87.056,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-dedup-order",
+      "run_id": "carbyne-dedup-order-4021133c",
+      "total": 0.9484,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 46.605,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-defensive-copy",
+      "run_id": "carbyne-defensive-copy-68e84ff5",
+      "total": 0.9578,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 121.173,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-floordiv-bucket",
+      "run_id": "carbyne-floordiv-bucket-c3fe840d",
+      "total": 0.9212,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 109.682,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-format-duration",
+      "run_id": "carbyne-format-duration-ea275ed9",
+      "total": 0.9441,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 63.523,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-getorcreate-race",
+      "run_id": "carbyne-getorcreate-race-dd4789d7",
+      "total": 0.9302,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 87.887,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-idempotent-charge",
+      "run_id": "carbyne-idempotent-charge-008ad2e0",
+      "total": 0.9123,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 88.9,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-lru-touch",
+      "run_id": "carbyne-lru-touch-1dfd85b0",
+      "total": 0.9599,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 39.962,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-median-even",
+      "run_id": "carbyne-median-even-e59b4184",
+      "total": 0.9325,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 68.406,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-merge-intervals",
+      "run_id": "carbyne-merge-intervals-74ff47f8",
+      "total": 0.9568,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 97.506,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-publish-lock",
+      "run_id": "carbyne-publish-lock-1bd54a35",
+      "total": 0.9065,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 74.753,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-rotate-list",
+      "run_id": "carbyne-rotate-list-79a64780",
+      "total": 0.9372,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 72.958,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-split-remainder",
+      "run_id": "carbyne-split-remainder-ae126245",
+      "total": 0.9685,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 112.508,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-total-order-sort",
+      "run_id": "carbyne-total-order-sort-ee040c09",
+      "total": 0.9499,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 96.253,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-transaction-rollback",
+      "run_id": "carbyne-transaction-rollback-af1f8023",
+      "total": 0.9478,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 72.983,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-truncate-ellipsis",
+      "run_id": "carbyne-truncate-ellipsis-6f9c75b4",
+      "total": 0.9466,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 103.279,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-tz-aware",
+      "run_id": "carbyne-tz-aware-03de758a",
+      "total": 0.9451,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 117.424,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-unique-by-first",
+      "run_id": "carbyne-unique-by-first-5211f571",
+      "total": 0.9232,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 97.362,
+      "effort": null,
+      "experiment_id": null
+    }
+  ],
+  "errors": [],
+  "skipped": [],
+  "aggregate": [
+    {
+      "model": "openai:Qwen3.8-Flash-Next",
+      "n_tasks": 22,
+      "n_runs": 22,
+      "repeats": 1.0,
+      "solved": 22,
+      "pass_at_1": 1.0,
+      "pass_at_1_stderr": 0.0,
+      "pass_at_k": 1.0,
+      "avg_total": 0.9414,
+      "avg_total_stderr": 0.0034,
+      "total_tokens": 467793,
+      "total_cost": null,
+      "cost_known": false,
+      "avg_duration_s": 88.5507,
+      "avg_functional": 1.0,
+      "avg_quality": 0.9577,
+      "avg_security": 0.9912,
+      "avg_efficiency": 0.5796,
+      "avg_human_like": null
+    }
+  ]
+}

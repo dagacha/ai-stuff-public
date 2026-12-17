@@ -98,9 +98,9 @@ All "heavy" configuration (actual API keys, secret tokens, and provider-specific
 1.  **Define Universal Model IDs:** Create a standardized list of IDs used across all agents.
     *   *Example:* `glm-5.1`, `gemma-4-31b`, `claude-opus-max`.
 2.  **Map Upstreams:** Configure `cli-proxy-api` to map these IDs to the actual providers.
-    *   `glm-5.1` $\rightarrow$ `Z.AI` (Key: `753af...`) — via `openai-compatibility`
+    *   `glm-5.1` $\rightarrow$ `Z.AI` (use your private API key from the proxy configuration) — via `openai-compatibility`
     *   `gemma-4-31b` $\rightarrow$ `Local llama.cpp` (Key: `sk-local`) — via `openai-compatibility`
-    *   `kimi-k2p6-turbo` $\rightarrow$ `Fireworks` (Key: `fw_LKB...`) — via `openai-compatibility`
+    *   `kimi-k2p6-turbo` $\rightarrow$ `Fireworks` (use your private API key from the proxy configuration) — via `openai-compatibility`
     *   `claude-opus-max` $\rightarrow$ `Claude Max` (OAuth) — via auth-dir + `oauth-model-alias`
     *   `gpt-5.5-plus` $\rightarrow$ `ChatGPT Plus` (OAuth) — via auth-dir + `oauth-model-alias`
 3.  **Centralize Secrets:** Remove API keys from agent config files where possible and move them to the proxy's auth-dir or config.
@@ -380,7 +380,7 @@ The implementation of the Unified Model Gateway is now **complete** across all t
 - **Extension:** `~/.pi/agent/extensions/gateway.ts` — registers the `cliproxy` provider pointing at `http://127.0.0.1:8317/v1` and defines the full model list **inline in the `.ts` file** (see Universal Model Mapping below). `claude-opus-4-8` is registered alongside `claude-opus-max` (4.7), `claude-sonnet-max` (4.6), `gpt-5.5-plus`, `gpt-5.3-codex`, `gemma-4-31b`, and `glm-5.1`.
 - **⚠️ Gateway models live ONLY in the extension:** Any `cliproxy` block left in `~/.pi/agent/models.json` is fully overridden by `gateway.ts` and silently ignored — see **Pitfall 8**. Edit the `.ts` file when changing gateway models; do not maintain a duplicate in `models.json`.
 - **Capabilities:** Full support for reasoning and context windows. Integrated `@ai-sdk/openai` for Codex/Responses API compatibility.
-- **Non-gateway (direct) providers:** Pi also runs LAN-direct providers that bypass the proxy — `msioffice-gemma` (`msioffice-gemma.ts` → local llama.cpp Gemma-4-31B), plus `msioffice` and `bosgame1` (defined in `models.json`). These are intentionally outside the gateway.
+- **Non-gateway (direct) providers:** Pi also runs LAN-direct providers that bypass the proxy — `msioffice` (Inkling 2 Mini on Basalt on the RTX 5090, id `inkling-2-mini-basalt`) and `bosgame1` (defined in `models.json`). These are intentionally outside the gateway. `msioffice-gemma` (`msioffice-gemma.ts` → local llama.cpp Gemma-4-31B) is **dormant**: its service is disabled on the MSI because the GPU fits one engine; keep the extension file but do not expect the model to answer. The active/retired list per endpoint is in [`agents/zcode-model-config.md`](agents/zcode-model-config.md#direct-local-providers--active).
 
 #### **2. OpenCode**
 - **Config Updated:** `~/.config/opencode/opencode.jsonc`
@@ -409,8 +409,8 @@ The implementation of the Unified Model Gateway is now **complete** across all t
 | Claude Max | auth-dir OAuth | `claude-<account>.json` | `claude-opus-max`, `claude-sonnet-max`, + native names |
 | ChatGPT Plus | auth-dir OAuth | `codex-<account>-plus.json` | `gpt-5.5-plus`, `gpt-5.5`, + native names |
 | ChatGPT Prolite | auth-dir OAuth | `codex-<account>-prolite.json` | Additional Codex models |
-| Z.AI | openai-compatibility | API key `753af...` | `glm-5.1`, `glm-5-turbo`, `glm-5v-turbo`, `glm-4.7`, `glm-4.5-air` |
-| Fireworks | openai-compatibility | API key `fw_LKB...` | `kimi-k2p6-turbo` |
+| Z.AI | openai-compatibility | Your private proxy API key | `glm-5.1`, `glm-5-turbo`, `glm-5v-turbo`, `glm-4.7`, `glm-4.5-air` |
+| Fireworks | openai-compatibility | Your private proxy API key | `kimi-k2p6-turbo` |
 | Local Gemma | openai-compatibility | API key `sk-local` | `gemma-4-31b` |
 
 ### Current Universal Model Mapping
@@ -612,7 +612,7 @@ This is the authoritative cross-machine replication guide. It assumes the two pr
 
 ### Prerequisites (verified for the current setup)
 
-1. **Both machines are on the same Tailscale tailnet**, so all `100.x` LAN providers (e.g. `msioffice-qwen-27b` → `100.<tailscale-ip-1>:8100`, `local-qwen` → `100.<tailscale-ip-4>:8081`, `msioffice-gemma`) are reachable from either side. No port forwarding or public exposure needed.
+1. **Both machines are on the same Tailscale tailnet**, so all `100.x` LAN providers (e.g. `msioffice-qwen-27b` → `100.<tailscale-ip-1>:8100`, `local-qwen` → `100.<tailscale-ip-4>:8081`) are reachable from either side; `msioffice-gemma` resolves to the same MSI port but its model is dormant (see above). No port forwarding or public exposure needed.
 2. **`cli-proxy-api` is already installed and running on B** (the daemon binary exists; this guide only syncs its *configuration*). It does **not** need to be re-installed or re-authenticated from scratch.
 
 > **⚠️ Why copying `~/.pi/agent/` alone is NOT enough.**

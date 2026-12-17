@@ -1,9 +1,10 @@
 # ZCode harness — adding a local provider (DGX Spark example)
 
+**Status:** active — guide verified 2026-08-16; see the gateway alternatives below.
+
 How to register an OpenAI-compatible local model provider in the **ZCode**
 agent harness, using the DGX Spark DeepSeek provider as the worked example.
 
-> **Status:** `active — verified 2026-08-16`
 > This documents the *agent-side* pointer for ZCode. The server itself
 > (endpoint `http://spark-head:8888/v1`, model id `deepseek-v4-flash-dspark`)
 > is covered in [`dgx-spark/deepseek-v4-flash-server.md`](../dgx-spark/deepseek-v4-flash-server.md).

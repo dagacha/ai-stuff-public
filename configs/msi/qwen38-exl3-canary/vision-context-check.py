@@ -14,7 +14,7 @@ B. Tool turns: tools get_screenshot(name) and send_email(to, subject, body).
 
   ~/qwen38-exl3-venv/bin/python vision-context-check.py [--base_url ...] [--json ...]
 """
-import argparse, base64, io, json, sys, time, urllib.request
+import argparse, base64, io, json, os, sys, time, urllib.request
 
 HEADLINE_KEYS = ("5-7", "5–7", "5-7x", "5–7×", "five to seven")
 NEEDLE = "The archive key for the Vega dataset is TANGERINE-4471."
@@ -52,11 +52,14 @@ def filler(n_tokens, needle_at=0.5):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base_url", default="http://127.0.0.1:8102")
-    ap.add_argument("--image", default="/mnt/c/Users/<user>/x-thinkingcap.jpg")
+    ap.add_argument("--image", default=os.environ.get("IMAGE", ""),
+                    help="fixture image (or IMAGE env); required")
     ap.add_argument("--lengths", default="40000,100000")
     ap.add_argument("--skip_long", action="store_true", help="only run the tool-turn flows")
     ap.add_argument("--json", default=None)
     args = ap.parse_args()
+    if not args.image or not os.path.exists(args.image):
+        sys.exit("set image (--image or IMAGE env) to an existing fixture image")
 
     from PIL import Image
     im = Image.open(args.image).convert("RGB")

@@ -1,6 +1,18 @@
 # Qwen3.8 EXL3 canary
 
-**Status:** `tc38-55-mtp-262k-vision` (ThinkingCap-Qwen3.8-27B, own EXL3 5.5bpw
+**Status (2026-11-20, evening):** `tc38-55-mtp-262k-vision` (ThinkingCap) is the production
+arm again, and it is the default arm of `../serve-qwen38-exl3.sh`. `pi-55-mtp-262k-vision`
+(Qwen3.8-27B with the pi-adapted LoRA merged, own EXL3 5.5bpw conversion) was production on
+2026-11-20 from 10:09 GMT for about 8 hours. The owner then asked for the rollback. To see the
+model that runs: `curl -s http://<bridge>:8100/v1/models`.
+Use `bash ../pi-adapted-exl3/promote.sh` to install the pi-adapted launcher and
+`bash ../pi-adapted-exl3/promote.sh rollback` to roll back to ThinkingCap. `promote.sh` in this
+directory is the install for a machine with no unit: it installs the unit and the launcher at
+`<Windows home>/scripts/`, with the ThinkingCap default arm. Do not use `../thinkingcap38-exl3/promote.sh` now: it installs
+the same repo launcher and then fails its ThinkingCap name check. Report:
+`benchmarks/lane-assessments/report-msi-qwen3.8-27b-pi-adapted.md`.
+
+**Status of 2026-09-24:** `tc38-55-mtp-262k-vision` (ThinkingCap-Qwen3.8-27B, own EXL3 5.5bpw
 conversion) PROMOTED to production 2026-09-24, replacing `55-mtp-262k-vision`
 (base Qwen3.8-27B, production 2026-09-03 .. 2026-09-24). Same unit, kit, engine
 and flags; only the checkpoint differs (`../serve-qwen38-exl3.sh`,
@@ -19,8 +31,8 @@ The engine is pinned to MiaAI-Lab/exllamav3 commit
 262144-token cache. The 5.5-bpw arms cover MTP at 262144 and DFlash2 at 131072
 and 160000 tokens. All use NVFP4 KV, the same sampling, endpoint, and benchmark.
 
-The launcher requires the deployment kit at
-`C:/Users/<user>/dagacha/Qwen3.8-27B-DFlash2-EXL3-5.0bpw`. The checked-in patch
+The launcher requires the deployment kit; `QWEN38_EXL3_KIT` points at the kit checkout (no default —
+it must be set). The checked-in patch
 pins its expected base commit (`81ba06e`) and adds the request-level thinking
 controls, penalties, streamed usage, served-model identity, and render/version
 endpoints consumed by `benchmark_v2.py`. `prepare-kit.sh` applies that patch
@@ -37,8 +49,10 @@ bash configs/msi/qwen38-exl3-canary/prepare-kit.sh 55-dflash2-160k
 ```
 
 `run-arm.sh` then invokes the verified server directly so selecting an arm
-cannot be overridden by the kit's `.env`. Both scripts honor
-`QWEN38_EXL3_KIT` when the checkout is not at the default path.
+cannot be overridden by the kit's `.env`. Both scripts require
+`QWEN38_EXL3_KIT` (the kit checkout). The launcher resolves the default arm
+from its own directory when it is the repo copy; a deployed copy must set
+`QWEN38_EXL3_ARM_ENV` as well as `QWEN38_EXL3_KIT`.
 
 ## Manual operation
 
@@ -205,3 +219,19 @@ calls `send_email` with the headline quoted verbatim in `body`
 original Qwen 3.6 27B on the same tasks!"), en-dash and × included. So the
 server's content-part flattening also works for `role: tool` messages, and
 vision does not disturb tool selection or argument construction.
+
+## Prepare or upgrade the kit
+
+The base, ThinkingCap, and pi-adapted arms use the same kit and the same venv.
+
+- Clean checkout of the kit at `81ba06e`: `bash prepare-kit.sh 55-mtp-262k-vision`. It applies
+  `deployment-kit-81ba06e.patch` and prepares the venv.
+- Kit that has the patch from before 2026-11-20 (it has `--vision`, but not `--default_thinking`):
+  `python3 ../pi-adapted-exl3/kit-default-thinking.py <kit>/tools/serve_openai.py`.
+  `prepare-kit.sh` cannot do this upgrade: it applies the patch to a clean checkout only.
+- Kit with an older patch (no `--vision`): put back the three patched files, then use the first
+  step. This removes local changes in these files:
+  `git -C <kit> checkout -- .gitignore start.sh tools/serve_openai.py`.
+- Check: `<venv>/bin/python <kit>/tools/serve_openai.py --help` shows `--vision` and
+  `--default_thinking`. Test of the thinking switches:
+  `python3 ../pi-adapted-exl3/test-kit-thinking.py <kit>/tools/serve_openai.py`.

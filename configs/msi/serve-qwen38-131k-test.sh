@@ -45,7 +45,7 @@ export PATH="/usr/local/cuda/bin:$PATH"
 # (kernel-launch bound on the GDN path). Attempt 4: graphs back on; the
 # ~1.8 GiB KV surplus absorbs the 0.47 GiB graph reservation.
 
-exec /home/<user>/vllm-nightly2-venv/bin/vllm serve Inferact/Qwen3.8-27B-NVFP4 \
+exec "${V:-$HOME/vllm-nightly2-venv}/bin/vllm" serve Inferact/Qwen3.8-27B-NVFP4 \
   --host 0.0.0.0 --port 8102 \
   --served-model-name qwen3.8-27b-nvfp4-test \
   --language-model-only \
@@ -56,4 +56,4 @@ exec /home/<user>/vllm-nightly2-venv/bin/vllm serve Inferact/Qwen3.8-27B-NVFP4 \
   --enable-auto-tool-choice --tool-call-parser qwen3_coder \
   --reasoning-parser qwen3 \
   --override-generation-config '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0.0}' \
-  "$@" 2>&1 | tee /home/<user>/vllm-qwen38-131k-test.log
+  "$@" 2>&1 | tee "$HOME/vllm-qwen38-131k-test.log"

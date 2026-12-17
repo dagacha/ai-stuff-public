@@ -1,0 +1,24 @@
+# test_mlxq.py: own MLX affine 4-bit g32 quantiser (torch, CPU) vs Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP tensors,
+# input = Qwen/Qwen3.8-Flash-Next bf16 shards 1-3 (layer 0). weight_eq = fraction of equal packed U32 words,
+# scales_eq / biases_eq = fraction of equal bf16 values. Run 2026-10-24 01:2x-01:4x BST in tensorfold-qwen38:v0.6.1-grammar.
+#
+# Rounding variants (metal = w_max starts at 0 as in mlx/backend/metal/kernels/quantized.h; cpu = -inf as in mlx/backend/cpu/quantized.cpp):
+metal/even language_model.model.layers.0.linear_attn.in_proj_qkv: weight_eq=0.986586 scales_eq=0.999233 biases_eq=1.000000 values_eq=0.997764 max_dq=2
+metal/away language_model.model.layers.0.linear_attn.in_proj_qkv: weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 values_eq=1.000000 max_dq=0
+cpu/away   language_model.model.layers.0.linear_attn.in_proj_qkv: weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 values_eq=1.000000 max_dq=0
+metal/even language_model.model.layers.0.attn_hyper_connection.input_mix_weight_up: weight_eq=0.986804 scales_eq=0.999238 biases_eq=1.000000 values_eq=0.997805 max_dq=2
+metal/away language_model.model.layers.0.attn_hyper_connection.input_mix_weight_up: weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 values_eq=1.000000 max_dq=0
+cpu/away   language_model.model.layers.0.attn_hyper_connection.input_mix_weight_up: weight_eq=0.999990 scales_eq=0.999990 biases_eq=1.000000 values_eq=0.999993 max_dq=1
+# Final variant metal/away, CPU:
+metal/away language_model.model.layers.0.attn_hyper_connection.block_inject_weight: weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 values_eq=1.000000 max_dq=0
+metal/away language_model.model.layers.0.linear_attn.in_proj_qkv: weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 values_eq=1.000000 max_dq=0
+# Same variant on the GPU (torch CUDA) is NOT bit-exact, so the conversion ran on CPU:
+metal/away (cuda) block_inject_weight: weight_eq=0.994531 scales_eq=0.994531 biases_eq=1.000000 values_eq=0.995337 max_dq=2
+metal/away (cuda) in_proj_qkv:         weight_eq=0.995812 scales_eq=0.995812 biases_eq=1.000000 values_eq=0.996597 max_dq=2
+metal/away (cuda) switch_mlp.gate_proj: weight_eq=0.996131  up_proj: 0.996041  down_proj: 0.995557  (expert split halves: gate = first 640 rows of gate_up_proj)
+
+# Added after the PR #142 review (2026-10-24 19:2x BST, test_mlxq.py now forces CPU): layer-0 expert tensors on CPU, base Qwen bf16 shards 2-3 vs Vontra, 2.5 B weights:
+metal/away language_model.model.layers.0.mlp.switch_mlp.gate_proj: shape hf=(512, 640, 2560) v=(512, 640, 320) weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 (values check skipped: large tensor, packed-word equality covers it)
+metal/away language_model.model.layers.0.mlp.switch_mlp.up_proj: shape hf=(512, 640, 2560) v=(512, 640, 320) weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 (values check skipped: large tensor, packed-word equality covers it)
+metal/away language_model.model.layers.0.mlp.switch_mlp.down_proj: shape hf=(512, 2560, 640) v=(512, 2560, 80) weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 (values check skipped: large tensor, packed-word equality covers it)
+metal/away language_model.model.layers.0.linear_attn.in_proj_qkv: shape hf=(10240, 2560) v=(10240, 320) weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 values_eq=1.000000 max_dq=0

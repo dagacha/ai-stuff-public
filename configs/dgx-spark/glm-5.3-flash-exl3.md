@@ -1,6 +1,32 @@
 # GLM-5.3-Flash (EXL3 4bpw) inference server on 2x DGX Spark
 
-**Status:** active — **TP=3 across all three Sparks since 2026-09-15**, restarted 2026-09-21 on upstream `775a58b` with `GLM53_KDA_BF16_LARGE_M=1` (receipts in [TP=3 on the 3-node ring](#tp3-on-the-3-node-ring-2026-09-15-restarts-2026-09-18-and-2026-09-21)); the 2× TP=2 profile below (verified 2026-09-07 on `6599585`, benchmarked 2026-09-09) is **stopped** and remains the fallback
+> **STOPPED 2026-10-01 14:11 BST.** GLM-5.3-Flash then ran on the
+> [TensorFold lane](glm-5.3-flash-exl3-tensorfold.md) (gn100 + gx10, head
+> `:8888` proxied) until 2026-12-15; `:8888` now serves
+> [DeepSeek](deepseek-v4.1-flash-1214-tensorfold.md#operate). Stop DeepSeek before
+> a rollback. The rollback is `~/glm-proxy/cutover.sh vllm` with the
+> TP=3 image (local build tagged `…:exl3-instanttensor`, id `f0df930acdea`,
+> recipe stamp `3515bd0b…`, built from upstream `94ae731`) and `.env.tp3`.
+> **Checked 2026-10-18: the rollback is not ready as-is.** The image is on
+> the head and gn100 but was deleted from gx10 in the 2026-10-04 cleanup, so
+> TP=3 cannot start until it is copied back (`docker save | ssh gx10 docker
+> load`; it is a local build, not on ghcr). The head checkout has moved to `a246263` (2026-10-04,
+> 56 commits past `94ae731`; `start-tp3.sh` changed 2026-10-08), so a
+> rollback runs the newer scripts against the old image and the unchanged
+> 2026-09-26 `.env.tp3`. That combination has not been tested.
+> Last two TP=3 restarts, not previously logged here:
+> **2026-09-26** `775a58b` → `b66a0f2` (locally rebuilt image `8f3d411cbcfd`;
+> `GLM53_DRAFT_KV_COMPACT=0` pinned because upstream now defaults it on under
+> dflash while TP=3 is unqualified; KV 2,544,267 tok) and **2026-09-29**
+> `b66a0f2` → `94ae731` (recipe stamp `3515bd0bf042`, docker image id
+> `f0df930acdea`, the rollback image above; brings the vLLM #57477 kpool
+> tail-seed stride backport, issue #264 — our boot log showed the kpool seed
+> kernel active and unpatched — plus the #249 degenerate-engine boot canary
+> and #256 worker-snapshot verification; KV 2,516,690 tok; the new
+> `GLM53_MODEL_PRESET=dense-h3` recipe is TP=2-only and was skipped). Both
+> restarts ~9 min downtime, warmup 24/24, smoke OK, never benchmarked.
+
+**Status:** **stopped 2026-10-01** (see the banner above). Ran **TP=3 across all three Sparks from 2026-09-15 to 2026-10-01**, restarted 2026-09-21 on upstream `775a58b` with `GLM53_KDA_BF16_LARGE_M=1` (receipts in [TP=3 on the 3-node ring](#tp3-on-the-3-node-ring-2026-09-15-restarts-2026-09-18-and-2026-09-21)); the 2× TP=2 profile below (verified 2026-09-07 on `6599585`, benchmarked 2026-09-09) is also **stopped**.
 
 Second serving stack for the 2-node DGX Spark cluster, alongside the
 [DeepSeek V4 Flash DSpark stack](deepseek-v4-flash-server.md). Deployed and

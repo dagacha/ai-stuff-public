@@ -1,0 +1,602 @@
+mentat: node 192.168.1.164, VLLM_HOST_IP=192.168.1.164, fabric 10.10.2. 10.10.3. 10.10.4. 10.10.5.
+fabric: NCCL_IB_HCA=rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1 gid=3 (subnets: 10.10.2. 10.10.3. 10.10.4. 10.10.5.)
+preflight (9 warnings):
+  WARN  enp1s0f0np0 MTU            1500 (RoCE path MTU below 4096; set 9000 end to end)
+  WARN  enp1s0f0np0 flaps          5 carrier changes since boot (check the cable or transceiver)
+  WARN  enP2p1s0f0np0 MTU          1500 (RoCE path MTU below 4096; set 9000 end to end)
+  WARN  enP2p1s0f0np0 flaps        5 carrier changes since boot (check the cable or transceiver)
+  WARN  enp1s0f1np1 MTU            1500 (RoCE path MTU below 4096; set 9000 end to end)
+  WARN  enp1s0f1np1 flaps          7 carrier changes since boot (check the cable or transceiver)
+  WARN  enP2p1s0f1np1 MTU          1500 (RoCE path MTU below 4096; set 9000 end to end)
+  WARN  enP2p1s0f1np1 flaps        7 carrier changes since boot (check the cable or transceiver)
+  WARN  desktop session            gdm is running (sudo systemctl set-default multi-user.target && sudo systemctl isolate multi-user.target)
+  ok    fabric devices             rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1
+  ok    rocep1s0f0 link            ACTIVE, LinkUp
+  ok    rocep1s0f0 rate            200 Gb/sec (2X NDR)
+  ok    rocep1s0f0 PCIe            32.0 GT/s x4
+  ok    roceP2p1s0f0 link          ACTIVE, LinkUp
+  ok    roceP2p1s0f0 rate          200 Gb/sec (2X NDR)
+  ok    roceP2p1s0f0 PCIe          32.0 GT/s x4
+  ok    rocep1s0f1 link            ACTIVE, LinkUp
+  ok    rocep1s0f1 rate            200 Gb/sec (2X NDR)
+  ok    rocep1s0f1 PCIe            32.0 GT/s x4
+  ok    roceP2p1s0f1 link          ACTIVE, LinkUp
+  ok    roceP2p1s0f1 rate          200 Gb/sec (2X NDR)
+  ok    roceP2p1s0f1 PCIe          32.0 GT/s x4
+  ok    memlock limit              unlimited
+  ok    GPU slowdown               none, 39 C
+  ok    other GPU processes        none
+  ok    host memory                117 GiB free, ~106 GiB needed
+  ok    page cache                 4 GiB cached, 113 GiB free
+  ok    model filesystem           ext4
+  ok    weight snapshot            none yet for TP=3, 386 GiB free
+  ok    overlays                   arx snapshot adaptive-k fp8 megamoe fixes sp recoverssm 
+scheduler: budget=16384 prefill<=2304 reserve=14080/step
+autotune cache: /tmp/flashinfer_autotune
+cache shared: /root/.cache/glm53-121-fp8_e4m3 (arch=121 kv=fp8_e4m3)
+cache keyed : /root/.cache/glm53-121-fp8_e4m3-269f5bca (tp=3 mtp=1 spec=dflash len=262144 cg=8 16 32 64 96 128 192 256)
+cache tilelang: /root/.cache/glm53-121-fp8_e4m3/tilelang
+== stage: starting ==
+logging to /logs/vllm-worker.log
+== stage: fabric-check ==
+fabric check: rank 1 took part; the head prints the results
+== stage: joining ==
+mentat ts=1792774721.629 event=object_store_flag_ignored why="mentat has no object store, so unified memory stays with the model"
+mentat ts=1792774721.653 event=machine_probed probe=/usr/local/bin/mentatd-probe-machine gpus=1 memory=130595991552
+mentat ts=1792774721.653 event=agent_start agent=glm53@glm53@192.168.1.164 group=glm53 daemon=192.168.1.120:6379 node_ip=192.168.1.164 gpus="[Gpu { index: 0, vendor: \"nvidia\", name: \"NVIDIA GB10\", memory: 130595991552, uma: true }]" memory=130595991552 services="{\"mcp\": Service { host: \"\", port: 8082, path: \"/mcp\", provider: \"\", note: \"\" }}"
+mentat ts=1792774721.661 event=agent_meta_dropped keys=rdma.roceP2p1s0f0.1.gid,rdma.roceP2p1s0f0.1.state,rdma.roceP2p1s0f1.1.gid,rdma.roceP2p1s0f1.1.state
+== stage: worker-ready ==
+mentat ts=1792774721.689 event=agent_registered agent=glm53@glm53@192.168.1.164 node_id=6d656e7461743a3139322e3136382e312e3136340000000000000000
+mentat ts=1792774743.040 event=actor_spawned actor=a:49e976bf14f6d265644b47415dd1123d name=vllm_Worker_1792774735230130923_TP1 pid=3448
+mentat ts=1792774748.588 event=actor_ready actor=a:49e976bf14f6d265644b47415dd1123d
+(Worker pid=3448) INFO 10-23 16:59:09 [spark_mem_trace.py:77] spark: worker capped at 0.92 of device memory
+(Worker pid=3448) INFO 10-23 16:59:09 [spark_mem_trace.py:136] spark: publishing allocator counters to /logs/mem-stats-pid3448.json every 15s
+(Worker pid=3448) INFO 10-23 16:59:09 [parallel_state.py:1817] world_size=3 rank=1 local_rank=0 distributed_init_method=tcp://192.168.1.120:45687 backend=nccl
+gx10-90f5:3448:3448 [0] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+gx10-90f5:3448:3448 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gx10-90f5:3448:3448 [0] NCCL INFO cudaDriverVersion 13000
+gx10-90f5:3448:3448 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to wlP9s9
+gx10-90f5:3448:3448 [0] NCCL INFO Bootstrap: Using wlP9s9:192.168.1.164<0>
+gx10-90f5:3448:3448 [0] NCCL INFO NCCL version 2.30.7+cuda13.3
+gx10-90f5:3448:3448 [0] NCCL INFO NCCL git version HEAD a5187fa2e
+gx10-90f5:3448:3448 [0] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+gx10-90f5:3448:3448 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+gx10-90f5:3448:3448 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to wlP9s9
+gx10-90f5:3448:3448 [0] NCCL INFO NCCL_IB_HCA set to rocep1s0f0,roceP2p1s0f0,rocep1s0f1,roceP2p1s0f1
+gx10-90f5:3448:3448 [0] NCCL INFO NET/IB : Using [0]rocep1s0f0:1/RoCE [1]rocep1s0f1:1/RoCE [2]roceP2p1s0f0:1/RoCE [3]roceP2p1s0f1:1/RoCE [RO]; OOB wlP9s9:192.168.1.164<0>
+gx10-90f5:3448:3448 [0] NCCL INFO Initialized NET plugin IB
+gx10-90f5:3448:3448 [0] NCCL INFO Assigned NET plugin IB to comm
+gx10-90f5:3448:3448 [0] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+gx10-90f5:3448:3448 [0] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+gx10-90f5:3448:3448 [0] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+gx10-90f5:3448:3448 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+gx10-90f5:3448:3448 [0] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+gx10-90f5:3448:3448 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gx10-90f5:3448:3448 [0] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
+gx10-90f5:3448:3448 [0] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+gx10-90f5:3448:3448 [0] NCCL INFO Using network IB
+gx10-90f5:3448:3448 [0] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+gx10-90f5:3448:3448 [0] NCCL INFO [Rank 1] ncclCommInitRank comm 0x321dc350 rank 1 nranks 3 cudaDev 0 nvmlDev 0 busId f01000 commId 0x59447005f60c4 - Init START
+gx10-90f5:3448:3448 [0] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+gx10-90f5:3448:3448 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+gx10-90f5:3448:3448 [0] NCCL INFO Bootstrap timings total 0.180052 (create 0.000032, send 0.006437, recv 0.148395, ring 0.016556, delay 0.000000)
+gx10-90f5:3448:3448 [0] NCCL INFO NCCL_CROSS_NIC set by environment to 1.
+gx10-90f5:3448:3448 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-19).
+gx10-90f5:3448:3448 [0] NCCL INFO Rank 1: 6 Net devices
+gx10-90f5:3448:3448 [0] NCCL INFO Rank 1: 0 CollNet devices
+gx10-90f5:3448:3448 [0] NCCL INFO comm 0x321dc350 rank 1 nRanks 3 nNodes 3 localRanks 1 localRank 0 MNNVL 0
+gx10-90f5:3448:3448 [0] NCCL INFO NCCL_MAX_NCHANNELS set by environment to 8.
+gx10-90f5:3448:3448 [0] NCCL INFO Trees [0] -1/-1/-1->1->2 [1] -1/-1/-1->1->2 [2] -1/-1/-1->1->2 [3] -1/-1/-1->1->2 [4] -1/-1/-1->1->2 [5] -1/-1/-1->1->2 [6] -1/-1/-1->1->2 [7] -1/-1/-1->1->2
+gx10-90f5:3448:3448 [0] NCCL INFO P2P Chunksize set to 262144
+gx10-90f5:3448:3448 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 3
+gx10-90f5:3448:3448 [0] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+gx10-90f5:3448:3448 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gx10-90f5:3448:3448 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+gx10-90f5:3448:3565 [0] NCCL INFO [Proxy Service] Device 0 CPU core 12
+gx10-90f5:3448:3565 [0] NCCL INFO proxy listening socket at 192.168.1.164<34901>
+gx10-90f5:3448:3566 [0] Narx rank 1 prev root 0: path MTU 1024 bytes (ours 1024, peer 1024)
+arx rank 1 prev root 1: path MTU 1024 bytes (ours 1024, peer 1024)
+arx rank 1 next root 0: path MTU 1024 bytes (ours 1024, peer 1024)
+arx rank 1 next root 1: path MTU 1024 bytes (ours 1024, peer 1024)
+arx idle nap: spin 200 ms, nap 200 us
+(Worker pid=3448) INFO 10-23 16:59:12 [arx.py:163] arx all-reduce: rank 1/3 ring (prev, next) on ['rocep1s0f0', 'roceP2p1s0f0', 'rocep1s0f1', 'roceP2p1s0f1'], gids [3, 3, 3, 3], up to 524288 bytes
+(Worker pid=3448) WARNING 10-23 16:59:12 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.1 not supported, communicator is not available.
+(Worker pid=3448) WARNING 10-23 16:59:12 [flashinfer_all_reduce.py:382] FlashInfer All Reduce is disabled because it is not supported for world_size=3.
+(Worker pid=3448) WARNING 10-23 16:59:12 [custom_all_reduce.py:209] Custom allreduce is disabled due to an unsupported world size: 3. Supported world sizes: [2, 4, 6, 8, 16]. To silence this warning, specify disable_custom_all_reduce=True explicitly.
+CCL INFO [Proxy Service UDS] Device 0 CPU core 7
+gx10-90f5:3448:3448 [0] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+gx10-90f5:3448:3448 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gx10-90f5:3448:3448 [0] NCCL INFO threadThresholds 8/8/64 | 24/8/64 | 512 | 512
+gx10-90f5:3448:3448 [0] NCCL INFO 8 coll channels, 8 collnet channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+gx10-90f5:3448:3448 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 0
+gx10-90f5:3448:3448 [0] NCCL INFO ncclCommInitRank comm 0x321dc350 rank 1 nranks 3 cudaDev 0 nvmlDev 0 busId f01000 commId 0x59447005f60c4 - Init COMPLETE
+gx10-90f5:3448:3448 [0] NCCL INFO Init timings - ncclCommInitRank: rank 1 nranks 3 total 0.40 (kernels 0.16, alloc 0.03, bootstrap 0.18, allgathers 0.02, topo 0.01, graphs 0.00, connections 0.00, rest 0.00)
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 00/0 : 1[0] -> 2[0] [send] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 01/0 : 1[0] -> 2[0] [send] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 02/0 : 1[0] -> 2[0] [send] via NET/IB/4
+gx10-90f5:3448:3567 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 19
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 03/0 : 1[0] -> 2[0] [send] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 04/0 : 1[0] -> 2[0] [send] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 05/0 : 1[0] -> 2[0] [send] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 06/0 : 1[0] -> 2[0] [send] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 07/0 : 1[0] -> 2[0] [send] via NET/IB/5
+gx10-90f5:3448:3565 [0] NCCL INFO NCCL_IB_SUBNET_AWARE_ROUTING set by environment to 1.
+gx10-90f5:3448:3565 [0] NCCL INFO NCCL_IB_GID_INDEX set by environment to 3.
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 00/0 : 2[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 01/0 : 2[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 02/0 : 2[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 03/0 : 2[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 04/0 : 2[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 05/0 : 2[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 06/0 : 2[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 07/0 : 2[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Connected all trees
+gx10-90f5:3448:3448 [0] NCCL INFO Initialized NET plugin IB
+gx10-90f5:3448:3448 [0] NCCL INFO Assigned NET plugin IB to comm
+gx10-90f5:3448:3448 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+gx10-90f5:3448:3448 [0] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+gx10-90f5:3448:3448 [0] NCCL INFO Using network IB
+gx10-90f5:3448:3448 [0] NCCL INFO [Rank 1] ncclCommInitRank comm 0x376ec3f0 rank 1 nranks 3 cudaDev 0 nvmlDev 0 busId f01000 commId 0xae5f6d71148c310d - Init START
+gx10-90f5:3448:3448 [0] NCCL INFO Bootstrap timings total 0.038949 (create 0.000030, send 0.005242, recv 0.011294, ring 0.017000, delay 0.000000)
+gx10-90f5:3448:3448 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-19).
+gx10-90f5:3448:3448 [0] NCCL INFO Rank 1: 6 Net devices
+gx10-90f5:3448:3448 [0] NCCL INFO Rank 1: 0 CollNet devices
+gx10-90f5:3448:3448 [0] NCCL INFO comm 0x376ec3f0 rank 1 nRanks 3 nNodes 3 localRanks 1 localRank 0 MNNVL 0
+gx10-90f5:3448:3448 [0] NCCL INFO Trees [0] -1/-1/-1->1->2 [1] -1/-1/-1->1->2 [2] -1/-1/-1->1->2 [3] -1/-1/-1->1->2 [4] -1/-1/-1->1->2 [5] -1/-1/-1->1->2 [6] -1/-1/-1->1->2 [7] -1/-1/-1->1->2
+gx10-90f5:3448:3448 [0] NCCL INFO P2P Chunksize set to 262144
+gx10-90f5:3448:3448 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 3
+gx10-90f5:3448:3448 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+gx10-90f5:3448:3599 [0] NCCL INFO [Proxy Service] De(Worker pid=3448) INFO 10-23 16:59:13 [parallel_state.py:2261] rank 1 in world size 3 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 1, ETP rank 1, EP rank 1, EPLB rank N/A
+(Worker pid=3448) INFO 10-23 16:59:13 [gpu_worker.py:483] Using V2 Model Runner
+(Worker_TP1 pid=3448) INFO 10-23 16:59:14 [model_runner.py:376] Loading model from scratch...
+(Worker_TP1 pid=3448) INFO 10-23 16:59:14 [cuda.py:592] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(Worker_TP1 pid=3448) INFO 10-23 16:59:14 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(Worker_TP1 pid=3448) INFO 10-23 16:59:15 [__init__.py:1186] Using FlashInferCutlassNvFp4LinearKernel for NVFP4 GEMM
+(Worker_TP1 pid=3448) INFO 10-23 16:59:16 [cuda.py:533] Using FLASHINFER_MLA_SPARSE_SM90 attention backend out of potential backends: ['FLASHINFER_MLA_SPARSE_SM90', 'FLASHINFER_MLA_SPARSE_SM120'].
+(Worker_TP1 pid=3448) INFO 10-23 16:59:16 [selector.py:197] Using FLASH_ATTN MLA prefill backend.
+(Worker_TP1 pid=3448) INFO 10-23 16:59:16 [deep_gemm.py:197] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(Worker_TP1 pid=3448) INFO 10-23 16:59:16 [deep_gemm.py:136] DeepGEMM E8M0 enabled on current platform.
+(Worker_TP1 pid=3448) INFO 10-23 16:59:16 [nvfp4.py:259] Using 'FLASHINFER_CUTLASS' NvFp4 MoE backend out of potential backends: ['FLASHINFER_TRTLLM', 'FLASHINFER_CUTEDSL', 'FLASHINFER_CUTLASS', 'VLLM_CUTLASS', 'MARLIN', 'HUMMING', 'EMULATION'].
+(Worker_TP1 pid=3448) INFO 10-23 16:59:18 [weight_utils.py:1063] Filesystem type for checkpoints: EXT4. Checkpoint size: 190.40 GiB. Available RAM: 45.17 GiB.
+(Worker_TP1 pid=3448) INFO 10-23 16:59:29 [tp3pad.py:89] tp3pad: zero-padded 1018 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 8951 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 7 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 881 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 156 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 186 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 18 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 338 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 43 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 69 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 275 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 97 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:06 [tp3pad.py:89] tp3pad: zero-padded 59 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 173 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 298 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 61 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 62 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 284 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 16 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 9 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:12 [tp3pad.py:89] tp3pad: zero-padded 219 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:13 [tp3pad.py:89] tp3pad: zero-padded 398 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:13 [tp3pad.py:89] tp3pad: zero-padded 126 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:13 [tp3pad.py:89] tp3pad: zero-padded 311 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:13 [tp3pad.py:89] tp3pad: zero-padded 317 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 143 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 138 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 309 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:18 [tp3pad.py:89] tp3pad: zero-padded 5 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 11 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 220 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 303 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 32 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 89 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 345 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 365 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 101 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:19 [tp3pad.py:89] tp3pad: zero-padded 310 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 378 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 215 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 161 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 143 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 35 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 225 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 198 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 57 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:25 [tp3pad.py:89] tp3pad: zero-padded 179 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:26 [tp3pad.py:89] tp3pad: zero-padded 242 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:26 [tp3pad.py:89] tp3pad: zero-padded 63 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:26 [tp3pad.py:89] tp3pad: zero-padded 240 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:31 [tp3pad.py:89] tp3pad: zero-padded 239 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:31 [tp3pad.py:89] tp3pad: zero-padded 730 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:31 [tp3pad.py:89] tp3pad: zero-padded 57 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:31 [tp3pad.py:89] tp3pad: zero-padded 118 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:31 [tp3pad.py:89] tp3pad: zero-padded 161 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 211 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 225 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 2 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 13 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 7 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 476 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:32 [tp3pad.py:89] tp3pad: zero-padded 158 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:37 [tp3pad.py:89] tp3pad: zero-padded 119 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 411 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 257 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 296 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 137 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 122 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 194 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 154 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 276 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 20 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 116 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 214 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:38 [tp3pad.py:89] tp3pad: zero-padded 35 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 319 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 514 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 815 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:44 [tp3pad.py:89] tp3pad: zero-padded 453 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:50 [tp3pad.py:89] tp3pad: zero-padded 291 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:50 [tp3pad.py:89] tp3pad: zero-padded 30 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:50 [tp3pad.py:89] tp3pad: zero-padded 133 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:50 [tp3pad.py:89] tp3pad: zero-padded 357 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:50 [tp3pad.py:89] tp3pad: zero-padded 44 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:50 [tp3pad.py:89] tp3pad: zero-padded 46 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:50 [tp3pad.py:89] tp3pad: zero-padded 224 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:50 [tp3pad.py:89] tp3pad: zero-padded 36 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:50 [tp3pad.py:89] tp3pad: zero-padded 350 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 189 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 163 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 29 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 116 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 60 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 107 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 43 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 27 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 81 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:51 [tp3pad.py:89] tp3pad: zero-padded 80 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:57 [tp3pad.py:89] tp3pad: zero-padded 590 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:57 [tp3pad.py:89] tp3pad: zero-padded 565 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:57 [tp3pad.py:89] tp3pad: zero-padded 267 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:00:57 [tp3pad.py:89] tp3pad: zero-padded 228 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 796 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:02 [tp3pad.py:89] tp3pad: zero-padded 366 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 105 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 87 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 18 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 103 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 149 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 91 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 257 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 53 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 134 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 78 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:03 [tp3pad.py:89] tp3pad: zero-padded 40 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:04 [tp3pad.py:89] tp3pad: zero-padded 495 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:04 [tp3pad.py:89] tp3pad: zero-padded 129 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:04 [tp3pad.py:89] tp3pad: zero-padded 13 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:04 [tp3pad.py:89] tp3pad: zero-padded 17 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:04 [tp3pad.py:89] tp3pad: zero-padded 37 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:09 [tp3pad.py:89] tp3pad: zero-padded 489 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:09 [tp3pad.py:89] tp3pad: zero-padded 9 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:09 [tp3pad.py:89] tp3pad: zero-padded 97 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:10 [tp3pad.py:89] tp3pad: zero-padded 1364 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:15 [tp3pad.py:89] tp3pad: zero-padded 456 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:15 [tp3pad.py:89] tp3pad: zero-padded 157 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:15 [tp3pad.py:89] tp3pad: zero-padded 91 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 108 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 156 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 113 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 183 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 43 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 62 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 413 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 85 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 97 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:16 [tp3pad.py:89] tp3pad: zero-padded 130 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 81 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 103 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 243 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 19 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 40 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:17 [tp3pad.py:89] tp3pad: zero-padded 34 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:22 [tp3pad.py:89] tp3pad: zero-padded 125 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:23 [tp3pad.py:89] tp3pad: zero-padded 140 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:23 [tp3pad.py:89] tp3pad: zero-padded 846 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:23 [tp3pad.py:89] tp3pad: zero-padded 892 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:28 [tp3pad.py:89] tp3pad: zero-padded 383 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:28 [tp3pad.py:89] tp3pad: zero-padded 15 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:28 [tp3pad.py:89] tp3pad: zero-padded 91 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:29 [tp3pad.py:89] tp3pad: zero-padded 191 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:29 [tp3pad.py:89] tp3pad: zero-padded 60 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:29 [tp3pad.py:89] tp3pad: zero-padded 32 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:29 [tp3pad.py:89] tp3pad: zero-padded 12 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:29 [tp3pad.py:89] tp3pad: zero-padded 121 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:29 [tp3pad.py:89] tp3pad: zero-padded 238 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:29 [tp3pad.py:89] tp3pad: zero-padded 17 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:29 [tp3pad.py:89] tp3pad: zero-padded 177 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:29 [tp3pad.py:89] tp3pad: zero-padded 36 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:29 [tp3pad.py:89] tp3pad: zero-padded 291 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:30 [tp3pad.py:89] tp3pad: zero-padded 286 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:30 [tp3pad.py:89] tp3pad: zero-padded 231 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:30 [tp3pad.py:89] tp3pad: zero-padded 61 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:30 [tp3pad.py:89] tp3pad: zero-padded 97 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:30 [tp3pad.py:89] tp3pad: zero-padded 54 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:30 [tp3pad.py:89] tp3pad: zero-padded 194 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:35 [tp3pad.py:89] tp3pad: zero-padded 98 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:35 [tp3pad.py:89] tp3pad: zero-padded 431 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:35 [tp3pad.py:89] tp3pad: zero-padded 80 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:36 [tp3pad.py:89] tp3pad: zero-padded 177 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:36 [tp3pad.py:89] tp3pad: zero-padded 2 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:36 [tp3pad.py:89] tp3pad: zero-padded 170 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:36 [tp3pad.py:89] tp3pad: zero-padded 356 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:36 [tp3pad.py:89] tp3pad: zero-padded 322 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:36 [tp3pad.py:89] tp3pad: zero-padded 26 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:36 [tp3pad.py:89] tp3pad: zero-padded 19 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:36 [tp3pad.py:89] tp3pad: zero-padded 144 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:36 [tp3pad.py:89] tp3pad: zero-padded 304 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:42 [tp3pad.py:89] tp3pad: zero-padded 209 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:42 [tp3pad.py:89] tp3pad: zero-padded 235 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:42 [tp3pad.py:89] tp3pad: zero-padded 104 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:42 [tp3pad.py:89] tp3pad: zero-padded 85 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:42 [tp3pad.py:89] tp3pad: zero-padded 166 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:42 [tp3pad.py:89] tp3pad: zero-padded 211 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:42 [tp3pad.py:89] tp3pad: zero-padded 12 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:42 [tp3pad.py:89] tp3pad: zero-padded 19 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:42 [tp3pad.py:89] tp3pad: zero-padded 35 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:43 [tp3pad.py:89] tp3pad: zero-padded 440 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:43 [tp3pad.py:89] tp3pad: zero-padded 152 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:43 [tp3pad.py:89] tp3pad: zero-padded 106 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:43 [tp3pad.py:89] tp3pad: zero-padded 281 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:43 [tp3pad.py:89] tp3pad: zero-padded 257 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:48 [tp3pad.py:89] tp3pad: zero-padded 187 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:48 [tp3pad.py:89] tp3pad: zero-padded 243 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:49 [tp3pad.py:89] tp3pad: zero-padded 425 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:49 [tp3pad.py:89] tp3pad: zero-padded 337 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:49 [tp3pad.py:89] tp3pad: zero-padded 250 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:49 [tp3pad.py:89] tp3pad: zero-padded 54 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:49 [tp3pad.py:89] tp3pad: zero-padded 259 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:49 [tp3pad.py:89] tp3pad: zero-padded 76 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:49 [tp3pad.py:89] tp3pad: zero-padded 30 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:49 [tp3pad.py:89] tp3pad: zero-padded 190 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:49 [tp3pad.py:89] tp3pad: zero-padded 234 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:49 [tp3pad.py:89] tp3pad: zero-padded 11 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:50 [tp3pad.py:89] tp3pad: zero-padded 134 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:55 [tp3pad.py:89] tp3pad: zero-padded 105 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:55 [tp3pad.py:89] tp3pad: zero-padded 43 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:55 [tp3pad.py:89] tp3pad: zero-padded 1 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:55 [tp3pad.py:89] tp3pad: zero-padded 410 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:55 [tp3pad.py:89] tp3pad: zero-padded 385 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:55 [tp3pad.py:89] tp3pad: zero-padded 226 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:55 [tp3pad.py:89] tp3pad: zero-padded 61 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:56 [tp3pad.py:89] tp3pad: zero-padded 45 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:56 [tp3pad.py:89] tp3pad: zero-padded 244 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:56 [tp3pad.py:89] tp3pad: zero-padded 10 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:56 [tp3pad.py:89] tp3pad: zero-padded 117 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:56 [tp3pad.py:89] tp3pad: zero-padded 377 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:56 [tp3pad.py:89] tp3pad: zero-padded 183 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:01:56 [tp3pad.py:89] tp3pad: zero-padded 53 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:01 [tp3pad.py:89] tp3pad: zero-padded 175 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:01 [tp3pad.py:89] tp3pad: zero-padded 86 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:01 [tp3pad.py:89] tp3pad: zero-padded 287 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:02 [tp3pad.py:89] tp3pad: zero-padded 618 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:02 [tp3pad.py:89] tp3pad: zero-padded 886 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:07 [tp3pad.py:89] tp3pad: zero-padded 334 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:07 [tp3pad.py:89] tp3pad: zero-padded 0 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:07 [tp3pad.py:89] tp3pad: zero-padded 147 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:07 [tp3pad.py:89] tp3pad: zero-padded 119 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 98 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 100 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 46 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 22 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 17 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 11 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 99 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 74 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 169 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 60 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 51 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:08 [tp3pad.py:89] tp3pad: zero-padded 193 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:09 [tp3pad.py:89] tp3pad: zero-padded 172 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:09 [tp3pad.py:89] tp3pad: zero-padded 108 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:09 [tp3pad.py:89] tp3pad: zero-padded 188 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:09 [tp3pad.py:89] tp3pad: zero-padded 80 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:09 [tp3pad.py:89] tp3pad: zero-padded 329 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:15 [tp3pad.py:89] tp3pad: zero-padded 369 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:15 [tp3pad.py:89] tp3pad: zero-padded 110 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:15 [tp3pad.py:89] tp3pad: zero-padded 222 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:15 [tp3pad.py:89] tp3pad: zero-padded 675 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:15 [tp3pad.py:89] tp3pad: zero-padded 531 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:21 [tp3pad.py:89] tp3pad: zero-padded 552 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:21 [tp3pad.py:89] tp3pad: zero-padded 269 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:21 [tp3pad.py:89] tp3pad: zero-padded 63 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:21 [tp3pad.py:89] tp3pad: zero-padded 42 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:21 [tp3pad.py:89] tp3pad: zero-padded 171 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 311 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 45 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 48 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 116 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 36 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 35 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 142 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 93 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 274 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 73 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:22 [tp3pad.py:89] tp3pad: zero-padded 1 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:23 [tp3pad.py:89] tp3pad: zero-padded 41 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:23 [tp3pad.py:89] tp3pad: zero-padded 280 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:23 [tp3pad.py:89] tp3pad: zero-padded 39 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:23 [tp3pad.py:89] tp3pad: zero-padded 36 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:23 [tp3pad.py:89] tp3pad: zero-padded 110 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:28 [tp3pad.py:89] tp3pad: zero-padded 457 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 470 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 91 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 16 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 53 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 40 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 325 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 136 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 167 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 22 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 297 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:29 [tp3pad.py:89] tp3pad: zero-padded 67 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:35 [tp3pad.py:89] tp3pad: zero-padded 587 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:35 [tp3pad.py:89] tp3pad: zero-padded 36 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:35 [tp3pad.py:89] tp3pad: zero-padded 181 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:35 [tp3pad.py:89] tp3pad: zero-padded 96 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:36 [tp3pad.py:89] tp3pad: zero-padded 209 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:36 [tp3pad.py:89] tp3pad: zero-padded 105 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:36 [tp3pad.py:89] tp3pad: zero-padded 6 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:36 [tp3pad.py:89] tp3pad: zero-padded 175 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:36 [tp3pad.py:89] tp3pad: zero-padded 178 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:36 [tp3pad.py:89] tp3pad: zero-padded 87 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:36 [tp3pad.py:89] tp3pad: zero-padded 103 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:36 [tp3pad.py:89] tp3pad: zero-padded 35 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:36 [tp3pad.py:89] tp3pad: zero-padded 366 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:42 [tp3pad.py:89] tp3pad: zero-padded 474 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:42 [tp3pad.py:89] tp3pad: zero-padded 152 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:42 [tp3pad.py:89] tp3pad: zero-padded 54 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:42 [tp3pad.py:89] tp3pad: zero-padded 19 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:42 [tp3pad.py:89] tp3pad: zero-padded 245 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:42 [tp3pad.py:89] tp3pad: zero-padded 359 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:43 [tp3pad.py:89] tp3pad: zero-padded 111 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:43 [tp3pad.py:89] tp3pad: zero-padded 170 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:43 [tp3pad.py:89] tp3pad: zero-padded 80 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:43 [tp3pad.py:89] tp3pad: zero-padded 773 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:49 [tp3pad.py:89] tp3pad: zero-padded 255 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:49 [tp3pad.py:89] tp3pad: zero-padded 19 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:49 [tp3pad.py:89] tp3pad: zero-padded 64 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:49 [tp3pad.py:89] tp3pad: zero-padded 57 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:49 [tp3pad.py:89] tp3pad: zero-padded 220 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:49 [tp3pad.py:89] tp3pad: zero-padded 348 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:49 [tp3pad.py:89] tp3pad: zero-padded 21 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:49 [tp3pad.py:89] tp3pad: zero-padded 472 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:50 [tp3pad.py:89] tp3pad: zero-padded 254 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:50 [tp3pad.py:89] tp3pad: zero-padded 71 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:50 [tp3pad.py:89] tp3pad: zero-padded 306 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:50 [tp3pad.py:89] tp3pad: zero-padded 395 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:50 [tp3pad.py:89] tp3pad: zero-padded 1 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:56 [tp3pad.py:89] tp3pad: zero-padded 559 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:56 [tp3pad.py:89] tp3pad: zero-padded 20 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:56 [tp3pad.py:89] tp3pad: zero-padded 199 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:56 [tp3pad.py:89] tp3pad: zero-padded 175 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:56 [tp3pad.py:89] tp3pad: zero-padded 177 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:56 [tp3pad.py:89] tp3pad: zero-padded 130 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:56 [tp3pad.py:89] tp3pad: zero-padded 270 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:56 [tp3pad.py:89] tp3pad: zero-padded 95 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:57 [tp3pad.py:89] tp3pad: zero-padded 266 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:57 [tp3pad.py:89] tp3pad: zero-padded 244 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:57 [tp3pad.py:89] tp3pad: zero-padded 20 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:57 [tp3pad.py:89] tp3pad: zero-padded 8 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:02:57 [tp3pad.py:89] tp3pad: zero-padded 38 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:02 [tp3pad.py:89] tp3pad: zero-padded 180 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:02 [tp3pad.py:89] tp3pad: zero-padded 3 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:02 [tp3pad.py:89] tp3pad: zero-padded 202 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:02 [tp3pad.py:89] tp3pad: zero-padded 81 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:03 [tp3pad.py:89] tp3pad: zero-padded 336 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:03 [tp3pad.py:89] tp3pad: zero-padded 224 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:03 [tp3pad.py:89] tp3pad: zero-padded 27 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:03 [tp3pad.py:89] tp3pad: zero-padded 154 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:03 [tp3pad.py:89] tp3pad: zero-padded 63 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:03 [tp3pad.py:89] tp3pad: zero-padded 108 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:03 [tp3pad.py:89] tp3pad: zero-padded 625 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:03 [tp3pad.py:89] tp3pad: zero-padded 11 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:03 [tp3pad.py:89] tp3pad: zero-padded 124 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:03 [tp3pad.py:89] tp3pad: zero-padded 118 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:04 [tp3pad.py:89] tp3pad: zero-padded 132 tensors (heads 64->66, kda 64->66, moe I 2048->2304)
+(Worker_TP1 pid=3448) INFO 10-23 17:03:04 [default_loader.py:484] Loading weights took 225.09 seconds
+(Worker_TP1 pid=3448) INFO 10-23 17:03:04 [nvfp4.py:612] Using MoEPrepareAndFinalizeNoDPEPModular
+(Worker_TP1 pid=3448) INFO 10-23 17:03:36 [dense_fp8.py:293] Dense FP8: converted 102 linears to FP8 and 163 to NVFP4, 3.48 GiB less to read per step
+(Worker_TP1 pid=3448) INFO 10-23 17:06:02 [weight_snapshot.py:140] Weight snapshot: wrote 2677 tensors (+4667 views), 67.2 GiB to /root/.cache/weight-snapshots/v2-target-tp1of3-dp0-38a4c050d637060a in 145.3 s
+(Worker_TP1 pid=3448) INFO 10-23 17:06:51 [megamoe_vllm.py:233] megamoe: 42 MoE layers take batches of <= 8 tokens (variant 20)
+(Worker_TP1 pid=3448) INFO 10-23 17:06:51 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (6, 15, 25, 34, 43)
+(Worker_TP1 pid=3448) INFO 10-23 17:06:51 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP1 pid=3448) INFO 10-23 17:06:51 [cuda.py:473] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP1 pid=3448) INFO 10-23 17:06:51 [weight_utils.py:1063] Filesystem type for checkpoints: EXT4. Checkpoint size: 2.23 GiB. Available RAM: 26.64 GiB.
+(Worker_TP1 pid=3448) INFO 10-23 17:06:52 [default_loader.py:484] Loading weights took 1.70 seconds
+(Worker_TP1 pid=3448) INFO 10-23 17:06:53 [dense_fp8.py:293] Dense FP8: converted 1 linears to FP8 and 32 to NVFP4, 0.81 GiB less to read per step
+(Worker_TP1 pid=3448) INFO 10-23 17:06:56 [weight_snapshot.py:140] Weight snapshot: wrote 230 tensors (+6 views), 1.7 GiB to /root/.cache/weight-snapshots/v2-draft-tp1of3-dp0-c183434e5bb7cf18 in 3.4 s
+(Worker_TP1 pid=3448) INFO 10-23 17:06:56 [megamoe_vllm.py:233] megamoe: 0 MoE layers take batches of <= 8 tokens (variant 20)
+(Worker_TP1 pid=3448) WARNING 10-23 17:06:56 [speculator.py:238] Draft model DFlash2Qwen3ForCausalLM does not support external multimodal embeddings. Embeddings from the target model will not be passed to the drafter; using text-only draft inputs instead.
+(Worker_TP1 pid=3448) INFO 10-23 17:06:57 [model_runner.py:408] Model loading took 68.11 GiB memory and 462.763887 seconds
+(Worker_TP1 pid=3448) INFO 10-23 17:06:57 [torch_utils.py:286] Reducing Torch threads from 20 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(Worker_TP1 pid=3448) INFO 10-23 17:06:57 [interface.py:989] Setting attention block size to 3584 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP1 pid=3448) INFO 10-23 17:06:57 [interface.py:1013] Padding mamba page size by 13.92% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP1 pid=3448) INFO 10-23 17:07:00 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 2 image items of the maximum feature size.
+/usr/local/lib/python3.12/dist-packages/triton/language/core.py:2284: UserWarning: tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.
+  warn("tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.")
+vice 0 CPU core 6
+gx10-90f5:3448:3599 [0] NCCL INFO proxy listening socket at 192.168.1.164<59605>
+gx10-90f5:3448:3600 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 19
+gx10-90f5:3448:3448 [0] NCCL INFO threadThresholds 8/8/64 | 24/8/64 | 512 | 512
+gx10-90f5:3448:3448 [0] NCCL INFO 8 coll channels, 8 collnet channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+gx10-90f5:3448:3448 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 0
+gx10-90f5:3448:3448 [0] NCCL INFO ncclCommInitRank comm 0x376ec3f0 rank 1 nranks 3 cudaDev 0 nvmlDev 0 busId f01000 commId 0xae5f6d71148c310d - Init COMPLETE
+gx10-90f5:3448:3448 [0] NCCL INFO Init timings - ncclCommInitRank: rank 1 nranks 3 total 0.08 (kernels 0.00, alloc 0.00, bootstrap 0.04, allgathers 0.02, topo 0.01, graphs 0.00, connections 0.00, rest 0.00)
+gx10-90f5:3448:3601 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 16
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 00/0 : 1[0] -> 2[0] [send] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 01/0 : 1[0] -> 2[0] [send] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 02/0 : 1[0] -> 2[0] [send] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 03/0 : 1[0] -> 2[0] [send] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 04/0 : 1[0] -> 2[0] [send] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 05/0 : 1[0] -> 2[0] [send] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 06/0 : 1[0] -> 2[0] [send] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 07/0 : 1[0] -> 2[0] [send] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 00/0 : 2[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 01/0 : 2[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 02/0 : 2[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 03/0 : 2[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 04/0 : 2[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 05/0 : 2[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 06/0 : 2[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 07/0 : 2[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Connected all trees
+gx10-90f5:3448:3448 [0] NCCL INFO Symmetric VA size=124GB
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[0] [receive] via NET/IB/4
+gx10-90f5:3448:3448 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[0] [receive] via NET/IB/5
+gx10-90f5:3448:3448 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+[17:07:17] : Warning: T.vectorized loop over `i_hci` with extent 4 is lowered as a serial loop because TileLang could not find a valid vectorization plan. Scalar accumulator updates inside the loop are a common cause; move reductions to T.unroll or T.serial if this is intended.
+2026-10-23 17:07:11  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_pre_big_fuse_with_norm_tilelang` with `out_idx=None`
+2026-10-23 17:07:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_pre_big_fuse_with_norm_tilelang`
+2026-10-23 17:07:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_post_tilelang` with `out_idx=None`
+2026-10-23 17:07:17  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_post_tilelang`
+(Worker_TP1 pid=3448) INFO 10-23 17:07:26 [gpu_worker.py:607] Initial free memory 115.51 GiB, reserved 16.0 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(Worker_TP1 pid=3448) INFO 10-23 17:07:26 [indexer.py:896] DSA indexer decode path: use_flattening=True supports_varlen=False (next_n=8, use_fp4_cache=False)
+(Worker_TP1 pid=3448) INFO 10-23 17:07:27 [kernel_warmup.py:172] JIT kernel warmup starting.
+(Worker_TP1 pid=3448) INFO 10-23 17:08:17 [kernel_warmup.py:185] JIT kernel warmup finished in 50.21s.
+(Worker_TP1 pid=3448) INFO 10-23 17:08:17 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(Worker_TP1 pid=3448) INFO 10-23 17:08:18 [kernel_warmup.py:94] Warming up ll_bf16 router GEMM kernels for shapes: ((4096, 288),).
+2026-10-23 17:08:23,363 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP1 pid=3448) INFO 10-23 17:08:23 [kernel_warmup.py:359] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+[AutoTuner]: Tuning fp4_gemm:   0%|          | 0/22 [00:00<?, ?profile/s]2026-10-23 17:08:23,731 - INFO - core.py:564 - flashinfer.jit: Building JIT module trtllm_utils; this can take several minutes on first use.
+[AutoTuner]: Tuning fp4_gemm:   5%|▍         | 1/22 [00:03<01:18,  3.73s/profile][AutoTuner]: Tuning fp4_gemm:   9%|▉         | 2/22 [00:04<00:39,  1.99s/profile][AutoTuner]: Tuning fp4_gemm:  14%|█▎        | 3/22 [00:05<00:27,  1.43s/profile][AutoTuner]: Tuning fp4_gemm:  18%|█▊        | 4/22 [00:06<00:20,  1.15s/profile][AutoTuner]: Tuning fp4_gemm:  23%|██▎       | 5/22 [00:06<00:16,  1.00profile/s][AutoTuner]: Tuning fp4_gemm:  27%|██▋       | 6/22 [00:07<00:14,  1.09profile/s][AutoTuner]: Tuning fp4_gemm:  32%|███▏      | 7/22 [00:08<00:15,  1.05s/profile][AutoTuner]: Tuning fp4_gemm:  36%|███▋      | 8/22 [00:09<00:13,  1.05profile/s][AutoTuner]: Tuning fp4_gemm:  41%|████      | 9/22 [00:10<00:11,  1.11profile/s][AutoTuner]: Tuning fp4_gemm:  45%|████▌     | 10/22 [00:11<00:10,  1.17profile/s][AutoTuner]: Tuning fp4_gemm:  50%|█████     | 11/22 [00:11<00:09,  1.19profile/s][AutoTuner]: Tuning fp4_gemm:  55%|█████▍    | 12/22 [00:12<00:08,  1.17profile/s][AutoTuner]: Tuning fp4_gemm:  59%|█████▉    | 13/22 [00:13<00:07,  1.16profile/s][AutoTuner]: Tuning fp4_gemm:  64%|██████▎   | 14/22 [00:14<00:07,  1.12profile/s][AutoTuner]: Tuning fp4_gemm:  68%|██████▊   | 15/22 [00:15<00:06,  1.09profile/s][AutoTuner]: Tuning fp4_gemm:  73%|███████▎  | 16/22 [00:16<00:05,  1.06profile/s][AutoTuner]: Tuning fp4_gemm:  77%|███████▋  | 17/22 [00:17<00:04,  1.01profile/s][AutoTuner]: Tuning fp4_gemm:  82%|████████▏ | 18/22 [00:18<00:04,  1.05s/profile][AutoTuner]: Tuning fp4_gemm:  86%|████████▋ | 19/22 [00:20<00:03,  1.09s/profile][AutoTuner]: Tuning fp4_gemm:  91%|█████████ | 20/22 [00:21<00:02,  1.16s/profile][AutoTuner]: Tuning fp4_gemm:  95%|█████████▌| 21/22 [00:24<00:01,  1.66s/profile][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 22/22 [00:29<00:00,  2.71s/profile][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 22/22 [00:29<00:00,  1.34s/profile]
+[AutoTuner]: Tuning fp4_gemm:   0%|          | 0/22 [00:00<?, ?profile/s][AutoTuner]: Tuning fp4_gemm:   5%|▍         | 1/22 [00:00<00:14,  1.42profile/s][AutoTuner]: Tuning fp4_gemm:   9%|▉         | 2/22 [00:01<00:14,  1.38profile/s][AutoTuner]: Tuning fp4_gemm:  14%|█▎        | 3/22 [00:02<00:13,  1.40profile/s][AutoTuner]: Tuning fp4_gemm:  18%|█▊        | 4/22 [00:02<00:12,  1.39profile/s][AutoTuner]: Tuning fp4_gemm:  23%|██▎       | 5/22 [00:03<00:11,  1.42profile/s][AutoTuner]: Tuning fp4_gemm:  27%|██▋       | 6/22 [00:04<00:11,  1.44profile/s][AutoTuner]: Tuning fp4_gemm:  32%|███▏      | 7/22 [00:04<00:10,  1.45profile/s][AutoTuner]: Tuning fp4_gemm:  36%|███▋      | 8/22 [00:05<00:09,  1.45profile/s][AutoTuner]: Tuning fp4_gemm:  41%|████      | 9/22 [00:06<00:08,  1.49profile/s][AutoTuner]: Tuning fp4_gemm:  45%|████▌     | 10/22 [00:06<00:08,  1.48profile/s][AutoTuner]: Tuning fp4_gemm:  50%|█████     | 11/22 [00:07<00:07,  1.45profile/s][AutoTuner]: Tuning fp4_gemm:  55%|█████▍    | 12/22 [00:08<00:06,  1.43profile/s][AutoTuner]: Tuning fp4_gemm:  59%|█████▉    | 13/22 [00:09<00:06,  1.40profile/s][AutoTuner]: Tuning fp4_gemm:  64%|██████▎   | 14/22 [00:09<00:05,  1.38profile/s][AutoTuner]: Tuning fp4_gemm:  68%|██████▊   | 15/22 [00:10<00:05,  1.34profile/s][AutoTuner]: Tuning fp4_gemm:  73%|███████▎  | 16/22 [00:11<00:04,  1.31profile/s][AutoTuner]: Tuning fp4_gemm:  77%|███████▋  | 17/22 [00:12<00:03,  1.28profile/s][AutoTuner]: Tuning fp4_gemm:  82%|████████▏ | 18/22 [00:13<00:03,  1.22profile/s][AutoTuner]: Tuning fp4_gemm:  86%|████████▋ | 19/22 [00:14<00:02,  1.17profile/s][AutoTuner]: Tuning fp4_gemm:  91%|█████████ | 20/22 [00:15<00:01,  1.14profile/s][AutoTuner]: Tuning fp4_gemm:  95%|█████████▌| 21/22 [00:16<00:00,  1.02profile/s][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 22/22 [00:18<00:00,  1.34s/profile][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 22/22 [00:18<00:00,  1.19profile/s]
+2026-10-23 17:09:23,139 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+/usr/local/lib/python3.12/dist-packages/triton/language/core.py:2284: UserWarning: tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.
+  warn("tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.")
+(Worker_TP1 pid=3448) INFO 10-23 17:09:40 [breakable_cudagraph.py:294] Breakable CUDA graph enabled
+(Worker_TP1 pid=3448) INFO 10-23 17:10:12 [speculator.py:147] Capturing model for DFlash2 speculator...
+(Worker_TP1 pid=3448) INFO 10-23 17:10:14 [model_runner.py:1059] Graph capturing finished in 35 secs, took 2.28 GiB
+(Worker_TP1 pid=3448) INFO 10-23 17:10:14 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=3448) WARNING 10-23 17:10:21 [jit_monitor.py:140] Triton kernel JIT compilation during inference: BuildPrefillChunkMetadataKernel.kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:10:21 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _kpool_tail_seed_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:10:22 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _prepare_dflash_inputs_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:10:22 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _compute_local_logits_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:10:22 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _rejection_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:10:22 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _resample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:10:22 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _accumulate_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:10:27 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:10:27 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_step_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:10:28 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_mask_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:11:14 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _select_topk_rows_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:12:59 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _refit_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:13:17 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:14:07 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _causal_conv1d_update_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP1 pid=3448) WARNING 10-23 17:14:08 [jit_monitor.py:140] Triton kernel JIT compilation during inference: fused_recurrent_gated_delta_rule_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.

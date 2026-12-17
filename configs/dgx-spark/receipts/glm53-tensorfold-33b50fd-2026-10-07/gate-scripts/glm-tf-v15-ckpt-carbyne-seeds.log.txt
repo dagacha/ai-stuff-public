@@ -1,0 +1,40 @@
+== Sun Oct  4 11:51:26 PM BST 2026 vulcanbench v1-carbyne c1 seed 101
+running suite v1-carbyne with openai:GLM-5.3-Flash-EXL3 ...
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+openai:GLM-5.3-Flash-EXL3: pass@1=0.8182±0.0842 pass@1=0.8182 over 22 tasks (22 
+runs)  avg_total=0.8343 cost=$None
+== Mon Oct  5 12:02:49 AM BST 2026 vulcanbench v1-carbyne c1 seed 202
+running suite v1-carbyne with openai:GLM-5.3-Flash-EXL3 ...
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+openai:GLM-5.3-Flash-EXL3: pass@1=0.9091±0.0627 pass@1=0.9091 over 22 tasks (22 
+runs)  avg_total=0.8956 cost=$None
+== Mon Oct  5 12:15:48 AM BST 2026 vulcanbench v1-carbyne c1 seed 303
+running suite v1-carbyne with openai:GLM-5.3-Flash-EXL3 ...
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no recognized source files changed)
+[vulcanbench] WARNING: security score is None (no recognized source files changed)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+[vulcanbench] WARNING: quality score is None (no quality analyzer available for changed languages)
+[vulcanbench] WARNING: security score is None (no security scanner available for changed languages)
+openai:GLM-5.3-Flash-EXL3: pass@1=0.7727±0.0914 pass@1=0.7727 over 22 tasks (22 
+runs)  avg_total=0.8103 cost=$None
+== Mon Oct  5 12:27:32 AM BST 2026 SEEDS DONE

@@ -1,0 +1,6 @@
+WORKER1=dgx@10.10.2.2
+WORKER2=dgx@10.10.0.2
+MODEL_HOST_DIR=/home/dgx/models/glm-5.3-flash-nvfp4-tp3
+DFLASH_HOST_DIR=/home/dgx/models/glm-5.3-flash-dflash2-tp3
+KV_CACHE_MEMORY=17179869184
+SERVED_NAME=GLM-5.3-Flash-EXL3

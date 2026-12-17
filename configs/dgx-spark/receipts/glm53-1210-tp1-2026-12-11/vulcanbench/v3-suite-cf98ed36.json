@@ -1,0 +1,276 @@
+{
+  "suite_id": "suite-cf98ed36",
+  "suite": "v3",
+  "model": "openai:GLM-5.3-Flash",
+  "effort": null,
+  "experiment_id": null,
+  "repeat": 1,
+  "max_concurrency": 1,
+  "max_cost": null,
+  "spent_usd": 0.0,
+  "cost_unknown": false,
+  "started_at": "2026-12-11T03:11:02.920815+00:00",
+  "finished_at": "2026-12-11T06:49:41.586964+00:00",
+  "n_tasks": 23,
+  "n_runs": 23,
+  "n_skipped": 0,
+  "only_missing": false,
+  "covered_cached": [],
+  "tasks": [
+    {
+      "task_id": "oss-aiohttp-upgrade-deferred",
+      "run_id": "oss-aiohttp-upgrade-deferred-3d578857",
+      "total": 0.7742,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 1021.18,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-chi-readfrom-tee-doublecount",
+      "run_id": "oss-chi-readfrom-tee-doublecount-241f1f12",
+      "total": 0.9438,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 90.638,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-cobra-noduplicateargs",
+      "run_id": "oss-cobra-noduplicateargs-72a4a158",
+      "total": 0.9413,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 45.852,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-flask-teardown-robust",
+      "run_id": "oss-flask-teardown-robust-f8c6f639",
+      "total": 0.505,
+      "functional": 0.6667,
+      "cost_usd": null,
+      "duration_s": 1143.643,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-hono-client-header-merge",
+      "run_id": "oss-hono-client-header-merge-fdff804b",
+      "total": 0.9109,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 208.585,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-hono-request-bytes",
+      "run_id": "oss-hono-request-bytes-0eaec3a6",
+      "total": 0.9069,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 294.061,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-itertools-strip-prefix",
+      "run_id": "oss-itertools-strip-prefix-39027f8a",
+      "total": 0.8333,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 717.789,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-jiff-date-day-lt1",
+      "run_id": "oss-jiff-date-day-lt1-76daf939",
+      "total": 0.8634,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 69.684,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-jiff-signdur-panic",
+      "run_id": "oss-jiff-signdur-panic-ec976269",
+      "total": 0.8333,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 224.615,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-jiff-strftime-negpad",
+      "run_id": "oss-jiff-strftime-negpad-7c445d7c",
+      "total": 0.8333,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 1607.331,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-more-itertools-interleave-empty",
+      "run_id": "oss-more-itertools-interleave-empty-0975831b",
+      "total": 0.8201,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 31.29,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-networkx-leiden-communities",
+      "run_id": "oss-networkx-leiden-communities-4bb26558",
+      "total": 0.0,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 1806.14,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-packaging-range-prerelease-policy",
+      "run_id": "oss-packaging-range-prerelease-policy-da3efb6e",
+      "total": 0.8409,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 258.374,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-pennylane-trotter-fragmented",
+      "run_id": "oss-pennylane-trotter-fragmented-66a95175",
+      "total": 0.0,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 939.807,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-pflag-uintslice-hex",
+      "run_id": "oss-pflag-uintslice-hex-1cb09c2a",
+      "total": 0.9638,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 37.652,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-semver-inc-dotted-prerelease",
+      "run_id": "oss-semver-inc-dotted-prerelease-05af4c84",
+      "total": 0.0277,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 742.67,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-semver-truncate",
+      "run_id": "oss-semver-truncate-633dc3da",
+      "total": 0.9325,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 147.544,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-semver-xrange-order",
+      "run_id": "oss-semver-xrange-order-4c2f03b1",
+      "total": 0.0,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 1205.204,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-sqlglot-canonicalize-internal-names",
+      "run_id": "oss-sqlglot-canonicalize-internal-names-c5162947",
+      "total": 0.0,
+      "functional": 0.0,
+      "cost_usd": null,
+      "duration_s": 1085.526,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-sqlglot-iso8601-nanos",
+      "run_id": "oss-sqlglot-iso8601-nanos-bae9b951",
+      "total": 0.8054,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 212.525,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-sqlglot-qualify-lateral-star",
+      "run_id": "oss-sqlglot-qualify-lateral-star-ed323126",
+      "total": 0.8449,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 690.492,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-zod-invert-codec",
+      "run_id": "oss-zod-invert-codec-0a5ecd06",
+      "total": 0.8889,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 387.857,
+      "effort": null,
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-zod-proto-catchall",
+      "run_id": "oss-zod-proto-catchall-dc782710",
+      "total": 0.9175,
+      "functional": 1.0,
+      "cost_usd": null,
+      "duration_s": 144.728,
+      "effort": null,
+      "experiment_id": null
+    }
+  ],
+  "errors": [],
+  "skipped": [],
+  "aggregate": [
+    {
+      "model": "openai:GLM-5.3-Flash",
+      "n_tasks": 23,
+      "n_runs": 23,
+      "repeats": 1.0,
+      "solved": 17,
+      "pass_at_1": 0.7391,
+      "pass_at_1_stderr": 0.0936,
+      "pass_at_k": 0.7391,
+      "avg_total": 0.669,
+      "avg_total_stderr": 0.0769,
+      "total_tokens": 4265888,
+      "total_cost": null,
+      "cost_known": false,
+      "avg_duration_s": 570.1386,
+      "avg_functional": 0.7681,
+      "avg_quality": 0.8553,
+      "avg_security": 0.8,
+      "avg_efficiency": 0.179,
+      "avg_human_like": null
+    }
+  ]
+}

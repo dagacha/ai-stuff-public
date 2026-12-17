@@ -1,10 +1,17 @@
 #!/bin/bash
 # Shared launch constants for the MSI vLLM / bridge scripts.
 # Keep production and rollback separate, but make the repeated literals live here.
+#
+# Required configuration (no default): MSI_BRIDGE_UPSTREAM_HOST — the upstream
+# host of the Tailscale/LAN bridge (e.g. your LAN or Tailscale address), e.g.
+# MSI_BRIDGE_UPSTREAM_HOST=192.168.1.10. Set it in the environment of the
+# user manager before starting the bridge service (systemctl --user set-environment).
 
 MSI_PUBLIC_PORT=8100
 MSI_INTERNAL_PORT=8101
-MSI_BRIDGE_UPSTREAM_HOST=100.<tailscale-ip-1>
+# Optional at source time: the scripts that need it (vllm-bridge.sh, start-vllm.sh)
+# require it at run time and fail with a clear message if unset.
+MSI_BRIDGE_UPSTREAM_HOST=${MSI_BRIDGE_UPSTREAM_HOST:-}
 MSI_BRIDGE_UPSTREAM_PORT=8101
 
 MSI_OFFICIAL_MODEL=nvidia/Qwen3.6-27B-NVFP4

@@ -1,0 +1,164 @@
+
+
+  Mia's TensorFold Start Script
+  Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP · 5 x 262144 tokens · int8 KV · port 8889
+
+[1/5] Setup: image and checkpoint
+[start.sh] Not ready yet: running scripts/prepare.sh (the first time this pulls the image and downloads ~106 GiB)
+[prepare.sh] Preflight checks
+GPU 0: NVIDIA GB10 (UUID: GPU-b864f096-5ff0-919e-314c-19dea0dde1d1)
+[prepare.sh] Disk: 2366 GB free under /home/dgx/.cache/huggingface
+[prepare.sh] Pulling the prebuilt image ghcr.io/miaai-lab/qwen3.8-flash-next-single-dgx-spark-tensorfold:v0.6.1-797af1d9df4d (~11 GB; PULL=0 builds instead)
+v0.6.1-797af1d9df4d: Pulling from miaai-lab/qwen3.8-flash-next-single-dgx-spark-tensorfold
+c772ddc80b61: Already exists
+4f4fb700ef54: Already exists
+b0bd208fb06a: Already exists
+4f4fb700ef54: Already exists
+0ecb6de639ce: Already exists
+9f5a51a63d2c: Already exists
+fefff4bbbabd: Already exists
+61ee9db593ea: Already exists
+4447a17025d9: Already exists
+9afa6703f2c2: Already exists
+f0ad8f472901: Already exists
+34be791b8780: Already exists
+1dc62458ad02: Already exists
+3dfa91366c34: Already exists
+6af4f0233830: Already exists
+4f4fb700ef54: Already exists
+4f4fb700ef54: Already exists
+043fb6406ac9: Already exists
+e545e0799b9f: Already exists
+0f4a9e6431b7: Already exists
+4f4fb700ef54: Already exists
+4f4fb700ef54: Already exists
+4f4fb700ef54: Already exists
+31124fc0d3c2: Already exists
+7b1219d3bec1: Already exists
+4f4fb700ef54: Already exists
+4f4fb700ef54: Already exists
+1e84aff5f694: Already exists
+44ba327b5f8a: Already exists
+72df078234af: Already exists
+4f4fb700ef54: Already exists
+4f4fb700ef54: Already exists
+4905e5367aae: Already exists
+69a763e1165e: Already exists
+d2f4a9064b95: Already exists
+e6b6a925ccae: Already exists
+331aca653406: Already exists
+645cdaf8d947: Already exists
+c1883178a8c3: Already exists
+512a808022ef: Already exists
+4f4fb700ef54: Already exists
+a7aab27a09ec: Already exists
+5975c64a294c: Already exists
+4e82c8a39c97: Already exists
+410058a2fbc3: Already exists
+1e9bb08bd607: Already exists
+20672cc2b92c: Already exists
+e45fef730e42: Already exists
+4f4fb700ef54: Already exists
+1d8889397be9: Already exists
+f95e18f362f1: Already exists
+4f4fb700ef54: Already exists
+5748398cf797: Already exists
+5add1e4bcb79: Already exists
+7f8640f7cd7b: Already exists
+dd2c3573bfa7: Already exists
+ec60c1632083: Already exists
+cfc35d1c232e: Already exists
+efb1f9c37d01: Already exists
+f2f796b3ac16: Already exists
+84a5b2df3662: Already exists
+01ae8d35a85a: Already exists
+4f4fb700ef54: Already exists
+5f61d4772303: Already exists
+02280d2b62f0: Already exists
+ca1255d1f22e: Already exists
+4f4fb700ef54: Already exists
+9e672b4f1536: Pulling fs layer
+08093c96c222: Pulling fs layer
+2d5fac29a79f: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Waiting
+08093c96c222: Download complete
+2d5fac29a79f: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+9e672b4f1536: Verifying Checksum
+9e672b4f1536: Download complete
+9e672b4f1536: Pull complete
+08093c96c222: Pull complete
+2d5fac29a79f: Pull complete
+4f4fb700ef54: Pull complete
+Digest: sha256:667693ccd7eea95d365ee5a17eed97067e13deb131a6e61fbbbbe6f69d0ebc69
+Status: Downloaded newer image for ghcr.io/miaai-lab/qwen3.8-flash-next-single-dgx-spark-tensorfold:v0.6.1-797af1d9df4d
+ghcr.io/miaai-lab/qwen3.8-flash-next-single-dgx-spark-tensorfold:v0.6.1-797af1d9df4d
+[prepare.sh] Using ghcr.io/miaai-lab/qwen3.8-flash-next-single-dgx-spark-tensorfold:v0.6.1-797af1d9df4d as tensorfold-qwen38:v0.6.1
+[prepare.sh] Image tensorfold-qwen38:v0.6.1 already built with patches 797af1d9df4d (use --rebuild to force)
+tensorfold 0.6.1
+[prepare.sh] Downloading Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP into /home/dgx/.cache/huggingface/hub (resumes if interrupted)
+Hint: A new version of huggingface_hub (2.1.1) is available! You are using version 1.22.0.
+To update, run: hf update
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/home/dgx/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/2b170fa6309d5d1ee380b35636075fac7945f286
+[tensorfold] downloading Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP from Hugging Face
+Fetching 35 files:   0%|          | 0/35 [00:00<?, ?it/s]Fetching 35 files: 100%|██████████| 35/35 [00:00<00:00, 4986.27it/s]
+Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP: 113.2 GB in /root/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/2b170fa6309d5d1ee380b35636075fac7945f286 [Qwen3.8 Flash Next (qwen4_exp)]
+[prepare.sh] Checkpoint: /home/dgx/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/2b170fa6309d5d1ee380b35636075fac7945f286/ (106G)
+[prepare.sh] Verifying checkpoint with tensorfold info
+model_type   qwen4_exp
+family       Qwen3.8 Flash Next (tensorfold.families.qwen4_exp)
+engine       MLX lane engine, CUDA engine
+kernels      qwen/flash_next/v1
+num_hidden_layers 48
+hidden_size  2560
+num_experts  512
+num_experts_per_tok 10
+vocab_size   248320
+max_position_embeddings 262144
+quantization MLX 4-bit, groups of 32
+runs on      Apple Silicon (MLX), NVIDIA GPUs (CUDA)
+sampling     {'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}
+[prepare.sh] Done. Start the server with ./start.sh (port 8889).
+[prepare.sh] The first start compiles CUDA kernels for GB10 (a few minutes); they are cached in /home/dgx/.cache/tensorfold-qwen38.
+[2/5] Checks: arguments, previous server, port, memory
+[stop.sh] Stopping qwen38-flash-next-tf (up to 30s)
+[stop.sh] Stopped and removed qwen38-flash-next-tf; its GPU memory is free again
+[start.sh] Arguments OK, port 8889 free, 115 GiB memory available
+[3/5] Launch: container qwen38-flash-next-tf
+[start.sh] tensorfold serve Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP --host 0.0.0.0 --port 8889 --name Qwen3.8-Flash-Next --parallel 5 --context 262144 --kv-dtype int8 --mtp-drafts 6 --mtp-confidence 0.60 --temperature 1.0 --top-p 0.95 --top-k 20 --max-tokens 32768 --ple-on-ssd --vision --vision-max-images 50 --thinking
+[4/5] Loading: ~75 GiB of weights (~2.5 min; the very first start also compiles CUDA kernels)
+  │ GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+  │ (found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+  │ and the Product-Specific Terms for NVIDIA AI Products
+  │ (found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+  │ [tensorfold] loading Qwen3.8-Flash-Next: Qwen3.8 Flash Next (qwen4_exp) on CUDA
+  │ [tensorfold] CUDA rank 0 startup estimate 85.39 GiB within 113.22 GiB; native 262144, allocated prompt/reply window 262144, cache slots 262151
+  │ [tensorfold] building CUDA extension tensorfold_experts_v7 (first start after an install or update; later starts reuse it)
+  ⋯ 15s elapsed, 6.9 of ~85.39 GiB on the GPU
+  ⋯ 30s elapsed, 6.9 of ~85.39 GiB on the GPU
+  ⋯ 45s elapsed, 76.1 of ~85.39 GiB on the GPU
+  │ [tensorfold] vision: image and video input, a 0.84 GiB tower with 0.00 GiB of workspace reserved
+  │ [tensorfold] HC fusion self-check on cuda:0: passed; enabled
+  │ [tensorfold] building CUDA extension tensorfold_qmm_v5 (first start after an install or update; later starts reuse it)
+  ⋯ 61s elapsed, 79.1 of ~85.39 GiB on the GPU
+  │ [tensorfold] HC upmix self-check on cuda:0: passed; enabled
+  │ [tensorfold] building CUDA extension tensorfold_qwen4_exp_gdn_io (first start after an install or update; later starts reuse it)
+  ⋯ 76s elapsed, 79.2 of ~85.39 GiB on the GPU
+  │ [tensorfold] building CUDA extension tensorfold_gdn_v2 (first start after an install or update; later starts reuse it)
+  ⋯ 91s elapsed, 79.2 of ~85.39 GiB on the GPU
+  │ [tensorfold] Flash Next on CUDA: 1 to 6 MTP drafts a round, a chain stops before a later draft under 60%; up to 5 streams, each growing to 262144 prompt/reply tokens while memory lasts (30.3 GiB free for their caches, 4.47 GiB for one at the full window), eager; int8 KV cache (fp16 scale per 32 values); n-gram tables read from SSD at each lookup; 0 decode graphs captured; idle prompt pieces 2048 rows; prompt kernels warmed in 55.9s
+  │ [tensorfold] serving Qwen3.8-Flash-Next at http://0.0.0.0:8889/v1 on CUDA (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: on; prompts: bf16 activations; context: 262144; loaded in 104.7s)
+[start.sh] Server answered after 106s
+[5/5] Smoke test: one chat completion
+[start.sh] OK: 24 tokens, 0.4752 s
+
+  ✔ Qwen3.8-Flash-Next is now LIVE! on port 8889
+
+    API      http://10.10.0.1:8889/v1   (model: Qwen3.8-Flash-Next)
+    Logs     docker logs -f qwen38-flash-next-tf
+    Restart  ./start.sh restart
+    Stop     ./stop.sh
+

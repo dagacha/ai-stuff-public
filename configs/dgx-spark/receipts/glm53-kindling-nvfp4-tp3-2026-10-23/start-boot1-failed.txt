@@ -1,0 +1,2 @@
+glm-kindling: rank order ok (WORKER2 = rank 1)
+glm-kindling: head container gone during boot

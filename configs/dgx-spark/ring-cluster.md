@@ -1,18 +1,15 @@
 # 3× DGX Spark ring cluster (CX7 direct-connect)
 
-**Status:** active — verified 2026-09-12 (`verify-ring.sh` reports `all 14 checks OK`);
-**GLM-5.3-Flash serves TP=3 on all three nodes since 2026-09-15** (DSpark env
-repointed but not yet booted on the ring).
+**Status:** active — verified 2026-09-12 (`verify-ring.sh` reports `all 14 checks OK`).
+The September serving layout below is historical. Since October 1, [TensorFold](glm-5.3-flash-exl3-tensorfold.md) uses gn100 and gx10 as its two ranks. The head proxies client traffic.
 
 Runbook for the three-node ring built on 2026-09-11 from NVIDIA's
 [connect-three-sparks](https://github.com/NVIDIA/dgx-spark-playbooks/tree/main/nvidia/connect-three-sparks)
 playbook: `spark-head` (Node1), `gn100-worker` (Node2) and `spark-indie`
-(Node3, an ASUS Ascent GX10). **GLM-5.3-Flash TP=3 is the serving job on
-this ring** since 2026-09-15: the head is rank 0, the indie is rank 1 and the
-worker is rank 2 ([`glm-5.3-flash-exl3.md` → TP=3](glm-5.3-flash-exl3.md#tp3-on-the-3-node-ring-2026-09-15-restart-2026-09-18)).
-The indie's own single-node stack (Qwen3.8-Flash-Next) is stopped while TP=3
-holds its GB10. Before 09-15 serving was 2-node TP=2 on head+worker with the
-indie as a fabric participant only; that layout remains the fallback.
+(Node3, an ASUS Ascent GX10). **GLM-5.3-Flash served TP=3 on this ring** from September 15 until October 1. The head was rank 0, the indie was rank 1 and the
+worker was rank 2 ([`glm-5.3-flash-exl3.md` → TP=3](glm-5.3-flash-exl3.md#tp3-on-the-3-node-ring-2026-09-15-restart-2026-09-18)).
+The indie's own single-node stack (Qwen3.8-Flash-Next) was stopped while TP=3 held its GB10. Before 09-15 serving was 2-node TP=2 on head+worker with the
+indie as a fabric participant only.
 
 Files: [`ring-cluster/`](ring-cluster/) — per-node netplan, apply/verify
 scripts, the env repoint script, the NCCL build + ring test runners, and the

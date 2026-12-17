@@ -1,0 +1,14 @@
+# new-v1.5 2026-10-05 10:19:03 BST http://127.0.0.1:8888/v1/chat/completions
+new-v1.5 rep=0 tok=7881 cached=0 prefill_s=4.0855 tok_s=1929.0 wall_s=4.2
+new-v1.5 rep=0 tok=31435 cached=0 prefill_s=16.215 tok_s=1938.6 wall_s=16.3
+new-v1.5 rep=0 tok=125708 cached=0 prefill_s=70.5699 tok_s=1781.3 wall_s=70.9
+new-v1.5 rep=0 tok=194828 cached=0 prefill_s=117.3094 tok_s=1660.8 wall_s=117.9
+new-v1.5 rep=1 tok=7862 cached=0 prefill_s=4.1506 tok_s=1894.2 wall_s=4.2
+new-v1.5 rep=1 tok=31450 cached=0 prefill_s=16.4503 tok_s=1911.8 wall_s=16.6
+new-v1.5 rep=1 tok=125632 cached=0 prefill_s=70.7377 tok_s=1776.0 wall_s=71.1
+new-v1.5 rep=1 tok=194813 cached=0 prefill_s=117.311 tok_s=1660.7 wall_s=117.8
+new-v1.5 rep=2 tok=7881 cached=0 prefill_s=4.1141 tok_s=1915.6 wall_s=4.2
+new-v1.5 rep=2 tok=31462 cached=0 prefill_s=16.4586 tok_s=1911.6 wall_s=16.6
+new-v1.5 rep=2 tok=125644 cached=0 prefill_s=70.8803 tok_s=1772.6 wall_s=71.2
+new-v1.5 rep=2 tok=194902 cached=0 prefill_s=117.2891 tok_s=1661.7 wall_s=117.8
+# new-v1.5 done 2026-10-05 10:29:32 BST

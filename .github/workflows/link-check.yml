@@ -15,3 +15,13 @@ jobs:
           python-version: '3.12'
       - name: Check relative markdown links
         run: python3 scripts/check-links.py
+      - name: Run release-check tests
+        run: |
+          python3 -m unittest discover -v -s scripts/tests -p 'test_public_hygiene.py'
+          python3 -m unittest discover -v -s scripts/tests -p 'test_win_deploy.py'
+      - name: Check shell syntax
+        shell: bash
+        run: |
+          git ls-files -z '*.sh' | while IFS= read -r -d '' script; do
+            bash -n "$script"
+          done

@@ -1,6 +1,6 @@
 # Gemma 4 31B QAT on llama.cpp (MSI / RTX 5090 box)
 
-**Status:** active — verified 2026-09-02
+**Status:** historical Gemma deployment, verified 2026-09-02. See the [production EXL3 runbook](qwen38-exl3-canary/README.md).
 
 Build and serving notes for running **Gemma 4 31B QAT** via `llama.cpp` on the
 Windows + WSL2 box (Ubuntu-24.04, user `<user>`, single RTX 5090 / 32 GB).
@@ -149,8 +149,7 @@ vLLM four-pillar pattern in [`connection-llm-setup.md`](./connection-llm-setup.m
     watchdog that runs every 2 min (`OnBootSec=4min`, `OnUnitActiveSec=2min`). See
     **Self-healing / stability** below.
 - **Port 8100** is the proven tailnet-ACL-allowed port (8000 is silently dropped
-  by the ACL). Shared with the disabled vLLM bridge — re-enabling vLLM would
-  collide on 8100 **and** the GPU. To switch back:
+  by the ACL). Production EXL3 now uses the shared bridge on this port. The following historical command switched from Gemma to vLLM. Running it today can stop EXL3 because the two backend units conflict:
   `systemctl --user disable --now gemma gemma-bridge && systemctl --user enable --now vllm vllm-bridge`.
 - **VM keepalive:** the `WSL-Pin` Task Scheduler task (`wsl-pin.vbs` → a
   persistent `wsl.exe … exec sleep infinity`) + `loginctl enable-linger <user>`.

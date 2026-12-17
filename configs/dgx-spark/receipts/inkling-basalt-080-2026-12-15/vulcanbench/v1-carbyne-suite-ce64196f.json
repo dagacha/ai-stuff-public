@@ -1,0 +1,853 @@
+{
+  "suite_id": "suite-ce64196f",
+  "suite": "v1-carbyne",
+  "model": "pi:local/inkling-2-mini-basalt",
+  "effort": "low",
+  "experiment_id": null,
+  "repeat": 1,
+  "max_concurrency": 1,
+  "max_cost": null,
+  "spent_usd": 0.0,
+  "budget_accounted_usd": 0.0,
+  "spend_basis": "api-equivalent pricing; not subscription cash or quota",
+  "cost_unknown": false,
+  "started_at": "2026-12-15T23:28:52.135729+00:00",
+  "finished_at": "2026-12-15T23:43:25.407807+00:00",
+  "n_tasks": 22,
+  "n_runs": 22,
+  "n_skipped": 0,
+  "n_infra_retries": 0,
+  "infra_retries": [],
+  "only_missing": false,
+  "covered_cached": [],
+  "tasks": [
+    {
+      "task_id": "carbyne-add-months",
+      "run_id": "carbyne-add-months-6bb14793",
+      "total": 0.9527,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 416.213,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-atomic-transfer",
+      "run_id": "carbyne-atomic-transfer-d7259911",
+      "total": 0.5865,
+      "functional": 0.6,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 36.604,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-batch-fetch",
+      "run_id": "carbyne-batch-fetch-17e926e4",
+      "total": 0.1301,
+      "functional": 0.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 18.243,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-bisect-leftmost",
+      "run_id": "carbyne-bisect-leftmost-b293d09c",
+      "total": 0.9648,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 14.764,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-csv-quote",
+      "run_id": "carbyne-csv-quote-7c517f9c",
+      "total": 0.963,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 16.605,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-dedup-order",
+      "run_id": "carbyne-dedup-order-2e215544",
+      "total": 0.9676,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 13.517,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-defensive-copy",
+      "run_id": "carbyne-defensive-copy-dda7f4b5",
+      "total": 0.9353,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 20.493,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-floordiv-bucket",
+      "run_id": "carbyne-floordiv-bucket-99f4d427",
+      "total": 0.1287,
+      "functional": 0.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 44.192,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-format-duration",
+      "run_id": "carbyne-format-duration-d1b0e9fb",
+      "total": 0.9614,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 17.58,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-getorcreate-race",
+      "run_id": "carbyne-getorcreate-race-7e4160fc",
+      "total": 0.9438,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 38.025,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-idempotent-charge",
+      "run_id": "carbyne-idempotent-charge-2e2e6b57",
+      "total": 0.9622,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 14.718,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-lru-touch",
+      "run_id": "carbyne-lru-touch-571baba4",
+      "total": 0.13,
+      "functional": 0.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 14.267,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-median-even",
+      "run_id": "carbyne-median-even-c66003ac",
+      "total": 0.9605,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 20.788,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-merge-intervals",
+      "run_id": "carbyne-merge-intervals-69e430f9",
+      "total": 0.9625,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 16.908,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-publish-lock",
+      "run_id": "carbyne-publish-lock-d4093b22",
+      "total": 0.9638,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 21.923,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-rotate-list",
+      "run_id": "carbyne-rotate-list-3d40e553",
+      "total": 0.9542,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 19.858,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-split-remainder",
+      "run_id": "carbyne-split-remainder-f2dcaccd",
+      "total": 0.9566,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 17.049,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-total-order-sort",
+      "run_id": "carbyne-total-order-sort-1cfa1b0f",
+      "total": 0.9553,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 24.364,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-transaction-rollback",
+      "run_id": "carbyne-transaction-rollback-4aa78380",
+      "total": 0.9568,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 17.322,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-truncate-ellipsis",
+      "run_id": "carbyne-truncate-ellipsis-093f02c1",
+      "total": 0.9576,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 22.118,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-tz-aware",
+      "run_id": "carbyne-tz-aware-9e7f9830",
+      "total": 0.9496,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 15.537,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "carbyne-unique-by-first",
+      "run_id": "carbyne-unique-by-first-13b5417f",
+      "total": 0.9565,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 18.376,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    }
+  ],
+  "errors": [],
+  "skipped": [],
+  "aggregate": [
+    {
+      "model": "pi:local/inkling-2-mini-basalt",
+      "execution_harness": "pi",
+      "track": "subscription",
+      "access_mode": "api-metered",
+      "n_tasks": 22,
+      "n_runs": 22,
+      "repeats": 1.0,
+      "solved": 18,
+      "pass_at_1": 0.8182,
+      "pass_at_1_stderr": 0.0842,
+      "pass_at_k": 0.8182,
+      "avg_total": 0.8273,
+      "avg_total_stderr": 0.0628,
+      "total_tokens": 388705,
+      "total_cost": 0.0,
+      "cost_known": true,
+      "total_marginal_cash_usd": 0.0,
+      "marginal_cash_known": true,
+      "total_api_equivalent_cost_usd": 0.0,
+      "api_equivalent_known": true,
+      "avg_duration_s": 39.0665,
+      "avg_functional": 0.8455,
+      "avg_quality": 1.0,
+      "avg_security": null,
+      "avg_efficiency": 0.7318,
+      "avg_human_like": null
+    }
+  ],
+  "source": {
+    "harness": {
+      "root": "/home/<user>/VulcanBench-main",
+      "commit": "49a64e957d745f1bd3bad86f55c1fbb840b4ed2f",
+      "describe": "bench/2026-11-17-gpt62-sol-frontier-v4-dirty",
+      "dirty": true,
+      "dirty_paths": [
+        "harness/agent/loop.py",
+        "harness/agent/pi_agent.py"
+      ]
+    },
+    "tasks": null,
+    "dirty": true,
+    "allow_dirty": true,
+    "suite": {
+      "kind": "in-tree",
+      "id": "v1-carbyne",
+      "display_name": "v1-carbyne",
+      "suites_home": null,
+      "suite_dir": "tasks/v1",
+      "lock_version": null,
+      "lock_digest": null,
+      "frozen_at": null,
+      "n_tasks": 22
+    }
+  }
+}

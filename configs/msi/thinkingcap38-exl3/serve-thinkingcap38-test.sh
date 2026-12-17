@@ -5,8 +5,8 @@
 # is 0.27.1 (the 91/67 baseline lane). If load fails, retry with VLLM_BIN from
 # ~/vllm-nightly2-venv (0.27.2rc1).
 set -euo pipefail
-MODEL_DIR=/home/<user>/models/bottlecapai/ThinkingCap-Qwen3.8-27B-NVFP4A4-AWQ
-VLLM_BIN=${VLLM_BIN:-/home/<user>/unsloth-nvfp4-env/bin/vllm}
+MODEL_DIR=${MODEL_DIR:-$HOME/models/bottlecapai/ThinkingCap-Qwen3.8-27B-NVFP4A4-AWQ}
+VLLM_BIN=${VLLM_BIN:-$HOME/unsloth-nvfp4-env/bin/vllm}
 [[ -x "$VLLM_BIN" ]] || { echo "no vllm at $VLLM_BIN" >&2; exit 1; }
 [[ -f "$MODEL_DIR/config.json" ]] || { echo "no checkpoint at $MODEL_DIR" >&2; exit 1; }
 export MAX_JOBS=4 CUDA_NVCC_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

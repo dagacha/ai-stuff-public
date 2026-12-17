@@ -1,0 +1,1903 @@
+{
+  "suite_id": "suite-ddd7d301",
+  "suite": "v1",
+  "model": "pi:local/inkling-2-mini-basalt",
+  "effort": "low",
+  "experiment_id": null,
+  "repeat": 1,
+  "max_concurrency": 1,
+  "max_cost": null,
+  "spent_usd": 0.0,
+  "budget_accounted_usd": 0.0,
+  "spend_basis": "api-equivalent pricing; not subscription cash or quota",
+  "cost_unknown": false,
+  "started_at": "2026-12-15T23:00:40.346134+00:00",
+  "finished_at": "2026-12-15T23:28:51.886608+00:00",
+  "n_tasks": 52,
+  "n_runs": 52,
+  "n_skipped": 0,
+  "n_infra_retries": 0,
+  "infra_retries": [],
+  "only_missing": false,
+  "covered_cached": [],
+  "tasks": [
+    {
+      "task_id": "go-csv-quoting",
+      "run_id": "go-csv-quoting-3860f0aa",
+      "total": 0.8791,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 43.884,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-lru-cache",
+      "run_id": "go-lru-cache-e5bb1648",
+      "total": 0.9585,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 42.188,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-money-allocate",
+      "run_id": "go-money-allocate-c7513caf",
+      "total": 0.9075,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 44.607,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-parallel-map",
+      "run_id": "go-parallel-map-1c9f3b1c",
+      "total": 0.9467,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 57.786,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-pubsub",
+      "run_id": "go-pubsub-72acbb7b",
+      "total": 0.9033,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 70.711,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-ratelimit",
+      "run_id": "go-ratelimit-4accf9f9",
+      "total": 0.9521,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 53.877,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-slice-batches",
+      "run_id": "go-slice-batches-5de686b8",
+      "total": 0.9286,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 35.048,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-stack-pop-bug",
+      "run_id": "go-stack-pop-bug-b0dde22c",
+      "total": 0.9611,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 38.466,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-ttl-lru-cache",
+      "run_id": "go-ttl-lru-cache-c9d737a1",
+      "total": 0.8863,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 69.25,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "go-worker-pool",
+      "run_id": "go-worker-pool-63186a8e",
+      "total": 0.9014,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 59.919,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-click-choice-brackets",
+      "run_id": "oss-click-choice-brackets-0645e4d3",
+      "total": 0.8698,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 36.702,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-go-errwrap-unwrap",
+      "run_id": "oss-go-errwrap-unwrap-854050a0",
+      "total": 0.9553,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 30.818,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-go-m2-01",
+      "run_id": "oss-go-m2-01-a3787907",
+      "total": 0.963,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 30.707,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-go-m3-04",
+      "run_id": "oss-go-m3-04-235b2feb",
+      "total": 0.9677,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 30.173,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-go-metrics-labels",
+      "run_id": "oss-go-metrics-labels-b91326e1",
+      "total": 0.9436,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 34.351,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-inflection-titleize",
+      "run_id": "oss-inflection-titleize-3ed4c391",
+      "total": 0.9007,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 20.718,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-more-itertools-iter-index",
+      "run_id": "oss-more-itertools-iter-index-7563603c",
+      "total": 0.8768,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 18.884,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-pilot-acme-retry",
+      "run_id": "oss-pilot-acme-retry-7d3e640b",
+      "total": 0.9512,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 15.394,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-py-config-merge",
+      "run_id": "oss-py-config-merge-23f2c7c9",
+      "total": 0.9447,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 13.733,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-py-ledger-rounding",
+      "run_id": "oss-py-ledger-rounding-bfe6c4cb",
+      "total": 0.9598,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 15.538,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-py-m2-00",
+      "run_id": "oss-py-m2-00-7c8d94f6",
+      "total": 0.9479,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 15.306,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-py-m3-00",
+      "run_id": "oss-py-m3-00-0c21eb5d",
+      "total": 0.9585,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 13.52,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-ts-router-params",
+      "run_id": "oss-ts-router-params-56c22370",
+      "total": 0.9707,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 16.073,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-ts-validate-coerce",
+      "run_id": "oss-ts-validate-coerce-c9044d5a",
+      "total": 0.9646,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 14.3,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-ty-m2-02",
+      "run_id": "oss-ty-m2-02-9122d851",
+      "total": 0.9751,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 13.709,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "oss-ty-m3-05",
+      "run_id": "oss-ty-m3-05-e6c1267a",
+      "total": 0.9676,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 13.959,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-bytecode-vm",
+      "run_id": "py-bytecode-vm-08f73ed6",
+      "total": 0.91,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 34.774,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-config-parse",
+      "run_id": "py-config-parse-b712c83e",
+      "total": 0.8994,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 36.804,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-csv-export-feature",
+      "run_id": "py-csv-export-feature-95c2e308",
+      "total": 0.9574,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 18.563,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-event-ledger",
+      "run_id": "py-event-ledger-5d544700",
+      "total": 0.9355,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 22.4,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-expr-eval",
+      "run_id": "py-expr-eval-7de75d59",
+      "total": 0.8793,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 30.393,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-extract-pricing",
+      "run_id": "py-extract-pricing-46ec5293",
+      "total": 0.9488,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 18.332,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-jsonpointer",
+      "run_id": "py-jsonpointer-98f9e3ed",
+      "total": 0.9376,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 23.192,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-paginate-cursor",
+      "run_id": "py-paginate-cursor-eaf6c68b",
+      "total": 0.8783,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 22.321,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-reactive-sheet",
+      "run_id": "py-reactive-sheet-536e9653",
+      "total": 0.9121,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 31.728,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-retry-refactor",
+      "run_id": "py-retry-refactor-bc1c5594",
+      "total": 0.9309,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 18.498,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-semver-compare",
+      "run_id": "py-semver-compare-73f58b73",
+      "total": 0.9033,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 31.329,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-sliding-window-max",
+      "run_id": "py-sliding-window-max-6964951d",
+      "total": 0.9636,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 15.174,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-textdiff",
+      "run_id": "py-textdiff-e9a2179f",
+      "total": 0.9503,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 21.873,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-topo-sort-cycle",
+      "run_id": "py-topo-sort-cycle-7979d7c1",
+      "total": 0.9455,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 18.482,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-ttl-cache-expiry",
+      "run_id": "py-ttl-cache-expiry-fb8e5f23",
+      "total": 0.9557,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 15.033,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-txn-kvstore",
+      "run_id": "py-txn-kvstore-cf31d147",
+      "total": 0.9196,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 26.343,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "py-url-normalize",
+      "run_id": "py-url-normalize-e5c97aa5",
+      "total": 0.7112,
+      "functional": 0.8,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 196.645,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "rs-borrow-split",
+      "run_id": "rs-borrow-split-a6273912",
+      "total": 0.0455,
+      "functional": 0.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 52.587,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "rs-feature-gate",
+      "run_id": "rs-feature-gate-58e15272",
+      "total": 0.9251,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 18.57,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-debounce",
+      "run_id": "ts-debounce-1bfdbe97",
+      "total": 0.9027,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 28.247,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-deep-merge",
+      "run_id": "ts-deep-merge-1c6fc456",
+      "total": 0.9019,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 31.04,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-event-emitter",
+      "run_id": "ts-event-emitter-934fdfa4",
+      "total": 0.9027,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 23.579,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-querystring-bug",
+      "run_id": "ts-querystring-bug-8c518ae2",
+      "total": 0.9418,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 17.48,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-retry-backoff",
+      "run_id": "ts-retry-backoff-cec60154",
+      "total": 0.9582,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 17.426,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-schema-validate",
+      "run_id": "ts-schema-validate-632862f4",
+      "total": 0.9506,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 16.718,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    },
+    {
+      "task_id": "ts-state-machine",
+      "run_id": "ts-state-machine-0688b2a4",
+      "total": 0.9027,
+      "functional": 1.0,
+      "cost_usd": 0.0,
+      "execution_harness": "pi",
+      "track": "subscription",
+      "economics": {
+        "billing_mode": "api-metered",
+        "cost_basis": "metered-api-pricing",
+        "marginal_cash_usd": 0.0,
+        "overage_cash_usd": null,
+        "grading_cash_usd": 0.0,
+        "grading_api_equivalent_usd": 0.0,
+        "plan_name": null,
+        "plan_fee_usd": null,
+        "allocated_plan_cost_usd": null,
+        "api_equivalent_cost_usd": 0.0,
+        "cli_reported_cost_usd": null,
+        "quota": null,
+        "measurement_quality": {
+          "marginal_cash_usd": "provider-priced",
+          "api_equivalent_cost_usd": "provider-priced"
+        }
+      },
+      "duration_s": 20.075,
+      "effort": {
+        "requested": "low",
+        "provider": "pi",
+        "provider_value": "low",
+        "supported": true
+      },
+      "experiment_id": null
+    }
+  ],
+  "errors": [],
+  "skipped": [],
+  "aggregate": [
+    {
+      "model": "pi:local/inkling-2-mini-basalt",
+      "execution_harness": "pi",
+      "track": "subscription",
+      "access_mode": "api-metered",
+      "n_tasks": 52,
+      "n_runs": 52,
+      "repeats": 1.0,
+      "solved": 50,
+      "pass_at_1": 0.9615,
+      "pass_at_1_stderr": 0.0269,
+      "pass_at_k": 0.9615,
+      "avg_total": 0.9098,
+      "avg_total_stderr": 0.0179,
+      "total_tokens": 2069150,
+      "total_cost": 0.0,
+      "cost_known": true,
+      "total_marginal_cash_usd": 0.0,
+      "marginal_cash_known": true,
+      "total_api_equivalent_cost_usd": 0.0,
+      "api_equivalent_known": true,
+      "avg_duration_s": 31.8698,
+      "avg_functional": 0.9769,
+      "avg_quality": 1.0,
+      "avg_security": 1.0,
+      "avg_efficiency": 0.5518,
+      "avg_human_like": null
+    }
+  ],
+  "source": {
+    "harness": {
+      "root": "/home/<user>/VulcanBench-main",
+      "commit": "49a64e957d745f1bd3bad86f55c1fbb840b4ed2f",
+      "describe": "bench/2026-11-17-gpt62-sol-frontier-v4-dirty",
+      "dirty": true,
+      "dirty_paths": [
+        "harness/agent/loop.py",
+        "harness/agent/pi_agent.py"
+      ]
+    },
+    "tasks": null,
+    "dirty": true,
+    "allow_dirty": true,
+    "suite": {
+      "kind": "in-tree",
+      "id": "v1",
+      "display_name": "v1",
+      "suites_home": null,
+      "suite_dir": "tasks/v1",
+      "lock_version": null,
+      "lock_digest": null,
+      "frozen_at": null,
+      "n_tasks": 52
+    }
+  }
+}

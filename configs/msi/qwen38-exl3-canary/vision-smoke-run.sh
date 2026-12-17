@@ -2,8 +2,8 @@
 # Runs the EXL3 vision smoke arms with production stopped, then restores
 # whichever production service was active. Logs to ~/runs/qwen38-exl3-vision-*.
 set -uo pipefail
-KIT=${QWEN38_EXL3_KIT:-/mnt/c/Users/<user>/dagacha/Qwen3.8-27B-DFlash2-EXL3-5.0bpw}
-PY=/home/<user>/qwen38-exl3-venv/bin/python
+KIT=${QWEN38_EXL3_KIT:?set QWEN38_EXL3_KIT to the deployment-kit checkout}
+PY=${V:-$HOME/qwen38-exl3-venv}/bin/python
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 MODEL=${1:-$KIT/models/Qwen3.8-27B-EXL3-5.5bpw}
 OUT=~/runs; mkdir -p "$OUT"

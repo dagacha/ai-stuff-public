@@ -1,14 +1,16 @@
 #!/bin/bash
 # Full canary: stop prod -> serve ThinkingCap-3.8 on 8102 -> teb full + hm3 -> restore prod.
-# Run detached:  systemd-run --user --unit tc38-canary --collect bash /mnt/c/Users/<user>/dagacha/ai-stuff/configs/msi/thinkingcap38-exl3/run-canary.sh
+# Run detached:  systemd-run --user --unit tc38-canary --collect bash <checkout>/configs/msi/thinkingcap38-exl3/run-canary.sh
 set -uo pipefail
-R=/home/<user>/runs; T=/mnt/c/Users/<user>/dagacha/ai-stuff/configs/msi/thinkingcap38-exl3; TEB=/home/<user>/teb-venv/bin/tool-eval-bench
+R="$HOME/runs"; T="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; TEB=${TC_TEB:-$HOME/teb-venv/bin/tool-eval-bench}
 LANIP=$(hostname -I | awk '{for(i=1;i<=NF;i++) if ($i ~ /^192\.168\./) {print $i; exit}}')
 URL=http://$LANIP:8102/v1; M=thinkingcap-qwen3.8-27b-nvfp4a4
-LOG=$R/tc38-canary.log; exec >>"$LOG" 2>&1
+LOG=$R/tc38-canary.log; BRIDGE=${BRIDGE:?set BRIDGE to the bridge base URL of this box (e.g. http://<host>:8100)}
+
+exec >>"$LOG" 2>&1
 echo "=== $(date -Is) canary start"
 restore() { echo "=== $(date -Is) restoring prod"; pkill -f "port 8102" || true; sleep 8
-  bash /mnt/c/Users/<user>/dagacha/ai-stuff/configs/msi/switch-lane.sh qwen38-exl3; echo "=== $(date -Is) done"; }
+  bash "${SWITCH_LANE:-$T/../switch-lane.sh}" qwen38-exl3; echo "=== $(date -Is) done"; }
 trap restore EXIT
 systemctl --user stop qwen38-exl3.service qwen38.service vllm.service 2>/dev/null; sleep 8
 echo "url=$URL"
@@ -21,9 +23,9 @@ curl -s -m 300 $URL/chat/completions -H 'content-type: application/json' -d '{"m
 COMMON=(--model $M --backend vllm --base-url $URL --temperature 0.6 --top-p 0.95 --top-k 20 --min-p 0.0 --seed 42 --backend-kwargs '{"reasoning_effort":"low"}' --parallel 1 --no-live)
 $TEB run "${COMMON[@]}" --label tc38-nvfp4a4-tq-low-full --json-file $R/tc38-teb-v251-low-full.json > $R/tc38-teb-v251-low-full.log 2>&1
 $TEB run "${COMMON[@]}" --hardmode-only --trials 3 --label tc38-nvfp4a4-tq-low-hm3 --json-file $R/tc38-teb-v251-low-hm3.json > $R/tc38-teb-v251-low-hm3.log 2>&1
-python3 - <<'PY'
-import json
+R=$R python3 - <<'PY'
+import json, os
 for f in ["tc38-teb-v251-low-full","tc38-teb-v251-low-hm3"]:
-    d=json.load(open(f"/home/<user>/runs/{f}.json")); print(f, "final", d.get("final_score"), "deploy", d.get("deployability"), "resp", d.get("responsiveness"), "safety", d.get("safety_warnings"))
+    d=json.load(open(os.path.join(os.environ["R"], f"{f}.json"))); print(f, "final", d.get("final_score"), "deploy", d.get("deployability"), "resp", d.get("responsiveness"), "safety", d.get("safety_warnings"))
 PY
 grep -h "Mean acceptance length" $R/tc38-server.log | tail -3

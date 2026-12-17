@@ -5,7 +5,7 @@
 # n=5, 131K context) that crashed with CUDA illegal-memory-access on vLLM
 # 0.24 and 0.26 (0.24 details: serve-thinkingcap.sh header; 0.26 + this
 # nightly repro: benchmarks/lane-assessments/report-msi-nemotron-3.5-lightning-30b.md).
-# Only deltas: nightly venv (/home/<user>/vllm-nightly-venv), TEST port
+# Only deltas: nightly venv (~/vllm-nightly-venv), TEST port
 # 8102, own log file. --kernel-config is kept deliberately: this replica
 # was benchmarked with the 0.24-era recipe intact (prod dropped the flag
 # on 0.27 as untested; changing it here would invalidate the A/B).
@@ -27,7 +27,7 @@ export MAX_JOBS=4
 export CUDA_NVCC_THREADS=2
 export VLLM_WSL2_ENABLE_PIN_MEMORY=1
 
-exec /home/<user>/vllm-nightly-venv/bin/vllm serve "$MSI_THINKINGCAP_MODEL" \
+exec "${V:-$HOME/vllm-nightly-venv}/bin/vllm" serve "$MSI_THINKINGCAP_MODEL" \
   --host 0.0.0.0 --port 8102 \
   --served-model-name "$MSI_THINKINGCAP_SERVED_NAME" \
   --quantization modelopt \
@@ -39,4 +39,4 @@ exec /home/<user>/vllm-nightly-venv/bin/vllm serve "$MSI_THINKINGCAP_MODEL" \
   --kernel-config '{"enable_flashinfer_autotune": false}' \
   --reasoning-parser qwen3 \
   --override-generation-config '{"temperature":0.6,"top_p":0.95,"top_k":20,"min_p":0.0}' \
-  "$@" 2>&1 | tee /home/<user>/vllm-vision-mtp-nightly-test.log
+  "$@" 2>&1 | tee "$HOME/vllm-vision-mtp-nightly-test.log"

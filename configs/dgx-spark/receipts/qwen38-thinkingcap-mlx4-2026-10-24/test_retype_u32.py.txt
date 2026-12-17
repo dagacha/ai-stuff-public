@@ -1,0 +1,20 @@
+"""retype_u32: header dtype I32 -> U32, header length and tensor bytes unchanged, safetensors still parses."""
+import importlib.util, json, struct, sys, tempfile, os, torch
+from safetensors.torch import save_file
+from safetensors import safe_open
+src = open(sys.argv[1]).read()
+ns = {}
+exec(src[src.index("def retype_u32"):src.index("def flush")], {"struct": struct, "json": json}, ns)   # only the function
+retype_u32 = ns["retype_u32"]
+d = tempfile.mkdtemp(); p = f"{d}/t.safetensors"
+w = torch.tensor([[-1, 0x7FFFFFFF, 7, -2**31]], dtype=torch.int32); s = torch.ones(1, 1, dtype=torch.bfloat16)
+save_file({"a.weight": w, "a.scales": s}, p, metadata={"format": "pt"})
+before = open(p, "rb").read()
+retype_u32(p, ["a.weight"])
+after = open(p, "rb").read()
+n = struct.unpack("<Q", after[:8])[0]; h = json.loads(after[8:8 + n])
+assert len(after) == len(before), "file length changed"
+assert h["a.weight"]["dtype"] == "U32" and h["a.scales"]["dtype"] == "BF16", h
+assert after[8 + n:] == before[8 + struct.unpack("<Q", before[:8])[0]:], "tensor bytes changed"
+with safe_open(p, "np") as f: assert list(f.get_tensor("a.weight").view("uint32")[0]) == [0xFFFFFFFF, 0x7FFFFFFF, 7, 0x80000000]
+print("retype_u32 OK: header I32->U32, same length, same bytes, reads back as uint32")

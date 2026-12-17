@@ -1,0 +1,20 @@
+#!/bin/bash
+# Serve ThinkingCap-Qwen3.8-Flash-Next (own MLX 4-bit conversion) on :8889 with the live Qwen lane's exact arguments
+# (TensorFold v0.6.1 Python engine, recipe 4c0dea8 defaults). MODEL=Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP ./start.sh brings the old Qwen back.
+set -u
+MODEL=${MODEL:-local/ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP}
+IMG=tensorfold-qwen38:v0.6.1-grammar; C=qwen38-flash-next-tf; HF=$HOME/.cache/huggingface; URL=http://127.0.0.1:8889
+docker stop -t 30 $C >/dev/null 2>&1; docker rm -f $C >/dev/null 2>&1
+docker run -d --name $C --gpus all --ipc=host --network host --ulimit memlock=-1 --ulimit stack=67108864 \
+  -e HF_HUB_OFFLINE=1 -e TENSORFOLD_NO_UPDATE_CHECK=1 -e TENSORFOLD_PREFILL_ROWS=2048 -e TENSORFOLD_VIDEO_TOKENS=16384 \
+  -e TENSORFOLD_VISION_WORKSPACE_MIB=0 -e TENSORFOLD_MTP_COPY=1 -e TENSORFOLD_MEMORY_RESERVE_GIB=2 -e TENSORFOLD_IMAGE_TOKENS=16384 \
+  -v $HF:/root/.cache/huggingface -v $HOME/.cache/tensorfold-qwen38:/cache $IMG \
+  tensorfold serve "$MODEL" --host 0.0.0.0 --port 8889 --name Qwen3.8-Flash-Next --parallel 5 --context 262144 --kv-dtype int8 \
+  --mtp-drafts 6 --mtp-confidence 0.60 --temperature 1.0 --top-p 0.95 --top-k 20 --max-tokens 32768 --ple-on-ssd --vision --vision-max-images 50 --thinking >/dev/null
+echo "$(date -Is) started $C with $MODEL; waiting for health"
+for i in $(seq 1 240); do
+  [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 $URL/health)" = 200 ] && { echo "$(date -Is) health 200"; break; }
+  [ "$(docker inspect -f '{{.State.Running}}' $C 2>/dev/null)" = true ] || { echo "container exited:"; docker logs --tail 20 $C; exit 1; }
+  sleep 5
+done
+curl -s --max-time 180 $URL/v1/chat/completions -H 'Content-Type: application/json' -d '{"model":"Qwen3.8-Flash-Next","max_tokens":32,"temperature":0,"chat_template_kwargs":{"enable_thinking":false},"messages":[{"role":"user","content":"Reply with OK."}]}' | python3 -c 'import json,sys;print("smoke:",json.load(sys.stdin)["choices"][0]["message"]["content"][:60])'

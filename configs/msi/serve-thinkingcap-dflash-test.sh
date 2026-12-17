@@ -11,7 +11,7 @@
 # Deltas from production serve-thinkingcap.sh:
 #   - --kernel-config kept deliberately (0.24-era recipe this experiment was
 #     benchmarked with; prod dropped it on 0.27 as untested)
-#   - vLLM 0.26 venv (/home/<user>/vllm-0.26-venv), TEST port 8102
+#   - vLLM 0.26 venv (~/vllm-0.26-venv), TEST port 8102
 #   - no --language-model-only (vision tower loads)
 #   - MTP spec-config swapped for DFlash (draft cached in HF hub, 3.3 GB)
 #   - max-model-len 40960 + gpu-mem-util 0.90: vision tower (BF16) + draft
@@ -35,7 +35,7 @@ export MAX_JOBS=4
 export CUDA_NVCC_THREADS=2
 export VLLM_WSL2_ENABLE_PIN_MEMORY=1
 
-exec /home/<user>/vllm-0.26-venv/bin/vllm serve "$MSI_THINKINGCAP_MODEL" \
+exec "${V:-$HOME/vllm-0.26-venv}/bin/vllm" serve "$MSI_THINKINGCAP_MODEL" \
   --host 0.0.0.0 --port 8102 \
   --served-model-name "$MSI_THINKINGCAP_SERVED_NAME" \
   --quantization modelopt \
@@ -47,4 +47,4 @@ exec /home/<user>/vllm-0.26-venv/bin/vllm serve "$MSI_THINKINGCAP_MODEL" \
   --kernel-config '{"enable_flashinfer_autotune": false}' \
   --reasoning-parser qwen3 \
   --override-generation-config '{"temperature":0.6,"top_p":0.95,"top_k":20,"min_p":0.0}' \
-  "$@" 2>&1 | tee /home/<user>/vllm-dflash-test.log
+  "$@" 2>&1 | tee "$HOME/vllm-dflash-test.log"

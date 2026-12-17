@@ -1,0 +1,24 @@
+task_id,run_directory,suite_id,functional,duration_s,model_turns,image,outcome
+oss-aiohttp-upgrade-deferred,oss-aiohttp-upgrade-deferred-0575813d,single-task run,0.0,1806,45,vulcanbench/sandbox:aiohttp-13016,time budget 1800 s
+oss-chi-readfrom-tee-doublecount,oss-chi-readfrom-tee-doublecount-4a520dd8,suite-3b0dca01,1.0,246,17,vulcanbench/sandbox:base,passed
+oss-cobra-noduplicateargs,oss-cobra-noduplicateargs-4dc2433c,suite-3b0dca01,1.0,79,15,vulcanbench/sandbox:base,passed
+oss-flask-teardown-robust,oss-flask-teardown-robust-6f9810fc,single-task run,0.0,1206,30,vulcanbench/sandbox:flask-5928,time budget 1200 s
+oss-hono-client-header-merge,oss-hono-client-header-merge-506cd523,suite-3b0dca01,1.0,1156,33,vulcanbench/sandbox:node-ts,passed
+oss-hono-request-bytes,oss-hono-request-bytes-78fe0129,suite-3b0dca01,1.0,433,29,vulcanbench/sandbox:node-ts,passed
+oss-itertools-strip-prefix,oss-itertools-strip-prefix-56b0f9ee,suite-3b0dca01,0.0,16,3,vulcanbench/sandbox:rust,"tool call written as text, empty patch"
+oss-jiff-date-day-lt1,oss-jiff-date-day-lt1-c0d8c16d,suite-3b0dca01,1.0,546,38,vulcanbench/sandbox:rust,passed
+oss-jiff-signdur-panic,oss-jiff-signdur-panic-098c2283,suite-3b0dca01,0.0,27,6,vulcanbench/sandbox:rust,"tool call written as text, empty patch"
+oss-jiff-strftime-negpad,oss-jiff-strftime-negpad-4995047a,suite-3b0dca01,0.0,1806,42,vulcanbench/sandbox:rust,time budget 1800 s
+oss-more-itertools-interleave-empty,oss-more-itertools-interleave-empty-a4590d10,suite-3b0dca01,1.0,35,11,vulcanbench/sandbox:base,passed
+oss-networkx-leiden-communities,oss-networkx-leiden-communities-ed503c58,suite-3b0dca01,0.0,714,19,vulcanbench/sandbox:base,"empty reply at the 16000-token limit, empty patch"
+oss-packaging-range-prerelease-policy,oss-packaging-range-prerelease-policy-faa4a8a2,suite-3b0dca01,0.0,21,5,vulcanbench/sandbox:base,"tool call written as text, empty patch"
+oss-pennylane-trotter-fragmented,oss-pennylane-trotter-fragmented-cfb691ca,suite-3b0dca01,0.0,1170,36,vulcanbench/sandbox:pennylane-9459,"empty reply at the 16000-token limit, empty patch"
+oss-pflag-uintslice-hex,oss-pflag-uintslice-hex-253ca2d9,suite-3b0dca01,1.0,93,18,vulcanbench/sandbox:base,passed
+oss-semver-inc-dotted-prerelease,oss-semver-inc-dotted-prerelease-f21594ff,suite-3b0dca01,1.0,1162,19,vulcanbench/sandbox:base,passed
+oss-semver-truncate,oss-semver-truncate-0f5e2055,suite-3b0dca01,1.0,219,25,vulcanbench/sandbox:base,passed
+oss-semver-xrange-order,oss-semver-xrange-order-c7804358,suite-3b0dca01,0.0,1206,22,vulcanbench/sandbox:base,time budget 1200 s
+oss-sqlglot-canonicalize-internal-names,oss-sqlglot-canonicalize-internal-names-a6ae0225,suite-3b0dca01,0.0,1807,40,vulcanbench/sandbox:base,time budget 1800 s
+oss-sqlglot-iso8601-nanos,oss-sqlglot-iso8601-nanos-e48617c4,suite-3b0dca01,0.0,1806,52,vulcanbench/sandbox:base,time budget 1800 s
+oss-sqlglot-qualify-lateral-star,oss-sqlglot-qualify-lateral-star-5facc6af,suite-3b0dca01,0.0,1806,47,vulcanbench/sandbox:base,time budget 1800 s
+oss-zod-invert-codec,oss-zod-invert-codec-0085d950,suite-3b0dca01,1.0,662,52,vulcanbench/sandbox:node-ts,passed
+oss-zod-proto-catchall,oss-zod-proto-catchall-d89d6acc,suite-3b0dca01,1.0,226,25,vulcanbench/sandbox:node-ts,passed

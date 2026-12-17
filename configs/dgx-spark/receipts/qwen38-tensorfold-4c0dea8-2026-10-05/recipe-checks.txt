@@ -1,0 +1,14 @@
+Recipe checks against http://127.0.0.1:8889 (PORT=8889 tools/<name>.py), 2026-10-05. Last line of each tool's output.
+
+== stock image tensorfold-qwen38:v0.6.1 (b859e252003a), ~16:03 BST
+toolcheck: OK: tags is a JSON array
+visioncheck: OK: the model sees the red circle and the blue square
+needle: needle 194893 tok, prefill 101.1182 s, total 103.1 s, answer 'violet-harbor-7291': CORRECT
+
+== local image tensorfold-qwen38:v0.6.1-grammar (37f4b2ef735e), ~18:27 BST
+toolcheck: OK: tags is a JSON array
+visioncheck: OK: the model sees the red circle and the blue square
+needle: needle 194893 tok, prefill 96.8869 s, total 98.7 s, answer 'violet-harbor-7291': CORRECT
+
+== response_format smoke on the grammar image (json_schema, strict, thinking on, max_tokens 2000)
+{"content": "{\"capital\":\"Paris\", \"population_millions\": 68.1}", "finish": "stop", "reasoning_chars": 1319}

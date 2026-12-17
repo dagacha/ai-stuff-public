@@ -1,0 +1,2 @@
+#!/bin/bash
+docker stop -t 30 qwen38-flash-next-tf >/dev/null 2>&1; docker rm -f qwen38-flash-next-tf >/dev/null 2>&1; echo stopped

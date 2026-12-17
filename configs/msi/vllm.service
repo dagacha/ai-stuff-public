@@ -4,8 +4,8 @@ After=default.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/<user>
-ExecStart=/bin/bash /mnt/c/Users/<user>/serve-thinkingcap.sh
+WorkingDirectory=%h
+ExecStart=/bin/bash ${WIN_DEPLOY}/serve-thinkingcap.sh
 # Contain worst-case FlashInfer JIT RAM spikes to this unit so the OOM killer
 # can never take out the user systemd manager / Tailscale bridge again
 # (see benchmarks/lane-assessments/report-msi-Qwen3.6-27B-official-NVFP4.md).

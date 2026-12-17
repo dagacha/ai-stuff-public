@@ -4,8 +4,8 @@ After=default.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/<user>
-ExecStart=/bin/bash /mnt/c/Users/<user>/vllm-bridge.sh
+WorkingDirectory=%h
+ExecStart=/bin/bash ${WIN_DEPLOY}/vllm-bridge.sh
 Restart=always
 RestartSec=5s
 StandardOutput=journal

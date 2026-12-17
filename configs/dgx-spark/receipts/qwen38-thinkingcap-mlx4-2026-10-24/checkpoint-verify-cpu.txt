@@ -1,0 +1,15 @@
+# checkpoint-verify-cpu: verify_ckpt.py in tensorfold-qwen38:v0.6.1-grammar on the head (CPU, 16 cores, 26 GiB cap), ThinkingCap LIVE meanwhile.
+# Source = ~/models/thinkingcap-bf16 (bottlecapai bf16), checkpoint = HF cache local/ThinkingCap-Qwen3.8-Flash-Next-MLX-4bit-MTP @ 7c39246e (the live one).
+# weight_eq / scales_eq / biases_eq = fraction of equal packed U32 words / bf16 scales / bf16 biases between a fresh CPU re-quantisation and the installed file.
+# dequant vs bf16 = error of the installed 4-bit tensor dequantised (q*scale+bias) against the bf16 source; rel_rms = RMS(error)/RMS(weight).
+### verify_ckpt.py on CPU, ThinkingCap bf16 vs installed checkpoint 2026-10-24T18:27:00+00:00
+language_model.model.layers.0.linear_attn.in_proj_qkv: shape=(10240, 2560) ckpt_shard=model-00001.safetensors weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 | dequant vs bf16: max_abs=0.0332 mean_abs=0.001329 rel_rms=0.0868
+language_model.model.layers.0.mlp.switch_mlp.gate_proj: shape=(512, 640, 2560) ckpt_shard=model-00001.safetensors weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 | dequant vs bf16: max_abs=0.02612 mean_abs=0.0009442 rel_rms=0.0854
+language_model.model.layers.0.mlp.switch_mlp.up_proj: shape=(512, 640, 2560) ckpt_shard=model-00001.safetensors weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 | dequant vs bf16: max_abs=0.01965 mean_abs=0.0009185 rel_rms=0.0846
+language_model.model.layers.0.mlp.switch_mlp.down_proj: shape=(512, 2560, 640) ckpt_shard=model-00001.safetensors weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 | dequant vs bf16: max_abs=0.04175 mean_abs=0.0008422 rel_rms=0.0821
+language_model.model.layers.47.mlp.switch_mlp.gate_proj: shape=(512, 640, 2560) ckpt_shard=model-00021.safetensors weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 | dequant vs bf16: max_abs=0.03174 mean_abs=0.000942 rel_rms=0.0825
+language_model.model.layers.47.mlp.switch_mlp.up_proj: shape=(512, 640, 2560) ckpt_shard=model-00021.safetensors weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 | dequant vs bf16: max_abs=0.05811 mean_abs=0.0009663 rel_rms=0.0823
+language_model.model.embed_tokens: shape=(248320, 2560) ckpt_shard=model-00023.safetensors weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 | dequant vs bf16: max_abs=0.008606 mean_abs=0.0006138 rel_rms=0.0820
+language_model.lm_head: shape=(248320, 2560) ckpt_shard=model-00023.safetensors weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 | dequant vs bf16: max_abs=0.01428 mean_abs=0.0009046 rel_rms=0.0831
+language_model.mtp.layers.0.mlp.switch_mlp.down_proj: shape=(512, 2560, 640) ckpt_shard=model-00012.safetensors weight_eq=1.000000 scales_eq=1.000000 biases_eq=1.000000 | dequant vs bf16: max_abs=0.04175 mean_abs=0.001323 rel_rms=0.0826
+### done 2026-10-24T18:29:25+00:00

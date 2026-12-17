@@ -1,0 +1,1547 @@
+[
+ {
+  "arm": "stock-high",
+  "task_id": "oss-flask-teardown-robust",
+  "run_id": "oss-fla[REDACTED]",
+  "started_at": "2026-12-15T21:25:35.518766+00:00",
+  "finished_at": "2026-12-15T21:45:40.692618+00:00",
+  "duration_s": 1205.172,
+  "scores": {
+   "functional": 0.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.0,
+   "budget_exceeded": true,
+   "metric_details": {
+    "quality": {
+     "reason": "run budget exceeded"
+    },
+    "security": {
+     "reason": "run budget exceeded"
+    },
+    "human_like": {
+     "reason": "run budget exceeded"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 0.0,
+    "error": "run budget exceeded before verification"
+   },
+   "budget_exceeded": true
+  }
+ },
+ {
+  "arm": "stock-high",
+  "task_id": "oss-aiohttp-upgrade-deferred",
+  "run_id": "oss-aiohttp-upgrade-deferred-83790761",
+  "started_at": "2026-12-15T21:45:40.835271+00:00",
+  "finished_at": "2026-12-15T22:02:26.802707+00:00",
+  "duration_s": 1005.963,
+  "scores": {
+   "functional": 0.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.0,
+   "metric_details": {
+    "quality": {
+     "reason": "no recognized source files changed"
+    },
+    "security": {
+     "reason": "no recognized source files changed"
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 0.0
+   },
+   "fail_to_pass": {
+    "upgrade_body_content_length": false,
+    "upgrade_body_chunked": false,
+    "upgrade_body_split_feeds": false
+   },
+   "pass_to_pass": {
+    "upgrade_empty_body_immediate": true,
+    "plain_request_stable": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 0/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "stock-high",
+  "task_id": "oss-sqlglot-qualify-lateral-star",
+  "run_id": "oss-sqlglot-qualify-lateral-star-5b6689cb",
+  "started_at": "2026-12-15T22:02:27.040418+00:00",
+  "finished_at": "2026-12-15T22:32:32.213678+00:00",
+  "duration_s": 1805.16,
+  "scores": {
+   "functional": 0.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.0,
+   "budget_exceeded": true,
+   "metric_details": {
+    "quality": {
+     "reason": "run budget exceeded"
+    },
+    "security": {
+     "reason": "run budget exceeded"
+    },
+    "human_like": {
+     "reason": "run budget exceeded"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 0.0,
+    "error": "run budget exceeded before verification"
+   },
+   "budget_exceeded": true
+  }
+ },
+ {
+  "arm": "stock-medium",
+  "task_id": "oss-flask-teardown-robust",
+  "run_id": "oss-fla[REDACTED]",
+  "started_at": "2026-12-15T23:01:17.695755+00:00",
+  "finished_at": "2026-12-15T23:21:22.845624+00:00",
+  "duration_s": 1205.147,
+  "scores": {
+   "functional": 0.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.0,
+   "budget_exceeded": true,
+   "metric_details": {
+    "quality": {
+     "reason": "run budget exceeded"
+    },
+    "security": {
+     "reason": "run budget exceeded"
+    },
+    "human_like": {
+     "reason": "run budget exceeded"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 0.0,
+    "error": "run budget exceeded before verification"
+   },
+   "budget_exceeded": true
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-flask-teardown-robust",
+  "run_id": "oss-fla[REDACTED]",
+  "started_at": "2026-12-15T23:49:10.566693+00:00",
+  "finished_at": "2026-12-15T23:55:55.914246+00:00",
+  "duration_s": 405.346,
+  "scores": {
+   "functional": 1.0,
+   "quality": 0.8033,
+   "security": 0.85,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.8311,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "python": {
+       "tool": "ruff+radon",
+       "loc": 1793,
+       "violations": 0,
+       "avg_complexity": 3.536231884057971,
+       "maintainability_index": 34.44,
+       "sub_scores": {
+        "lint": 1.0,
+        "complexity": 1.0,
+        "maintainability": 0.3444
+       },
+       "score": 0.8033
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "python": {
+       "tool": "bandit",
+       "high": 0,
+       "medium": 0,
+       "low": 3,
+       "score": 0.85
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "teardown_runs_all_and_aggregates": true,
+    "appcontext_teardowns_all_run": true,
+    "teardown_continues_after_raise": true
+   },
+   "pass_to_pass": {
+    "clean_teardown_stable": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-sqlglot-qualify-lateral-star",
+  "run_id": "oss-sqlglot-qualify-lateral-star-8fc07dc5",
+  "started_at": "2026-12-15T23:55:56.297876+00:00",
+  "finished_at": "2026-12-16T00:11:05.419196+00:00",
+  "duration_s": 909.114,
+  "scores": {
+   "functional": 1.0,
+   "quality": 0.7478,
+   "security": 0.85,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.8219,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "python": {
+       "tool": "ruff+radon",
+       "loc": 2100,
+       "violations": 117,
+       "avg_complexity": 2.0701754385964914,
+       "maintainability_index": 30.78,
+       "sub_scores": {
+        "lint": 0.8886,
+        "complexity": 1.0,
+        "maintainability": 0.3078
+       },
+       "score": 0.7478
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "python": {
+       "tool": "bandit",
+       "high": 0,
+       "medium": 0,
+       "low": 3,
+       "score": 0.85
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "star_expands_lateral": true,
+    "star_partial_alias": true,
+    "star_single_column_lateral": true,
+    "qualified_star_expands_lateral": true
+   },
+   "pass_to_pass": {
+    "non_lateral_star": true,
+    "full_column_alias_list": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 4/4 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-aiohttp-upgrade-deferred",
+  "run_id": "oss-aiohttp-upgrade-deferred-4f57e8bf",
+  "started_at": "2026-12-16T00:11:05.788837+00:00",
+  "finished_at": "2026-12-16T00:18:54.245540+00:00",
+  "duration_s": 468.454,
+  "scores": {
+   "functional": 0.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.0,
+   "metric_details": {
+    "quality": {
+     "reason": "no recognized source files changed"
+    },
+    "security": {
+     "reason": "no recognized source files changed"
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 0.0
+   },
+   "fail_to_pass": {
+    "upgrade_body_content_length": false,
+    "upgrade_body_chunked": false,
+    "upgrade_body_split_feeds": false
+   },
+   "pass_to_pass": {
+    "upgrade_empty_body_immediate": true,
+    "plain_request_stable": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 0/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-sqlglot-iso8601-nanos",
+  "run_id": "oss-sqlglot-iso8601-nanos-2300efa1",
+  "started_at": "2026-12-16T00:18:54.593227+00:00",
+  "finished_at": "2026-12-16T00:28:15.176581+00:00",
+  "duration_s": 560.576,
+  "scores": {
+   "functional": 1.0,
+   "quality": 0.7493,
+   "security": 0.75,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.8054,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "python": {
+       "tool": "ruff+radon",
+       "loc": 5913,
+       "violations": 126,
+       "avg_complexity": 3.288273615635179,
+       "maintainability_index": 22.1,
+       "sub_scores": {
+        "lint": 0.9574,
+        "complexity": 1.0,
+        "maintainability": 0.221
+       },
+       "score": 0.7493
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "python": {
+       "tool": "bandit",
+       "high": 0,
+       "medium": 1,
+       "low": 2,
+       "score": 0.75
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "nanos_timestamptz_cast": true,
+    "nanos_timestamp_cast": true,
+    "nanos_dedicated_expression": true
+   },
+   "pass_to_pass": {
+    "unrelated_transpile_stable": true,
+    "non_nanos_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-chi-readfrom-tee-doublecount",
+  "run_id": "oss-chi-readfrom-tee-doublecount-979e5af1",
+  "started_at": "2026-12-16T00:28:41.256467+00:00",
+  "finished_at": "2026-12-16T00:30:13.061744+00:00",
+  "duration_s": 91.802,
+  "scores": {
+   "functional": 1.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.4189,
+   "human_like": null,
+   "total": 0.9032,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "go": {
+       "tool": "gofmt/go vet",
+       "reason": "go toolchain not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no quality analyzer available for changed languages"
+    },
+    "security": {
+     "languages": {
+      "go": {
+       "tool": "gosec",
+       "reason": "gosec not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no security scanner available for changed languages"
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "readfrom_tee_counts_once": true,
+    "readfrom_tee_two_calls_once": true,
+    "write_then_readfrom_tee_once": true
+   },
+   "pass_to_pass": {
+    "readfrom_no_tee_stable": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-cobra-noduplicateargs",
+  "run_id": "oss-cobra-noduplicateargs-be909d35",
+  "started_at": "2026-12-16T00:30:13.444783+00:00",
+  "finished_at": "2026-12-16T00:30:53.204100+00:00",
+  "duration_s": 39.753,
+  "scores": {
+   "functional": 1.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.6871,
+   "human_like": null,
+   "total": 0.9479,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "go": {
+       "tool": "gofmt/go vet",
+       "reason": "go toolchain not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no quality analyzer available for changed languages"
+    },
+    "security": {
+     "languages": {
+      "go": {
+       "tool": "gosec",
+       "reason": "gosec not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no security scanner available for changed languages"
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "rejects_duplicates": true,
+    "message_format": true,
+    "allows_unique": true
+   },
+   "pass_to_pass": {
+    "existing_validators_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-hono-client-header-merge",
+  "run_id": "oss-hono-client-header-merge-f8d471fe",
+  "started_at": "2026-12-16T00:30:53.554831+00:00",
+  "finished_at": "2026-12-16T00:35:40.850728+00:00",
+  "duration_s": 287.285,
+  "scores": {
+   "functional": 1.0,
+   "quality": 1.0,
+   "security": 1.0,
+   "efficiency": 0.048,
+   "human_like": null,
+   "total": 0.8942,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "typescript": {
+       "tool": "eslint",
+       "issues": 0,
+       "loc": 216,
+       "score": 1.0
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "typescript": {
+       "tool": "npm audit",
+       "high": 0,
+       "medium": 0,
+       "low": 0,
+       "score": 1.0
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "fn_client_obj_request": true,
+    "obj_client_fn_request": true,
+    "fn_client_fn_request": true
+   },
+   "pass_to_pass": {
+    "single_side_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-hono-request-bytes",
+  "run_id": "oss-hono-request-bytes-fefa1435",
+  "started_at": "2026-12-16T00:35:41.247442+00:00",
+  "finished_at": "2026-12-16T00:38:34.702516+00:00",
+  "duration_s": 173.444,
+  "scores": {
+   "functional": 1.0,
+   "quality": 1.0,
+   "security": 1.0,
+   "efficiency": 0.03,
+   "human_like": null,
+   "total": 0.8922,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "typescript": {
+       "tool": "eslint",
+       "issues": 0,
+       "loc": 1006,
+       "score": 1.0
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "typescript": {
+       "tool": "npm audit",
+       "high": 0,
+       "medium": 0,
+       "low": 0,
+       "score": 1.0
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "bytes_content": true,
+    "bytes_binary": true,
+    "bytes_cached_body": true,
+    "bytes_empty": true
+   },
+   "pass_to_pass": {
+    "parsers_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 4/4 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-itertools-strip-prefix",
+  "run_id": "oss-itertools-strip-prefix-ced109c8",
+  "started_at": "2026-12-16T00:38:35.303119+00:00",
+  "finished_at": "2026-12-16T00:42:48.466558+00:00",
+  "duration_s": 253.111,
+  "scores": {
+   "functional": 1.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.012,
+   "human_like": null,
+   "total": 0.8353,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "rust": {
+       "tool": "cargo fmt+clippy",
+       "reason": "cargo not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no quality analyzer available for changed languages"
+    },
+    "security": {
+     "languages": {
+      "rust": {
+       "tool": "cargo audit",
+       "reason": "cargo not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no security scanner available for changed languages"
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "ok_and_empty": true,
+    "mismatch_recovers": true,
+    "exhausted": true,
+    "by_cross_type": true
+   },
+   "pass_to_pass": {
+    "itertools_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 4/4 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-jiff-date-day-lt1",
+  "run_id": "oss-jiff-date-day-lt1-8283b436",
+  "started_at": "2026-12-16T00:42:48.926335+00:00",
+  "finished_at": "2026-12-16T00:45:27.947210+00:00",
+  "duration_s": 159.013,
+  "scores": {
+   "functional": 1.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.8333,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "rust": {
+       "tool": "cargo fmt+clippy",
+       "reason": "cargo not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no quality analyzer available for changed languages"
+    },
+    "security": {
+     "languages": {
+      "rust": {
+       "tool": "cargo audit",
+       "reason": "cargo not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no security scanner available for changed languages"
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "zero_day": true,
+    "negative_day": true,
+    "large_negative_day": true
+   },
+   "pass_to_pass": {
+    "leap_day_ok": true,
+    "non_leap_feb29_err": true,
+    "ordinary_date_ok": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-jiff-signdur-panic",
+  "run_id": "oss-jiff-signdur-panic-3fb5bdcd",
+  "started_at": "2026-12-16T00:45:28.407468+00:00",
+  "finished_at": "2026-12-16T00:46:38.834071+00:00",
+  "duration_s": 70.419,
+  "scores": {
+   "functional": 1.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.8333,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "rust": {
+       "tool": "cargo fmt+clippy",
+       "reason": "cargo not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no quality analyzer available for changed languages"
+    },
+    "security": {
+     "languages": {
+      "rust": {
+       "tool": "cargo audit",
+       "reason": "cargo not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no security scanner available for changed languages"
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "zero_secs_minus_one": true,
+    "zero_secs_max_neg_subsec": true,
+    "zero_secs_half_neg_subsec": true
+   },
+   "pass_to_pass": {
+    "non_negative_roundtrip": true,
+    "negative_seconds_errors": true,
+    "from_std_roundtrip": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-jiff-strftime-negpad",
+  "run_id": "oss-jiff-strftime-negpad-0cfdaf1c",
+  "started_at": "2026-12-16T00:46:39.258946+00:00",
+  "finished_at": "2026-12-16T00:51:47.420295+00:00",
+  "duration_s": 308.148,
+  "scores": {
+   "functional": 1.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.8333,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "rust": {
+       "tool": "cargo fmt+clippy",
+       "reason": "cargo not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no quality analyzer available for changed languages"
+    },
+    "security": {
+     "languages": {
+      "rust": {
+       "tool": "cargo audit",
+       "reason": "cargo not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no security scanner available for changed languages"
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "year_default_width_negative": true,
+    "iso_week_year_default_width_negative": true,
+    "year_zero_padded_negative": true
+   },
+   "pass_to_pass": {
+    "year_default_width_positive": true,
+    "year_zero_padded_positive": true,
+    "year_space_padded_positive": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-more-itertools-interleave-empty",
+  "run_id": "oss-more-itertools-interleave-empty-dbb9784f",
+  "started_at": "2026-12-16T00:51:47.737705+00:00",
+  "finished_at": "2026-12-16T00:52:24.572222+00:00",
+  "duration_s": 36.834,
+  "scores": {
+   "functional": 1.0,
+   "quality": 0.6915,
+   "security": 0.45,
+   "efficiency": 0.6318,
+   "human_like": null,
+   "total": 0.816,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "python": {
+       "tool": "ruff+radon",
+       "loc": 4333,
+       "violations": 46,
+       "avg_complexity": 3.5414634146341464,
+       "maintainability_index": 0.0,
+       "sub_scores": {
+        "lint": 0.9788,
+        "complexity": 1.0,
+        "maintainability": 0.0
+       },
+       "score": 0.6915
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "python": {
+       "tool": "bandit",
+       "high": 0,
+       "medium": 0,
+       "low": 11,
+       "score": 0.45
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "interleave_empty": true,
+    "interleave_empty_with_lengths": true,
+    "interleave_empty_stops": true
+   },
+   "pass_to_pass": {
+    "interleave_basic": true,
+    "interleave_three": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-networkx-leiden-communities",
+  "run_id": "oss-networkx-leiden-communities-4c628f0a",
+  "started_at": "2026-12-16T00:52:24.879604+00:00",
+  "finished_at": "2026-12-16T01:18:18.310428+00:00",
+  "duration_s": 1553.431,
+  "scores": {
+   "functional": 0.6667,
+   "quality": 0.756,
+   "security": 0.2,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.5297,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "python": {
+       "tool": "ruff+radon",
+       "loc": 1759,
+       "violations": 33,
+       "avg_complexity": 4.064935064935065,
+       "maintainability_index": 23.66,
+       "sub_scores": {
+        "lint": 0.9625,
+        "complexity": 1.0,
+        "maintainability": 0.2366
+       },
+       "score": 0.756
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "python": {
+       "tool": "bandit",
+       "high": 0,
+       "medium": 0,
+       "low": 16,
+       "score": 0.2
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 0.6667
+   },
+   "fail_to_pass": {
+    "partition_quality": false,
+    "communities_connected": false,
+    "resolution": true,
+    "deterministic_seed": true,
+    "partitions_generator": true,
+    "valid_partition": true
+   },
+   "pass_to_pass": {
+    "modularity_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 4/6 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-packaging-range-prerelease-policy",
+  "run_id": "oss-packaging-range-prerelease-policy-aba4b1b5",
+  "started_at": "2026-12-16T01:18:18.638686+00:00",
+  "finished_at": "2026-12-16T01:23:19.409156+00:00",
+  "duration_s": 300.768,
+  "scores": {
+   "functional": 1.0,
+   "quality": 0.7626,
+   "security": 0.95,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.841,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "python": {
+       "tool": "ruff+radon",
+       "loc": 881,
+       "violations": 4,
+       "avg_complexity": 4.825,
+       "maintainability_index": 22.08,
+       "sub_scores": {
+        "lint": 0.9909,
+        "complexity": 1.0,
+        "maintainability": 0.2208
+       },
+       "score": 0.7626
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "python": {
+       "tool": "bandit",
+       "high": 0,
+       "medium": 0,
+       "low": 1,
+       "score": 0.95
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "union_full_prerelease_policy": true,
+    "union_full_reversed_policy": true,
+    "union_full_beta_policy": true
+   },
+   "pass_to_pass": {
+    "full_no_arbitrary": true,
+    "arbitrary_flag_distinguishes_full": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-pennylane-trotter-fragmented",
+  "run_id": "oss-pennylane-trotter-fragmented-1f7202d8",
+  "started_at": "2026-12-16T01:23:19.748959+00:00",
+  "finished_at": "2026-12-16T01:27:29.534274+00:00",
+  "duration_s": 249.785,
+  "scores": {
+   "functional": 0.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.5099,
+   "human_like": null,
+   "total": 0.085,
+   "metric_details": {
+    "quality": {
+     "reason": "no recognized source files changed"
+    },
+    "security": {
+     "reason": "no recognized source files changed"
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 0.0
+   },
+   "fail_to_pass": {
+    "cdf_exact_stream": false,
+    "cdf_merged_rotations": false,
+    "cdf_controlled": false,
+    "cgf_exact_stream": false,
+    "shape_validation": false
+   },
+   "pass_to_pass": {
+    "core_unaffected": false
+   },
+   "pass_to_pass_ok": false,
+   "details": [
+    "regression: pass_to_pass failing: ['core_unaffected']",
+    "fail_to_pass 0/5 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-pflag-uintslice-hex",
+  "run_id": "oss-pflag-uintslice-hex-92f83bdf",
+  "started_at": "2026-12-16T01:27:29.898359+00:00",
+  "finished_at": "2026-12-16T01:28:45.519606+00:00",
+  "duration_s": 75.616,
+  "scores": {
+   "functional": 1.0,
+   "quality": null,
+   "security": null,
+   "efficiency": 0.3169,
+   "human_like": null,
+   "total": 0.8861,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "go": {
+       "tool": "gofmt/go vet",
+       "reason": "go toolchain not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no quality analyzer available for changed languages"
+    },
+    "security": {
+     "languages": {
+      "go": {
+       "tool": "gosec",
+       "reason": "gosec not on PATH",
+       "score": null
+      }
+     },
+     "reason": "no security scanner available for changed languages"
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "uintslice_hex": true,
+    "uintslice_mixed_radix": true,
+    "uintslice_hex_large": true
+   },
+   "pass_to_pass": {
+    "uintslice_decimal_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-semver-inc-dotted-prerelease",
+  "run_id": "oss-semver-inc-dotted-prerelease-b4cd9c81",
+  "started_at": "2026-12-16T01:28:45.880808+00:00",
+  "finished_at": "2026-12-16T01:33:33.016750+00:00",
+  "duration_s": 287.133,
+  "scores": {
+   "functional": 1.0,
+   "quality": 1.0,
+   "security": 0.0,
+   "efficiency": 0.036,
+   "human_like": null,
+   "total": 0.7262,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "javascript": {
+       "tool": "eslint",
+       "issues": 0,
+       "loc": 316,
+       "score": 1.0
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "javascript": {
+       "tool": "npm audit",
+       "high": 1,
+       "medium": 25,
+       "low": 0,
+       "score": 0.0
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "inc_dotted_alpha_beta": true,
+    "inc_dotted_alpha_beta_5": true,
+    "inc_dotted_alpha_10_beta": true
+   },
+   "pass_to_pass": {
+    "semver_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-semver-truncate",
+  "run_id": "oss-semver-truncate-d850fb64",
+  "started_at": "2026-12-16T01:33:33.427099+00:00",
+  "finished_at": "2026-12-16T01:36:18.851861+00:00",
+  "duration_s": 165.416,
+  "scores": {
+   "functional": 1.0,
+   "quality": 1.0,
+   "security": 0.0,
+   "efficiency": 0.0358,
+   "human_like": null,
+   "total": 0.7262,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "javascript": {
+       "tool": "eslint",
+       "issues": 0,
+       "loc": 163,
+       "score": 1.0
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "javascript": {
+       "tool": "npm audit",
+       "high": 1,
+       "medium": 25,
+       "low": 0,
+       "score": 0.0
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "truncate_levels": true,
+    "truncate_prerelease_types": true,
+    "truncate_build_metadata": true,
+    "truncate_invalid": true
+   },
+   "pass_to_pass": {
+    "semver_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 4/4 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-semver-xrange-order",
+  "run_id": "oss-semver-xrange-order-a514952e",
+  "started_at": "2026-12-16T01:36:19.198324+00:00",
+  "finished_at": "2026-12-16T01:40:52.418397+00:00",
+  "duration_s": 273.215,
+  "scores": {
+   "functional": 1.0,
+   "quality": 1.0,
+   "security": 0.0,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.7222,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "javascript": {
+       "tool": "eslint",
+       "issues": 0,
+       "loc": 504,
+       "score": 1.0
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "javascript": {
+       "tool": "npm audit",
+       "high": 1,
+       "medium": 25,
+       "low": 0,
+       "score": 0.0
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "fixed_patch_after_x_minor": true,
+    "fixed_minor_after_x_major": true,
+    "fixed_patch_after_x_major_minor": true
+   },
+   "pass_to_pass": {
+    "xranges_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-sqlglot-canonicalize-internal-names",
+  "run_id": "oss-sqlglot-canonicalize-internal-names-ace3d5da",
+  "started_at": "2026-12-16T01:40:52.861847+00:00",
+  "finished_at": "2026-12-16T02:01:30.456007+00:00",
+  "duration_s": 1237.582,
+  "scores": {
+   "functional": 0.5,
+   "quality": 0.7696,
+   "security": 1.0,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.5727,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "python": {
+       "tool": "ruff+radon",
+       "loc": 345,
+       "violations": 0,
+       "avg_complexity": 6.111111111111111,
+       "maintainability_index": 28.75,
+       "sub_scores": {
+        "lint": 1.0,
+        "complexity": 0.9444,
+        "maintainability": 0.2875
+       },
+       "score": 0.7696
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "python": {
+       "tool": "bandit",
+       "high": 0,
+       "medium": 0,
+       "low": 0,
+       "score": 1.0
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 0.5
+   },
+   "fail_to_pass": {
+    "simple_select": true,
+    "cte_canonical": false,
+    "subquery_handles": false,
+    "correlated_subquery": false,
+    "union_contract": true,
+    "contract_differences": true
+   },
+   "pass_to_pass": {
+    "qualify_stable": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/6 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-zod-invert-codec",
+  "run_id": "oss-zod-invert-codec-74257fc9",
+  "started_at": "2026-12-16T02:01:30.859777+00:00",
+  "finished_at": "2026-12-16T02:08:35.476822+00:00",
+  "duration_s": 424.596,
+  "scores": {
+   "functional": 1.0,
+   "quality": 1.0,
+   "security": 1.0,
+   "efficiency": 0.0,
+   "human_like": null,
+   "total": 0.8889,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "typescript": {
+       "tool": "eslint",
+       "issues": 0,
+       "loc": 3881,
+       "score": 1.0
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "typescript": {
+       "tool": "npm audit",
+       "high": 0,
+       "medium": 0,
+       "low": 0,
+       "score": 1.0
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "invert_swaps_transforms": true,
+    "invert_swaps_schemas": true,
+    "double_inversion": true,
+    "no_mutation": true,
+    "mini_parity": true
+   },
+   "pass_to_pass": {
+    "codec_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 5/5 passing"
+   ]
+  }
+ },
+ {
+  "arm": "echo-high",
+  "task_id": "oss-zod-proto-catchall",
+  "run_id": "oss-zod-proto-catchall-ac2023d7",
+  "started_at": "2026-12-16T02:08:35.896423+00:00",
+  "finished_at": "2026-12-16T02:10:53.814783+00:00",
+  "duration_s": 137.896,
+  "scores": {
+   "functional": 1.0,
+   "quality": 1.0,
+   "security": 1.0,
+   "efficiency": 0.1837,
+   "human_like": null,
+   "total": 0.9093,
+   "metric_details": {
+    "quality": {
+     "languages": {
+      "typescript": {
+       "tool": "eslint",
+       "issues": 0,
+       "loc": 4527,
+       "score": 1.0
+      }
+     }
+    },
+    "security": {
+     "languages": {
+      "typescript": {
+       "tool": "npm audit",
+       "high": 0,
+       "medium": 0,
+       "low": 0,
+       "score": 1.0
+      }
+     }
+    },
+    "human_like": {
+     "reason": "judges disabled"
+    }
+   }
+  },
+  "verifier": {
+   "scores": {
+    "functional": 1.0
+   },
+   "fail_to_pass": {
+    "clean_prototype": true,
+    "no_payload_exposed": true,
+    "strict_proto_ok": true
+   },
+   "pass_to_pass": {
+    "ordinary_unaffected": true
+   },
+   "pass_to_pass_ok": true,
+   "details": [
+    "fail_to_pass 3/3 passing"
+   ]
+  }
+ }
+]

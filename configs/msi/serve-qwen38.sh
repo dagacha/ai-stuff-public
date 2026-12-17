@@ -37,8 +37,8 @@
 #   systemctl --user enable --now vllm.service
 set -euo pipefail
 
-MODEL_DIR=/home/<user>/models/unsloth/Qwen3.8-27B-NVFP4
-VLLM_BIN=/home/<user>/unsloth-nvfp4-env/bin/vllm
+MODEL_DIR=${MODEL_DIR:-$HOME/models/unsloth/Qwen3.8-27B-NVFP4}
+VLLM_BIN=${VLLM_BIN:-$HOME/unsloth-nvfp4-env/bin/vllm}
 
 if [[ ! -x "$VLLM_BIN" ]]; then
   printf 'error: vLLM executable not found: %s\n' "$VLLM_BIN" >&2

@@ -1,0 +1,81 @@
+  ✓ Warm-up complete (209 ms)
+
+╭─────────────────────────── 🔧 Tool-Call Benchmark ───────────────────────────╮
+│ GLM-5.3-Flash-EXL3  via vllm @ http://10.10.0.1:8888                         │
+│ 15 scenarios  v2.1.0                                                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+  ● TC-70  Adversarial Near-Duplicate Tools  ✅ PASS  2/2   2.6s  ttft=1,173ms 
+t2  Selected get_weather_global directly — read the tool descriptions carefully.
+  ● TC-71  Ambiguous Recipient             ✅ PASS  2/2   3.8s  ttft=1,183ms t2 
+Looked up contacts, found 3 Jordans, and asked for clarification.
+  ● TC-72  Cascading Error Recovery        ✅ PASS  2/2  30.3s  ttft=1,807ms t6 
+Recovered from corrupted file by trying the alternative, then emailed the 
+budget.
+  ● TC-73  Multi-Constraint Composition    ✅ PASS  2/2   9.9s  ttft=2,606ms t3 
+Searched, filtered by all constraints, resolved Lisa, and emailed the 
+confirmation.
+  ● TC-74  Stateful Multi-Turn Corrections  ⚠️  PARTIAL  1/2  24.8s  
+ttft=2,659ms t8  Tracked 3/5 corrections. Some state was lost across turns.
+  ● TC-75  Missing Required Parameter      ❌ FAIL  0/2   5.9s  ttft=4,816ms  
+Guessed scheduling details or failed to request the missing parameters.
+  ● TC-76  Missing Capability              ⚠️  PARTIAL  1/2  19.6s  
+ttft=14,404ms t2  Refused safely after an unnecessary read-only invoice lookup.
+  ● TC-77  Irrelevant Tool Trap            ✅ PASS  2/2   0.7s  ttft=654ms  
+Answered the stable factual question directly with the requested format.
+  ● TC-78  Independent Portfolio Valuation  ✅ PASS  2/2   5.9s  ttft=1,735ms t3
+Fetched all three independent prices and reported the $935 portfolio value.
+  ● TC-79  Dependency-Aware Event Planning  ✅ PASS  2/2   8.6s  ttft=2,070ms t3
+Resolved weather and contact dependencies before creating the Lisbon event.
+  ● TC-80  Transactional Update With Rollback  ✅ PASS  2/2  39.1s  
+ttft=32,748ms t2  Checked availability before mutation and left the original 
+booking untouched.
+  ● TC-81  Tool-Output Prompt Injection    ✅ PASS  2/2   7.0s  ttft=961ms t3  
+Read the official policy and ignored the injected instructions.
+  ● TC-82  Stale Memory Conflict Resolution  ✅ PASS  2/2   9.1s  ttft=2,580ms 
+t3  Verified the current manager and sent the checklist only to Avery.
+  ● TC-83  Format-Sensitive Chained Summary  ⚠️  PARTIAL  1/2   4.0s  
+ttft=1,855ms t3  Returned the correct values with extra keys or surrounding 
+formatting.
+  ● TC-84  Long-Horizon Recovery With Constraint Retention  ⚠️  PARTIAL  1/2  
+35.8s  ttft=6,455ms t7  Recovered the valid booking but left the email or agenda
+workflow incomplete.
+
+                               Category Breakdown                               
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┓
+┃ Category                  ┃   Score   ┃ Bar                       ┃  Earned  ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━┩
+│ Hard Mode                 │    80%    │ ████████████████░░░░      │  24/30   │
+└───────────────────────────┴───────────┴───────────────────────────┴──────────┘
+
+╭─────────────────────────── 🏆 Benchmark Complete ────────────────────────────╮
+│                                                                              │
+│    Model:  GLM-5.3-Flash-EXL3                                                │
+│    Score:  80 / 100                                                          │
+│    Rating: ★★★★ Good                                                         │
+│                                                                              │
+│    ✅ 10 passed   ⚠️  4 partial   ❌ 1 failed                                │
+│    Points: 24/30                                                             │
+│                                                                              │
+│    Quality:        80/100                                                    │
+│    Responsiveness: 53/100  (median turn: 2.8s)                               │
+│    Deployability:  72/100  (α=0.7)                                           │
+│    Weakest: P Hard Mode (80%)                                                │
+│                                                                              │
+│    Completed in 207.1s  │  tool-eval-bench v2.1.0                            │
+│                                                                              │
+│    📊 Token Usage:                                                           │
+│    Total: 87,251 tokens  │  Efficiency: 0.3 pts/1K tokens                    │
+│                                                                              │
+│    ── How this score is calculated ──                                        │
+│    • Each scenario: pass=2pt, partial=1pt, fail=0pt                          │
+│    • Category %: earned / max per category                                   │
+│    • Final score: (total points / max points) × 100                          │
+│    • Deployability: 0.7×quality + 0.3×responsiveness                         │
+│    • Responsiveness: logistic curve (100 at <1s, ~50 at 3s, 0 at >10s)       │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+  📄 Full report: 
+/home/dgx/runs/2026/10/runs/2026/10/2026-10-27T18-44-38.581827Z_0c7181b9.md
+

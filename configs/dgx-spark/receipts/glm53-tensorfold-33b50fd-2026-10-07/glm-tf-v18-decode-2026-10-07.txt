@@ -1,0 +1,12 @@
+prose#1 prompt='Explain how a hash map works: hashing, buckets, collisions and resizing. Plain prose, no code.'
+prose#1 ttft=0.174s completion_tokens=400 content_deltas=399 total=7.53s decode=54.3 tok/s
+prose#2 prompt='Explain how a hash map works: hashing, buckets, collisions and resizing. Plain prose, no code.'
+prose#2 ttft=0.157s completion_tokens=400 content_deltas=399 total=7.50s decode=54.3 tok/s
+prose#3 prompt='Explain how a hash map works: hashing, buckets, collisions and resizing. Plain prose, no code.'
+prose#3 ttft=0.155s completion_tokens=400 content_deltas=399 total=8.11s decode=50.2 tok/s
+code#1 prompt='Write a Python class LRUCache(capacity) with get(key) and put(key, value) in O(1) using OrderedDict. Code only.'
+code#1 ttft=0.216s completion_tokens=217 content_deltas=211 total=3.12s decode=74.4 tok/s
+code#2 prompt='Write a Python class LRUCache(capacity) with get(key) and put(key, value) in O(1) using OrderedDict. Code only.'
+code#2 ttft=0.181s completion_tokens=217 content_deltas=211 total=2.64s decode=87.8 tok/s
+code#3 prompt='Write a Python class LRUCache(capacity) with get(key) and put(key, value) in O(1) using OrderedDict. Code only.'
+code#3 ttft=0.181s completion_tokens=217 content_deltas=211 total=2.64s decode=88.0 tok/s

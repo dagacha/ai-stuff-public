@@ -68,15 +68,31 @@ This document explains how models are configured in Zcode, based on reverse-engi
 
 The following providers and models were migrated from `~/.pi/agent/models.json` and `~/.pi/agent/extensions/gateway.ts`:
 
-### Direct (Local) Providers
+### Direct (Local) Providers — active
+
+Only these providers serve a model today. Register only these in a harness.
+Verified with `GET /v1/models` from the tailnet on 2026-10-07 (`msioffice`: 2026-12-16).
 
 | Provider | Base URL | Models |
 |----------|----------|--------|
-| `bosgame` | `http://100.<tailscale-ip-4>:8081/v1` | Gemma-4-26B (Q4, 64K), Qwen3.6-35B-A3B MoE (262K) |
-| `msioffice` | `http://100.<tailscale-ip-1>:8100/v1` | Qwen3.6-27B AEON XS (NVFP4, 128K) |
-| `macbookm1max` | `http://100.<tailscale-ip-2>:8080/v1` | Gemma 4 26B 4-bit (MacBook M1 Max) |
-| `msioffice-gemma` | `http://100.<tailscale-ip-1>:8100/v1` | Gemma-4-31B (QAT Q4_K_XL, 108K) |
-| `dgx-spark` | `http://spark-head:8888/v1` | DeepSeek V4 Flash DSpark (1M context) |
+| `msioffice` | `http://100.<tailscale-ip-1>:8100/v1` | Inkling 2 Mini pi-adapted (Basalt 0.8.0, vision, 262K, effort `high`; reasoning arrives as `reasoning_content`). Model id `inkling-2-mini-basalt`, production since 2026-11-23 ([lane report](../../benchmarks/lane-assessments/report-msi-inkling-2-mini-basalt.md)). **Use this id only:** Basalt 0.8.0 answers an unknown id with Inkling and gives no error. Check the served id with `GET /v1/models` |
+| `dgx-spark` | `http://spark-head:8888/v1` | DeepSeek V4.1 Flash 1214 (TensorFold TP2 on gn100+gx10 behind the head `glm-proxy`, 1M context, vision, thinking on; reasoning arrives as `reasoning`; PDF attachments are converted to text by the proxy). Model id `DeepSeek-V4.1-Flash-1214`. Production since 2026-12-16, checked with `GET /v1/models` that day ([runbook](../dgx-spark/deepseek-v4.1-flash-1214-tensorfold.md)) |
+| `spark_qwen` | `http://spark-head:8889/v1` | Qwen3.8-Flash-Next (TensorFold MLX 4-bit on the head, 262K, vision + thinking on; reasoning arrives as `reasoning_content`) |
+| `macbookm1max` | `http://100.<tailscale-ip-2>:8080/v1` | MLX benchmark box, only up while the laptop is awake. Served on 2026-10-07: Gemma 4 26B-A4B (4-bit, bf16), Gemma 4 12B 8-bit, Qwen3.6-35B-A3B (4-bit, 8-bit), VibeThinker-3B |
+| `bosgame` | `http://100.<tailscale-ip-4>:8081/v1` | Gemma-4-26B (Q4, 64K), Qwen3.6-35B-A3B MoE (262K). **Did not answer on 2026-10-07** — confirm the box is up before registering it |
+
+### Direct (Local) Providers — retired or dormant (record only)
+
+Do not register these. They are kept here so the history of what each
+endpoint served stays in the repo.
+
+| Provider | Base URL | Models | Status |
+|----------|----------|--------|--------|
+| `msioffice-gemma` | `http://100.<tailscale-ip-1>:8100/v1` | Gemma-4-31B (QAT Q4_K_XL, 108K, llama.cpp) | Dormant. `gemma.service` is disabled; the RTX 5090 fits one engine, so it only runs when production is stopped by hand ([runbook](../msi/gemma4-qat-llamacpp.md)) |
+| `msioffice` (rollback lane) | `http://100.<tailscale-ip-1>:8100/v1` | ThinkingCap-Qwen3.8-27B EXL3 5.5bpw (exllamav3, MTP + vision, 262K, thinking on; reasoning arrives as `reasoning_content`, except when `max_tokens` cuts the reply mid-thought: then the unclosed thinking comes back as `content`). Model id `thinkingcap-qwen3.8-27b-exl3-5.5bpw`; the server also answers to the legacy ids `qwen3.8-27b-exl3-5.5bpw`, `qwen3.8-27b-nvfp4`, `qwen3.8-27b`, `qwen3.6-27b-nvfp4`. Clients must send `frequency_penalty: 0`. See the [lane report](../../benchmarks/lane-assessments/report-msi-thinkingcap-qwen3.8-27b.md) | Rollback lane (`qwen38-exl3.service`), production 2026-09-24 to 2026-11-23. Register it only while that lane runs |
+| `msioffice` (earlier lanes) | `http://100.<tailscale-ip-1>:8100/v1` | Qwen3.6-27B AEON XS (vLLM NVFP4, 128K) → ThinkingCap-Qwen3.6-27B-NVFP4 (vLLM, 2026-07-22 .. 09-03) → Qwen3.8-27B EXL3 5.5bpw base (2026-09-03 .. 09-24) | Replaced. Qwen3.8-27B NVFP4 on vLLM (`qwen38.service`) stays installed as the rollback lane; the base EXL3 arm is the checkpoint rollback |
+| `dgx-spark` (earlier lanes) | `http://spark-head:8888/v1` | DeepSeek V4 Flash DSpark (until 2026-09-07) → GLM-5.3-Flash-EXL3 on vLLM (09-07 → 10-01) → GLM-5.3-Flash-EXL3 on TensorFold (10-01 → 12-15) | Replaced. GLM on TensorFold is the rollback ([runbook](../dgx-spark/glm-5.3-flash-exl3-tensorfold.md)) |
+| `spark_qwen` (earlier lane) | `http://spark-indie:8888/v1` | Qwen3.8-Flash-Next NVFP4 (vLLM TP=1) | Stopped 2026-09-15; the GB10 is now TensorFold rank 1 for GLM |
 
 ### Cloud Providers
 

@@ -5,7 +5,7 @@
 set -uo pipefail
 ARM=${1:-55-mtp-262k-vision}
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-PY=/home/<user>/qwen38-exl3-venv/bin/python
+PY=${V:-$HOME/qwen38-exl3-venv}/bin/python
 OUT=~/runs; mkdir -p "$OUT"
 SERVER_LOG=$OUT/qwen38-exl3-$ARM-server.log
 

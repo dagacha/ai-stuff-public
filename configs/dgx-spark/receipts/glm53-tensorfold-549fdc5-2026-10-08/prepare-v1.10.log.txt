@@ -1,0 +1,40 @@
+[prepare.sh] Preflight checks on both Sparks
+[prepare.sh] Rail roceP2p1s0f0 <-> roceP2p1s0f1: 10.10.5.1 <-> 10.10.5.2 reaches the peer (MTU 1500): used
+[prepare.sh] Link: head 10.10.4.1 (enp1s0f0np0, rocep1s0f0, GID 3) <-> worker 10.10.4.2 (enp1s0f1np1, rocep1s0f1, GID 3)
+[prepare.sh] Disk: 2212 GB free under /home/dgx/.cache/huggingface here, 605 GB under /home/dgx/.cache/huggingface on the worker
+[prepare.sh] Pulling the prebuilt image ghcr.io/miaai-lab/glm-5.3-flash-exl3-2x-dgx-sparks-tensorfold@sha256:bc34d7d63f978cf601f42863b284bc95a567c50c10e9adb0866a635be568bf5f (PULL=0 builds instead)
+ghcr.io/miaai-lab/glm-5.3-flash-exl3-2x-dgx-sparks-tensorfold@sha256:bc34d7d63f978cf601f42863b284bc95a567c50c10e9adb0866a635be568bf5f: Pulling from miaai-lab/glm-5.3-flash-exl3-2x-dgx-sparks-tensorfold
+Digest: sha256:bc34d7d63f978cf601f42863b284bc95a567c50c10e9adb0866a635be568bf5f
+Status: Image is up to date for ghcr.io/miaai-lab/glm-5.3-flash-exl3-2x-dgx-sparks-tensorfold@sha256:bc34d7d63f978cf601f42863b284bc95a567c50c10e9adb0866a635be568bf5f
+ghcr.io/miaai-lab/glm-5.3-flash-exl3-2x-dgx-sparks-tensorfold@sha256:bc34d7d63f978cf601f42863b284bc95a567c50c10e9adb0866a635be568bf5f
+[prepare.sh] Using ghcr.io/miaai-lab/glm-5.3-flash-exl3-2x-dgx-sparks-tensorfold@sha256:bc34d7d63f978cf601f42863b284bc95a567c50c10e9adb0866a635be568bf5f as tensorfold-glm53:v0.6.0
+[prepare.sh] Image tensorfold-glm53:v0.6.0 already built with patches a1897d591f70 (use --rebuild to force)
+tensorfold 0.6.0
+[prepare.sh] Using ghcr.io/miaai-lab/glm-5.3-flash-exl3-2x-dgx-sparks-tensorfold@sha256:bc34d7d63f978cf601f42863b284bc95a567c50c10e9adb0866a635be568bf5f as tensorfold-glm53:v0.6.0 on the worker
+[prepare.sh] Image tensorfold-glm53:v0.6.0 identical on both Sparks
+[prepare.sh] WARN: host 'hf' CLI not found, downloading from inside the container
+[prepare.sh] Downloading Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold @ 078455ff into /home/dgx/.cache/huggingface/hub (resumes if interrupted)
+Fetching 97 files:   0%|          | 0/97 [00:00<?, ?it/s]Fetching 97 files: 100%|██████████| 97/97 [00:00<00:00, 5113.98it/s]
+[prepare.sh] Checkpoint: /home/dgx/.cache/huggingface/hub/models--Mia-AiLab--GLM-5.3-Flash-EXL3-4bpw-TensorFold/snapshots/078455ffe6472f9a52fbc1139f58b9db2881b25c (164G)
+[prepare.sh] Downloading incoai/GLM-5.3-Flash-DFlash2 @ bf582e4e into /home/dgx/.cache/huggingface/hub (resumes if interrupted)
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1731.32it/s]
+[prepare.sh] Checkpoint: /home/dgx/.cache/huggingface/hub/models--incoai--GLM-5.3-Flash-DFlash2/snapshots/bf582e4eacc1810f76656d1811693ff6c6737d2a (2.2G)
+[prepare.sh] Verifying checkpoint with tensorfold info
+model_type   glm5_next
+family       GLM-5.3-Flash (tensorfold.families.glm5_next)
+engine       MLX lane engine, CUDA engine
+kernels      glm/flash/v1
+num_hidden_layers 45
+hidden_size  4096
+num_experts_per_tok 8
+n_routed_experts 288
+vocab_size   154880
+max_position_embeddings 1048576
+quantization exl3 (4-bit)
+runs on      NVIDIA GPUs (CUDA)
+sampling     {'temperature': 1.0, 'top_p': 0.95}
+[tensorfold] GLM-5.3-Flash runs on two NVIDIA GPUs with 128 GB each (two DGX Sparks): pull it on both and serve with --tp 2 on both (docs/recipes/glm-5.3-flash.md)
+[prepare.sh] Worker has Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold @ 078455ff
+[prepare.sh] Worker has incoai/GLM-5.3-Flash-DFlash2 @ bf582e4e
+[prepare.sh] Done: both Sparks are ready. Start the server with ./start.sh (port 8888).
+[prepare.sh] The first start compiles CUDA kernels for GB10 (a few minutes); they are cached in /home/dgx/.cache/tensorfold-glm53/<image hash> here and under ~/.cache/tensorfold-glm53 on the worker (a folder per image).

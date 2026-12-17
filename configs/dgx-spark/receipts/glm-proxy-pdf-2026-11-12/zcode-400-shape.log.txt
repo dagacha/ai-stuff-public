@@ -1,0 +1,3 @@
+# One line of `docker logs glm-proxy`, 2026-11-12, for the failing ZCode turn (client macbook-m3-pro).
+# Copied from the session output; the container log itself was lost when the proxy was recreated for the fix.
+400 macbook-m3-pro /v1/chat/completions b'{"error": {"message": "this server accepts text parts only; image, audio and video inputs are unsupported", "type": "invalid_request_error"}}' shape: 'system':str | 'user':str | 'user':str | 'user':str | 'user':str | 'user':str | 'user':str | 'user':str | 'user':str | 'assistant':str | 'user':str | 'user':str | 'user':str | 'user':str | 'user':["text['text']", "file['file']", "text['text']"] | 'user':["text['text']", "file['file']", "text['text']"] | 'user':str | 'user':str

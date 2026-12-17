@@ -1,0 +1,8 @@
+[tensorfold] downloading Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP from Hugging Face
+[tensorfold] loading Qwen3.8-Flash-Next: Qwen3.8 Flash Next (qwen4_exp) on CUDA
+[tensorfold] CUDA rank 0 startup estimate 85.39 GiB within 113.12 GiB; native 262144, allocated prompt/reply window 262144, cache slots 262151
+[tensorfold] vision: image and video input, a 0.84 GiB tower with 0.00 GiB of workspace reserved
+[tensorfold] HC fusion self-check on cuda:0: passed; enabled
+[tensorfold] HC upmix self-check on cuda:0: passed; enabled
+[tensorfold] Flash Next on CUDA: 1 to 6 MTP drafts a round, a chain stops before a later draft under 60%; up to 5 streams, each growing to 262144 prompt/reply tokens while memory lasts (32.3 GiB free for their caches, 4.47 GiB for one at the full window), eager; int8 KV cache (fp16 scale per 32 values); n-gram tables read from SSD at each lookup; 0 decode graphs captured; idle prompt pieces 2048 rows; prompt kernels warmed in 2.0s
+[tensorfold] serving Qwen3.8-Flash-Next at http://0.0.0.0:8889/v1 on CUDA (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: on; prompts: bf16 activations; context: 262144; loaded in 23.3s)

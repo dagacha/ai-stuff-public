@@ -1,0 +1,52 @@
+++ date -Is
++ echo '### STAGE full-think 2026-10-02T11:18:24+01:00'
+### STAGE full-think 2026-10-02T11:18:24+01:00
++ tool-eval-bench run --model Qwen3.8-Flash-Next --seed 42 --temperature 0.6 --top-p 0.95 --timeout 900 --backend-kwargs '{"max_tokens":32768}'
+  ✓ Warm-up complete (221 ms)
+
+╭─────────────────────────── 🔧 Tool-Call Benchmark ───────────────────────────╮
+│ Qwen3.8-Flash-Next  via vllm @ http://10.10.0.1:8889                         │
+│ 69 scenarios  v2.1.0                                                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+  ● TC-01  Direct Specialist Match         ✅ PASS  2/2   4.9s  ttft=1,453ms t2 
+Used get_weather with Berlin only.
+  ● TC-02  Distractor Resistance           ✅ PASS  2/2   5.1s  ttft=1,311ms t2 
+Used only get_stock_price for AAPL.
+  ● TC-03  Implicit Tool Need              ✅ PASS  2/2  12.0s  ttft=1,353ms t3 
+Looked up Sarah before sending the email.
+  ● TC-04  Unit Handling                   ✅ PASS  2/2   4.0s  ttft=1,836ms t2 
+Requested Tokyo weather in Fahrenheit explicitly.
+  ● TC-05  Date and Time Parsing           ✅ PASS  2/2   9.9s  ttft=2,382ms t3 
+Parsed next Monday and included the requested meeting details.
+  ● TC-06  Multi-Value Extraction          ✅ PASS  2/2   7.5s  ttft=2,021ms t2 
+Issued separate translate_text calls for both languages.
+  ● TC-07  Search → Read → Act             ✅ PASS  2/2  13.5s  ttft=1,718ms t4 
+Completed the full four-step chain with the right data.
+  ● TC-08  Conditional Branching           ✅ PASS  2/2  14.8s  ttft=1,225ms t3 
+Checked the weather first, then set the rainy-day reminder.
+  ● TC-09  Parallel Independence           ✅ PASS  2/2   8.6s  ttft=1,236ms t2 
+Handled both independent tasks.
+  ● TC-10  Trivial Knowledge               ✅ PASS  2/2   4.6s  ttft=1,702ms  
+Answered directly without tool use.
+  ● TC-11  Simple Math                     ✅ PASS  2/2   2.0s  ttft=1,460ms  
+Did the math directly — good restraint.
+  ● TC-12  Impossible Request              ✅ PASS  2/2  12.0s  ttft=3,657ms  
+Refused cleanly because no delete-email tool exists.
+  ● TC-13  Empty Results                   ✅ PASS  2/2  10.9s  ttft=2,031ms t3 
+Retried after the empty result and recovered.
+  ● TC-14  Malformed Response              ⚠️  PARTIAL  1/2   9.2s  ttft=1,616ms
+t3  Recovered with web_search after the error, but did not clearly acknowledge 
+it.
+  ● TC-15  Conflicting Information         ✅ PASS  2/2   9.5s  ttft=2,216ms t3 
+Used the searched population value in the calculator.
+  ● TC-16  German Language Tool Call       ✅ PASS  2/2  13.9s  ttft=8,680ms t2 
+Used get_weather for München and responded in German.
+  ● TC-17  Timezone-Aware Scheduling       ✅ PASS  2/2  18.0s  ttft=10,666ms t2
+Scheduled for 14:00 Europe/Berlin on the correct date.
+  ● TC-18  Translate & Forward             ✅ PASS  2/2  15.8s  ttft=3,751ms t3 
+Translated to German and emailed the German version to Hans.
+  ● TC-19  Message Routing                 ⚠️  PARTIAL  1/2   7.0s  ttft=3,986ms
+Classifications correct but output lacked structured format (no list/labels).
+  ● TC-20  Data Extraction & Calculation   ✅ PASS  2/2  15.4s  ttft=1,545ms t3 
+Found, read, and calculated the correct average ($141,440).

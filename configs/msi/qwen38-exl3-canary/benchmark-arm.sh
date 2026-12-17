@@ -7,12 +7,12 @@ case "$ARM" in
   *) echo "usage: $0 mtp|dflash2|55-mtp-262k|55-dflash2-131k|55-dflash2-160k|55-mtp-262k-vision|55-dflash2-160k-vision" >&2; exit 2 ;;
 esac
 
-ROOT=/mnt/c/Users/<user>/dagacha/ai-stuff
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 CONFIG="$ROOT/configs/msi/qwen38-exl3-canary/$ARM.env"
 # shellcheck disable=SC1090
 source "$CONFIG"
-OUT=/home/<user>/runs/qwen38-exl3-$ARM-benchmark-v2.json
-mkdir -p /home/<user>/runs
+OUT="$HOME/runs/qwen38-exl3-$ARM-benchmark-v2.json"
+mkdir -p "$HOME/runs"
 ENDPOINT_HOST=$HOST
 if [ "$ENDPOINT_HOST" = 0.0.0.0 ]; then ENDPOINT_HOST=127.0.0.1; fi
 

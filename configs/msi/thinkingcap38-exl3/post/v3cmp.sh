@@ -16,4 +16,4 @@ for d in sorted(glob.glob("*/"), key=lambda d: os.path.getmtime(d+"summary.json"
     print(f"{tid:40s} {base[tid].get('functional'):>5} {sm['scores'].get('functional'):>5} {sm.get('duration_s'):>6.0f} {len(resp):>5} {last.get('usage',{}).get('completion_tokens')} {bool(last.get('tool_calls'))}")
 print("base v3 passes:", sorted(t for t,x in base.items() if x.get("functional")==1))
 PY
-echo "=== aiohttp last steps"; bash /mnt/c/Users/<user>/dagacha/ai-stuff/configs/msi/thinkingcap38-exl3/post/vtrace.sh $(ls -d oss-aiohttp-upgrade-deferred-*/ | tail -1 | tr -d /) 2>&1 | tail -6 | cut -c1-500
+echo "=== aiohttp last steps"; bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vtrace.sh" $(ls -d oss-aiohttp-upgrade-deferred-*/ | tail -1 | tr -d /) 2>&1 | tail -6 | cut -c1-500

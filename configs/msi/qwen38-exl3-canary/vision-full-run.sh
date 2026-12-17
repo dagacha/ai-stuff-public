@@ -7,8 +7,8 @@
 #   bash vision-full-run.sh 55-mtp-262k-vision [55-dflash2-160k-vision ...]
 set -uo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-PY=/home/<user>/qwen38-exl3-venv/bin/python
-TEB=/home/<user>/teb-venv/bin/tool-eval-bench
+PY=${V:-$HOME/qwen38-exl3-venv}/bin/python
+TEB=${TC_TEB:-$HOME/teb-venv/bin/tool-eval-bench}
 OUT=~/runs; mkdir -p "$OUT"
 
 # shellcheck source=production-units.sh

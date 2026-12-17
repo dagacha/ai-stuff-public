@@ -1,0 +1,92 @@
+{
+  "run_id": "oss-aiohttp-upgrade-deferred-0575813d",
+  "task_id": "oss-aiohttp-upgrade-deferred",
+  "model": "openai:Qwen3.8-Flash-Next",
+  "steps": 208,
+  "scores": {
+    "functional": 0.0,
+    "quality": null,
+    "security": null,
+    "efficiency": 0.0,
+    "human_like": null,
+    "total": 0.0,
+    "budget_exceeded": true,
+    "metric_details": {
+      "quality": {
+        "reason": "run budget exceeded"
+      },
+      "security": {
+        "reason": "run budget exceeded"
+      },
+      "human_like": {
+        "reason": "run budget exceeded"
+      }
+    }
+  },
+  "artifacts": {
+    "trace": "runs/oss-aiohttp-upgrade-deferred-0575813d/trace.jsonl",
+    "replay_html": "runs/oss-aiohttp-upgrade-deferred-0575813d/replay.html"
+  },
+  "finished_at": "2026-12-11T22:31:35.994760+00:00",
+  "total_tokens": 193449,
+  "tokens": {
+    "prompt": 115731,
+    "completion": 77718,
+    "total": 193449
+  },
+  "cost_usd": null,
+  "cost_detail": {
+    "agent": null,
+    "judges": 0.0,
+    "total": null,
+    "model_priced": false
+  },
+  "duration_s": 1806.282,
+  "started_at": "2026-12-11T22:04:13.978827+00:00",
+  "finished": false,
+  "cost_capped": false,
+  "manifest": {
+    "model": "openai:Qwen3.8-Flash-Next",
+    "judge_model": "openai:Qwen3.8-Flash-Next",
+    "runtime": {
+      "python": "3.12.3",
+      "platform": "linux",
+      "host_python": "3.12.3",
+      "host_platform": "linux"
+    },
+    "sandbox": {
+      "mode": "docker",
+      "image": "vulcanbench/sandbox:aiohttp-13016",
+      "network": false
+    },
+    "tools": {
+      "git": null,
+      "ruff": null,
+      "bandit": null,
+      "radon": null,
+      "go": null,
+      "node": null
+    },
+    "task": {
+      "repo_scale": "large",
+      "task_complexity": "system",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "file_count": 101,
+      "loc": 26176
+    }
+  },
+  "task_hash": "f347dc2a09ea5b011d89a2ff6bb664b53a9e1ab50b97b3bd9d9438b46df992b5",
+  "suite": null,
+  "suite_id": null,
+  "verifier": {
+    "scores": {
+      "functional": 0.0,
+      "error": "run budget exceeded before verification"
+    },
+    "budget_exceeded": true
+  },
+  "replay_command": "vulcanbench replay oss-aiohttp-upgrade-deferred-0575813d"
+}

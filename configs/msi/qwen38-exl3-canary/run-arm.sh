@@ -9,8 +9,8 @@ case "$ARM" in
   *) echo "usage: $0 mtp|dflash2|55-mtp-262k|55-dflash2-131k|55-dflash2-160k|55-mtp-262k-vision|55-dflash2-160k-vision" >&2; exit 2 ;;
 esac
 
-KIT=${QWEN38_EXL3_KIT:-/mnt/c/Users/<user>/dagacha/Qwen3.8-27B-DFlash2-EXL3-5.0bpw}
-CONFIG=/mnt/c/Users/<user>/dagacha/ai-stuff/configs/msi/qwen38-exl3-canary/$ARM.env
+KIT=${QWEN38_EXL3_KIT:?set QWEN38_EXL3_KIT to the deployment-kit checkout}
+CONFIG="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$ARM.env"
 # shellcheck disable=SC1090
 source "$CONFIG"
 
